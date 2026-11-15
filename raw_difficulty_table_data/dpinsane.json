@@ -3051,18 +3051,6 @@
         },
         {
             "level": "4",
-            "md5": "3b55fda0f4cf03ccf3e1120a9cc0dd4d",
-            "sha256": "2d0becb92d890089504fe9e2bc05fbb6c000faa9c1075387804e6972ea0cf9db",
-            "genre": "EMOTIONAL×J-HAPPYCORE",
-            "title": "Twin☆kle Galaxies [DP ANOTHER]",
-            "artist": "翡乃イスカ × otoshi.b BGI : 幸健兎 × はしたかさん / selene.",
-            "url": "https://venue.bmssearch.net/mutualfaith3/10",
-            "url_diff": "https://ux.getuploader.com/dpbms/download/922",
-            "comment": "",
-            "site_url": "https://ir.stellabms.xyz/charts/3b55fda0f4cf03ccf3e1120a9cc0dd4d"
-        },
-        {
-            "level": "4",
             "md5": "c683e1fd0c6bfc5cabb055553ae28d02",
             "sha256": "1596aef8813eb18a3f8059a8e73990561931dd12c30e76e6b4f319b213c71c6f",
             "genre": "HARD BREAKS",
@@ -3795,6 +3783,18 @@
         },
         {
             "level": "5",
+            "md5": "3b55fda0f4cf03ccf3e1120a9cc0dd4d",
+            "sha256": "2d0becb92d890089504fe9e2bc05fbb6c000faa9c1075387804e6972ea0cf9db",
+            "genre": "EMOTIONAL×J-HAPPYCORE",
+            "title": "Twin☆kle Galaxies [DP ANOTHER]",
+            "artist": "翡乃イスカ × otoshi.b BGI : 幸健兎 × はしたかさん / selene.",
+            "url": "https://venue.bmssearch.net/mutualfaith3/10",
+            "url_diff": "https://ux.getuploader.com/dpbms/download/922",
+            "comment": "",
+            "site_url": "https://ir.stellabms.xyz/charts/3b55fda0f4cf03ccf3e1120a9cc0dd4d"
+        },
+        {
+            "level": "5",
             "md5": "9e043b82371732873297bbdbbf062bb2",
             "sha256": "59e1f24f44a348989efbb838c40117a6347ac25c709b0a28206398185d1fb504",
             "genre": "Psychedelic Trance",
@@ -4236,6 +4236,18 @@
             "url_diff": "http://www.dropbox.com/s/ahf8j22p5n9hbm4/_daydreamer_dp_fancy.zip?dl=0",
             "comment": "",
             "site_url": "https://ir.stellabms.xyz/charts/b5ddceb7aacb23de173a08c9a35d23ac"
+        },
+        {
+            "level": "6",
+            "md5": "af9569892832be1326359583696a85ac",
+            "sha256": "7aa68466129ea35efd22d525f0a30b83ca966e0f15f0a2421b6bb6b0c6abfc0a",
+            "genre": "RAVE",
+            "title": "deg w∧v chu doc [14keys]",
+            "artist": "utubo / obj:libra.",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=204&event=123",
+            "url_diff": "https://uu.getuploader.com/dpbms/download/1710",
+            "comment": null,
+            "site_url": "https://ir.stellabms.xyz/charts/af9569892832be1326359583696a85ac"
         },
         {
             "level": "6",
@@ -5364,6 +5376,18 @@
             "url_diff": "http://dpbms.at-ninja.jp/bms/endtime.zip",
             "comment": "差分はリンク先を右クリックから保存",
             "site_url": "https://ir.stellabms.xyz/charts/ed67c267b40c56a39d2088940ee31402"
+        },
+        {
+            "level": "7",
+            "md5": "3a728b8f44acf5cc66e47f044fba8e8c",
+            "sha256": "52eb2db4036333f06cf0271dd9c1c0a9376b44cf9f807cd04d0324d8fc0cda41",
+            "genre": "CLUB/STUBBORN",
+            "title": "Eureka [14ANOTHER]",
+            "artist": "sasakure.UK x ArmyTom  w/z Bitplane Movie:pam x HDLV",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=423&event=146",
+            "url_diff": "",
+            "comment": null,
+            "site_url": "https://ir.stellabms.xyz/charts/3a728b8f44acf5cc66e47f044fba8e8c"
         },
         {
             "level": "7",

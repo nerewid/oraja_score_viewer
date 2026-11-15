@@ -1,5 +1,5 @@
 {
-    "Last Update": "2026-11-08 18:13:04",
+    "Last Update": "2026-11-15 19:14:28",
     "tables": [
         "satellite",
         "stella",
@@ -3010,6 +3010,19 @@
             ]
         },
         {
+            "md5": "e387e3d6ce30522c2e52418d22fbb2f57ed514bc4e83ac5f77b54ea1f6177bab",
+            "sha256": null,
+            "title": "5.1.1(ReMix) [for ii5]",
+            "artist": "猫蟹丸 obj.Bringer of Trials",
+            "levels": [
+                {
+                    "level": "重発狂2",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "a474e7887311c616447489790f5b1418",
             "sha256": null,
             "title": "5.1.1(ReMix)[Extreme Ghost Platform]",
@@ -3182,6 +3195,11 @@
                     "level": "8",
                     "table": "new_generation",
                     "shortName": "▼"
+                },
+                {
+                    "level": "乱打5",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -4865,6 +4883,19 @@
                     "level": "22",
                     "table": "solomon",
                     "shortName": "✡"
+                }
+            ]
+        },
+        {
+            "md5": "ca8bc5d9687f1c80db3cea2e3a41f195",
+            "sha256": null,
+            "title": "ADiOS [去りゆく逆流]",
+            "artist": "WhiteXoon / 差分 CDLV BMS: Star* / BGA: TARA#376 / Illust: mitaiiii + TARA#376",
+            "levels": [
+                {
+                    "level": "乱打7",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -20455,6 +20486,32 @@
             ]
         },
         {
+            "md5": "983413e0a775a1f0c3b71b64bb0c2d23",
+            "sha256": null,
+            "title": "Black Knife [ANOTHER]",
+            "artist": "Toby Fox obj.PJ",
+            "levels": [
+                {
+                    "level": "乱打5",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "62ef5a9af64f94a34d4cdbd56e9a8510",
+            "sha256": null,
+            "title": "Black Knife [ShadowMantle]",
+            "artist": "Toby Fox obj.PJ",
+            "levels": [
+                {
+                    "level": "重発狂0",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "16b3656f142cfe1531e2bd5e4cd9d2c3",
             "sha256": "6c40d9b9d08c9bd54ea6a3b1cd6159b4eda48623222cd1702eadf01be6c13f05",
             "title": "Black Lair [ANOTHER]",
@@ -21781,6 +21838,19 @@
                 },
                 {
                     "level": "乱打9",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "6da50dffdedc47bf490331219a805ad9",
+            "sha256": null,
+            "title": "Blooming!! [sbmstyle]",
+            "artist": "こはのん(kohaxy+Hanon) obj. sbs93310",
+            "levels": [
+                {
+                    "level": "乱打10",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -30050,7 +30120,7 @@
                     "shortName": "sl"
                 },
                 {
-                    "level": "乱打5",
+                    "level": "乱打4",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -33289,6 +33359,11 @@
                     "level": "1",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打1",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -42972,6 +43047,11 @@
                     "level": "2",
                     "table": "stella",
                     "shortName": "st"
+                },
+                {
+                    "level": "sub重発狂2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -45383,6 +45463,19 @@
                     "level": "9",
                     "table": "udegachi",
                     "shortName": "腕"
+                }
+            ]
+        },
+        {
+            "md5": "3a728b8f44acf5cc66e47f044fba8e8c",
+            "sha256": "52eb2db4036333f06cf0271dd9c1c0a9376b44cf9f807cd04d0324d8fc0cda41",
+            "title": "Eureka [14ANOTHER]",
+            "artist": "sasakure.UK x ArmyTom  w/z Bitplane Movie:pam x HDLV",
+            "levels": [
+                {
+                    "level": "7",
+                    "table": "dpinsane",
+                    "shortName": "DP★"
                 }
             ]
         },
@@ -66735,6 +66828,11 @@
                     "level": "2",
                     "table": "stella",
                     "shortName": "st"
+                },
+                {
+                    "level": "重発狂2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -68311,6 +68409,19 @@
             ]
         },
         {
+            "md5": "ae147c572cf39c9d1e7a9fb37e4e5be8",
+            "sha256": null,
+            "title": "Judah [Keter]",
+            "artist": "上杉うた obj.Mallow♪",
+            "levels": [
+                {
+                    "level": "重発狂2",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "11504998ea5fd2753317b67e4c6be3f8",
             "sha256": null,
             "title": "Judah [あ！]",
@@ -68617,6 +68728,19 @@
                     "level": "5",
                     "table": "stella",
                     "shortName": "st"
+                }
+            ]
+        },
+        {
+            "md5": "d0837cc4ad9daba41ed7efcd590ca284",
+            "sha256": null,
+            "title": "Justice Executor [Justice]",
+            "artist": "二階堂ヒロ obj:サンシャイン池崎",
+            "levels": [
+                {
+                    "level": "乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -69178,6 +69302,11 @@
                     "level": "9",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打9",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -69928,6 +70057,11 @@
                     "level": "7",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打7",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -78919,6 +79053,19 @@
             ]
         },
         {
+            "md5": "f5bb4ff4d21f90f607da10436b4f96ea",
+            "sha256": null,
+            "title": "Luminaria [Antares]",
+            "artist": "Lime / obj:83929",
+            "levels": [
+                {
+                    "level": "乱打7",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "5b03d2143aaafb2e27909e59bfa6eb45",
             "sha256": "9d0ddf743604cbfab827b7187b43c3eb3ecf863a5b2716661b66da800b1259b8",
             "title": "Luminaria [Atlantis]",
@@ -80387,6 +80534,11 @@
                     "level": "11",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "sub乱打11",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -82210,6 +82362,32 @@
                     "level": "2",
                     "table": "gachimijoy",
                     "shortName": "双"
+                }
+            ]
+        },
+        {
+            "md5": "d18efe651ef183166276cfeb684b977c",
+            "sha256": null,
+            "title": "Masquerade Wars ［TORISANE］",
+            "artist": "ルゼ VS dawn-system BGA:A-ZERO Project obj:torisan",
+            "levels": [
+                {
+                    "level": "乱打11",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "77ed3e00fd1c8e33f5b7287ae0a79f44",
+            "sha256": null,
+            "title": "Masquerade Wars ［TORITHER］",
+            "artist": "ルゼ VS dawn-system BGA:A-ZERO Project obj:torisan",
+            "levels": [
+                {
+                    "level": "乱打6",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -99128,6 +99306,19 @@
             ]
         },
         {
+            "md5": "b1d86024229753dd540f204a2da22e94",
+            "sha256": null,
+            "title": "Promise on the Horizon(RadioMix) [Z_style]",
+            "artist": "RYO-K as Forced Leaving fw. Teto Kasane obj: zakoPeko",
+            "levels": [
+                {
+                    "level": "乱打12",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "efca1bed7c681f9f2cb06b1519f3682d",
             "sha256": null,
             "title": "Promised Prayer",
@@ -103332,7 +103523,7 @@
                     "shortName": "sl"
                 },
                 {
-                    "level": "乱打10",
+                    "level": "乱打12",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -105975,6 +106166,11 @@
                     "level": "1",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -107536,6 +107732,32 @@
             ]
         },
         {
+            "md5": "2b99d3c3606f5a2e4eb33d2e308cd97c",
+            "sha256": null,
+            "title": "SAPIENS -Despair-",
+            "artist": "Abel & Doin Bluetail Illust: KimAutomne obj:七海",
+            "levels": [
+                {
+                    "level": "sub重発狂1",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "d7aa5794c869f54963092e52073ff817",
+            "sha256": null,
+            "title": "SAPIENS -Execution-",
+            "artist": "Abel & Doin Bluetail Illust: KimAutomne obj:七海",
+            "levels": [
+                {
+                    "level": "sub重発狂6",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "af4f6e14957bfe52449ac9ce07a4c300",
             "sha256": "ea8f509d73e143b4634340c9f7366a63ba328206780c7b5623e104d2dbef8ff3",
             "title": "SAVE The World -starlight,more Colors- [Did you catch that?]",
@@ -107673,7 +107895,7 @@
                     "shortName": "✡"
                 },
                 {
-                    "level": "重発狂1",
+                    "level": "重発狂2",
                     "table": "16thranda",
                     "shortName": ""
                 },
@@ -113565,6 +113787,11 @@
                     "level": "0",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打0",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -117424,6 +117651,19 @@
             "levels": [
                 {
                     "level": "重発狂7",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "9fe9627335a0c0ce799eaea896bf5799",
+            "sha256": null,
+            "title": "Sunlit Scenery [Stellar Shuttle]",
+            "artist": "RNY BGA:斗湖 obj:22",
+            "levels": [
+                {
+                    "level": "重発狂4",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -126215,7 +126455,7 @@
             "artist": "翡乃イスカ × otoshi.b BGI : 幸健兎 × はしたかさん / selene.",
             "levels": [
                 {
-                    "level": "4",
+                    "level": "5",
                     "table": "dpinsane",
                     "shortName": "DP★"
                 }
@@ -140149,6 +140389,19 @@
             ]
         },
         {
+            "md5": "08ccf6daf10a1e6839e677e2e5898e40",
+            "sha256": null,
+            "title": "dance in the dark [Weird]",
+            "artist": "作曲/GEMA BMS/GYAON obj:でっていう99",
+            "levels": [
+                {
+                    "level": "乱打8",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "62c23d309529defa8726e533cacba0c7",
             "sha256": "d77dc943ec044a7186f8dd0c12debf74206090feeb8be406d4be9b69e6aced30",
             "title": "dark plasma (DOATHER)",
@@ -140297,6 +140550,19 @@
                     "level": "9",
                     "table": "satellite",
                     "shortName": "sl"
+                }
+            ]
+        },
+        {
+            "md5": "af9569892832be1326359583696a85ac",
+            "sha256": "7aa68466129ea35efd22d525f0a30b83ca966e0f15f0a2421b6bb6b0c6abfc0a",
+            "title": "deg w∧v chu doc [14keys]",
+            "artist": "utubo / obj:libra.",
+            "levels": [
+                {
+                    "level": "6",
+                    "table": "dpinsane",
+                    "shortName": "DP★"
                 }
             ]
         },
@@ -142235,6 +142501,11 @@
                     "level": "0",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打0",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -147180,6 +147451,19 @@
                     "level": "3",
                     "table": "stella",
                     "shortName": "st"
+                }
+            ]
+        },
+        {
+            "md5": "6a53772d5714288f8b64b18103636dd5",
+            "sha256": null,
+            "title": "m. Nature's chlorofying rootwire frames [SP AWAKE]",
+            "artist": "42SoL obj: LEO Sailko",
+            "levels": [
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -156964,6 +157248,32 @@
             ]
         },
         {
+            "md5": "04ee4de3ab53a30cdb3cbde6afa453b9",
+            "sha256": null,
+            "title": "vermin flavor [Immortal]",
+            "artist": "かたぎり BGA: 2_i obj:potechang",
+            "levels": [
+                {
+                    "level": "重発狂9",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "8395ee58d22ffbbf76ffb9abf5d513eb",
+            "sha256": null,
+            "title": "vermin flavor [Intense]",
+            "artist": "かたぎり BGA: 2_i obj:potechang",
+            "levels": [
+                {
+                    "level": "重発狂6",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "a1831d5847e272dd0013079a504a3991",
             "sha256": "31320cbd44f2734875713bd397136e54df35b968fb1c9e6dac9fe8f1a0e4aec7",
             "title": "vexodes [SJ]",
@@ -158911,6 +159221,19 @@
             "levels": [
                 {
                     "level": "重発狂8",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "e7b298306bb53466f810534ecf3c00c5",
+            "sha256": null,
+            "title": "βMatriX [Tensoric]",
+            "artist": "Nuekawa movie: tayuru / illust: まりも / obj: qtp13",
+            "levels": [
+                {
+                    "level": "乱打12",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -164693,6 +165016,19 @@
             ]
         },
         {
+            "md5": "099d6d4b70b3ec253e7d4f1a2f32ad7daa2d32556f72a4a3a5eb3013f18ede75",
+            "sha256": null,
+            "title": "まどろみ電脳ログ [Luondu]",
+            "artist": "Lanait obj:1mi",
+            "levels": [
+                {
+                    "level": "重発狂10",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "c0d85ff729482e65eab4ab51c551085b",
             "sha256": null,
             "title": "みかん色トワイライト [ましろ色シンフォニー]",
@@ -165712,6 +166048,19 @@
                     "level": "23",
                     "table": "solomon",
                     "shortName": "✡"
+                }
+            ]
+        },
+        {
+            "md5": "25881e0a6e9f1bdad4f8315bbaef185c",
+            "sha256": null,
+            "title": "アップダウン峠 -FULL ACCELL- [さいこうのタイヤ]",
+            "artist": "ブラックマリア Notes.マッドスペシャル obj:せいそうしゃSUGAR.",
+            "levels": [
+                {
+                    "level": "重発狂4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -180990,7 +181339,7 @@
                     "shortName": "st"
                 },
                 {
-                    "level": "重発狂8",
+                    "level": "sub重発狂8",
                     "table": "16thranda",
                     "shortName": ""
                 },
@@ -181339,7 +181688,7 @@
                     "shortName": "✡"
                 },
                 {
-                    "level": "乱打8",
+                    "level": "乱打9",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -182927,6 +183276,19 @@
             ]
         },
         {
+            "md5": "03d1e50bae9261cc9d73e735dd42f2bb",
+            "sha256": null,
+            "title": "僕と君と、天気雨 [ADVANCED 7K]",
+            "artist": "ShrimpCats.（はぁち×後藤涼輔） Illustration: 高峯よつは / Movie: Mono. / obj:NORI46",
+            "levels": [
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "286b7534ce4d7550f2b84a99718482ea",
             "sha256": null,
             "title": "僕と君と、天気雨 [Ain't too proud to rely on!]",
@@ -182934,6 +183296,19 @@
             "levels": [
                 {
                     "level": "重発狂5",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "2216cf743dff3369cca17858a712a5b6fa2d94fe8e0580ba5932cbbe6598be9a",
+            "sha256": null,
+            "title": "僕と君と、天気雨 [INTENSE 7K]",
+            "artist": "ShrimpCats.（はぁち×後藤涼輔） Illustration: 高峯よつは / Movie: Mono. / obj:NORI46",
+            "levels": [
+                {
+                    "level": "重発狂0",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -190523,6 +190898,19 @@
                     "level": "9",
                     "table": "like_st",
                     "shortName": "集"
+                }
+            ]
+        },
+        {
+            "md5": "fa8e3d0c44325236d0ddafd144be826d",
+            "sha256": null,
+            "title": "心終 -2",
+            "artist": "Khrisma / zdazwt",
+            "levels": [
+                {
+                    "level": "乱打8",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
