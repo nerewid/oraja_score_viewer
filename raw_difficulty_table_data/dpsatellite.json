@@ -2983,6 +2983,17 @@
             "site_url": "https://stellabms.xyz/song/2819"
         },
         {
+            "id": 10312,
+            "md5": "f38a5b304b2987ef2aac7667d819bfa6",
+            "sha256": "16621f2d25ac46ab4d51cc388e5b84799f0d7d529e6d353c3c516243624c6b39",
+            "title": "Stargaze [DP]",
+            "artist": "HAKT obj:ka2o",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=65&event=86",
+            "url_diff": "https://stellabms.xyz/upload/8531",
+            "level": "3",
+            "site_url": "https://stellabms.xyz/song/10312"
+        },
+        {
             "id": 9198,
             "md5": "f5f2998fb118d23b10b39c7877d520e0",
             "sha256": "4589c36e72db25501fdc74dd5f28bd3a4e420d398971536ac3513b76b5b594ef",
@@ -5040,17 +5051,6 @@
             "site_url": "https://stellabms.xyz/song/3037"
         },
         {
-            "id": 10271,
-            "md5": "baba001df00f07b21d222e5cf2c48eb2",
-            "sha256": "32ce093d24804fd30b10afb6148be364e70f250ad56bd403cbb0b92d96e60e11",
-            "title": "港町と黒猫のケト[DP EX]",
-            "artist": "しゃのあ / obj:mordy",
-            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=103&event=133",
-            "url_diff": "https://stellabms.xyz/upload/8472",
-            "level": "5",
-            "site_url": "https://stellabms.xyz/song/10271"
-        },
-        {
             "id": 4918,
             "md5": "24479651932a5b101b055744d32ba529",
             "sha256": "e53870e6f34d427add32babcf41f3b8b27e80c37bd34e50f6a18e7e60305f58b",
@@ -5315,6 +5315,17 @@
             "site_url": "https://stellabms.xyz/song/2287"
         },
         {
+            "id": 10400,
+            "md5": "c6f14285a27c9190e04b8952c4b8439a",
+            "sha256": "5368ed7a75c68017ccaaf8f25e761c542fac2b9b80b38c1a8c5aae366878fc1d",
+            "title": "Fleeing Sunlight -DP MARATHON-",
+            "artist": "おみー obj:ka2o",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=103&event=140",
+            "url_diff": "https://stellabms.xyz/upload/8608",
+            "level": "6",
+            "site_url": "https://stellabms.xyz/song/10400"
+        },
+        {
             "id": 6872,
             "md5": "14a30c07354bfb0b2dffb5c2d090b110",
             "sha256": "7e4891c495d213bdbcba7f2b4e567cc6501af7a6f4590cc447d0085ad204ebcf",
@@ -5324,6 +5335,17 @@
             "url_diff": "http://www42.tok2.com/home/dpbms/cgi-bin/uploader/src/dpbms_1148.zip",
             "level": "6",
             "site_url": "https://stellabms.xyz/song/6872"
+        },
+        {
+            "id": 10275,
+            "md5": "73ebb3faa250c95ac33f07261e064afb",
+            "sha256": "cfd6ce7420df4e04df7cf9400f6577b5f60bc40a2d22384e3d323ae767922e07",
+            "title": "Fly up to : the Sky [DP Another]",
+            "artist": "Yu^ta feat. みずにんじん/obj:LLL",
+            "url": "https://www.dropbox.com/s/qxf8j53t87cw6ac/yuta_smcpack_s_flyup.zip?dl=0",
+            "url_diff": "https://end2end.tech/ec376add2b42",
+            "level": "6",
+            "site_url": "https://stellabms.xyz/song/10275"
         },
         {
             "id": 5443,
@@ -5766,6 +5788,17 @@
             "site_url": "https://stellabms.xyz/song/6914"
         },
         {
+            "id": 10271,
+            "md5": "baba001df00f07b21d222e5cf2c48eb2",
+            "sha256": "32ce093d24804fd30b10afb6148be364e70f250ad56bd403cbb0b92d96e60e11",
+            "title": "港町と黒猫のケト[DP EX]",
+            "artist": "しゃのあ / obj:mordy",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=103&event=133",
+            "url_diff": "https://stellabms.xyz/upload/8472",
+            "level": "6",
+            "site_url": "https://stellabms.xyz/song/10271"
+        },
+        {
             "id": 9840,
             "md5": "d9797ec3438546a30de775a6a4a22cf3",
             "sha256": "1251045c02a15c015193b13300671ac5af08e1aed0485a3a6037d9be9625d198",
@@ -5819,6 +5852,17 @@
             "url_diff": "http://dpbmsdelta.web.fc2.com/info/links.html",
             "level": "7",
             "site_url": "https://stellabms.xyz/song/1884"
+        },
+        {
+            "id": 10168,
+            "md5": "32decdf14ed13ed26bcf19dedba0f8ef",
+            "sha256": "1168e0378fb43f0ea47bf1b5d30da4daded004a46055d318b110af95749ea2b9",
+            "title": "AcceptAdvent-Border of Life-[DPA]",
+            "artist": "sun3 obj:肴",
+            "url": "https://www.dropbox.com/s/qf2df37jbm35ytc/AcceptAdvent-Border%20of%20Life-.zip",
+            "url_diff": "https://ux.getuploader.com/dpbms/download/20",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/10168"
         },
         {
             "id": 7593,
@@ -6567,6 +6611,17 @@
             "url_diff": "https://stellabms.xyz/upload/3805",
             "level": "7",
             "site_url": "https://stellabms.xyz/song/7060"
+        },
+        {
+            "id": 10274,
+            "md5": "f0b3971acc700a79a2207dab9c657962",
+            "sha256": "365ef12e9d525dac6fae157af9e61ac751254a7f95c2d5253da93590b3acfe0d",
+            "title": "夢幻開華 [DP 202THER+]",
+            "artist": "YuKa feat.No.7 obj:plum",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=10&event=139",
+            "url_diff": "https://1drv.ms/u/s!Aq-fFGVlbdpih113OZnSjEkBfa-C?e=UPXFqZ",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/10274"
         },
         {
             "id": 3700,

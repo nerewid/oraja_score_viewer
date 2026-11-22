@@ -167,17 +167,6 @@
             "site_url": "https://stellabms.xyz/song/1155"
         },
         {
-            "id": 92,
-            "md5": "4d9f062b2048d3c11062449b48e81488",
-            "sha256": "2dd12110cbb0e5eeeed0711223ffd33c9b434a25ee7d89e1f10b08390189342a",
-            "title": "ラケシスと永遠の祈祷者 [Stella]",
-            "artist": "しーけー obj:mute",
-            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=280&event=110",
-            "url_diff": "http://gnqg.rosx.net/upload/",
-            "level": "0",
-            "site_url": "https://stellabms.xyz/song/92"
-        },
-        {
             "id": 2550,
             "md5": "961618e954a9d2e870af548fce62c55f",
             "sha256": "376f016eddf6d08c7205e170be3841b56f49a020740cc0c34996b0d207845f2d",
@@ -385,6 +374,17 @@
             "url_diff": "https://stellabms.xyz/upload/3950",
             "level": "1",
             "site_url": "https://stellabms.xyz/song/6277"
+        },
+        {
+            "id": 92,
+            "md5": "4d9f062b2048d3c11062449b48e81488",
+            "sha256": "2dd12110cbb0e5eeeed0711223ffd33c9b434a25ee7d89e1f10b08390189342a",
+            "title": "ラケシスと永遠の祈祷者 [Stella]",
+            "artist": "しーけー obj:mute",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=280&event=110",
+            "url_diff": "http://gnqg.rosx.net/upload/",
+            "level": "1",
+            "site_url": "https://stellabms.xyz/song/92"
         },
         {
             "id": 5510,

@@ -1,5 +1,5 @@
 {
-    "Last Update": "2026-11-15 19:14:28",
+    "Last Update": "2026-11-22 20:08:10",
     "tables": [
         "satellite",
         "stella",
@@ -416,10 +416,15 @@
         },
         {
             "md5": "0fe59a0cc49025599fbff777a223744d",
-            "sha256": null,
+            "sha256": "3f88ee5ae13b58f7037a04af6f3600435dfec41e388e16ec216dbbe2b080948c",
             "title": "\"Flanker-E\" -Xe+-",
             "artist": "Lemi. BGA:raii / obj:LindBlum / Clodsire",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "3",
                     "table": "dystopia",
@@ -3133,10 +3138,15 @@
         },
         {
             "md5": "351749dd4c8e632b0ed3e578a51ecd2a",
-            "sha256": null,
+            "sha256": "1cc85b09de8fa40f0bb0503a6d87e85429d22de70b7d9b8c9b454e6ad6ffe220",
             "title": "5th Drop Shooter -Genocide-",
             "artist": "原木シィタケ illust:原木シィタケ / selene.",
             "levels": [
+                {
+                    "level": "5",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "0",
                     "table": "dystopia",
@@ -4680,6 +4690,19 @@
             ]
         },
         {
+            "md5": "e9cb6e862c15898cb8e2167b6ba9c8ab",
+            "sha256": "2dadd834888f3cb74ee6812ef9359f05acab093cec63f215155d61454d1592f4",
+            "title": "A.U.M. [Emrit]",
+            "artist": "asahi33 / obj. Jack Blackanother",
+            "levels": [
+                {
+                    "level": "9",
+                    "table": "stella",
+                    "shortName": "st"
+                }
+            ]
+        },
+        {
             "md5": "bdc27cada5865720f31256440953f4aa",
             "sha256": "79c50a28481e43fbd6b1a762b49509eb2f4d8f8d3313764d3c36a517bb48bb47",
             "title": "ABYSSAL // COSMOS #やばい",
@@ -5294,6 +5317,19 @@
                     "level": "2",
                     "table": "new_generation",
                     "shortName": "▼"
+                }
+            ]
+        },
+        {
+            "md5": "e46a7d2e297d1a34da6a8c59587f9d0e",
+            "sha256": "74edc265ccfc01a30e081b3b73b219d28d0c972323efe1b1545f59ba510d052e",
+            "title": "APOCALYPTICA [MONOCHROME]",
+            "artist": "U-ske feat. 符白牙 obj:1834356",
+            "levels": [
+                {
+                    "level": "11",
+                    "table": "satellite",
+                    "shortName": "sl"
                 }
             ]
         },
@@ -6429,6 +6465,19 @@
                     "level": "乱打8",
                     "table": "16thranda",
                     "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "32decdf14ed13ed26bcf19dedba0f8ef",
+            "sha256": "1168e0378fb43f0ea47bf1b5d30da4daded004a46055d318b110af95749ea2b9",
+            "title": "AcceptAdvent-Border of Life-[DPA]",
+            "artist": "sun3 obj:肴",
+            "levels": [
+                {
+                    "level": "7",
+                    "table": "dpsatellite",
+                    "shortName": "DPsl"
                 }
             ]
         },
@@ -8304,6 +8353,19 @@
                     "level": "7",
                     "table": "dpsatellite",
                     "shortName": "DPsl"
+                }
+            ]
+        },
+        {
+            "md5": "f14357d72c2c11081fd45dc00aa4cffa",
+            "sha256": "b79af9b79e4348b2063c2b5cbde2cd965fa54d3d5d7a4492ce386180d85db7f8",
+            "title": "AirTrip-SF#2-[ANOTHER]",
+            "artist": "TiS",
+            "levels": [
+                {
+                    "level": "1",
+                    "table": "satellite",
+                    "shortName": "sl"
                 }
             ]
         },
@@ -10950,6 +11012,19 @@
                     "level": "1",
                     "table": "udegachi",
                     "shortName": "腕"
+                }
+            ]
+        },
+        {
+            "md5": "b04aaa49064242663973efea2fd2b67c",
+            "sha256": "07788ebe5897be0dccc9bdf721e79c3468ed99e544afc44ce815e4a541219010",
+            "title": "Angel Re-Factory (IR Battle Edit)",
+            "artist": "LV.4 / Remixed M.H. / И from DAC's Angel dust [7key//Factory]",
+            "levels": [
+                {
+                    "level": "2",
+                    "table": "stella",
+                    "shortName": "st"
                 }
             ]
         },
@@ -22812,10 +22887,15 @@
         },
         {
             "md5": "2e5c1d601d53b93b738ecc220c2ec072",
-            "sha256": null,
+            "sha256": "4bfce2efe962697720aa47ff3b29dcadc997e0d0cedce3adcf9b2c242a776eb6",
             "title": "Boring and Monotonous [SP INSANE]",
             "artist": "Star* Remixed by 1112 / obj: tyrcs",
             "levels": [
+                {
+                    "level": "9",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "4",
                     "table": "dystopia",
@@ -24746,10 +24826,15 @@
         },
         {
             "md5": "a5bcfb406710e0e78492cca7690169df",
-            "sha256": null,
+            "sha256": "80e2c0954f486081ca71a0dba312ba0723dd144be3addea328d42c33fe10dc3b",
             "title": "CHASER [DRIZZLE]",
             "artist": "SHIKI obj:Keysa",
             "levels": [
+                {
+                    "level": "2",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "乱打2",
                     "table": "16thranda",
@@ -25322,6 +25407,19 @@
                     "level": "8",
                     "table": "udegachi",
                     "shortName": "腕"
+                }
+            ]
+        },
+        {
+            "md5": "d1498a2e3a9380e0af2c8e421b9b0548",
+            "sha256": null,
+            "title": "CO5M1C R4ILR0AD [L4ST TR41N]",
+            "artist": "kanone obj:ugd",
+            "levels": [
+                {
+                    "level": "乱打12",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -28228,6 +28326,11 @@
                     "level": "3",
                     "table": "new_generation",
                     "shortName": "▼"
+                },
+                {
+                    "level": "sub乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -31424,6 +31527,19 @@
             ]
         },
         {
+            "md5": "92f537401f9cb3584833bab168f29cac",
+            "sha256": null,
+            "title": "Crimson Pure, the Star -Fading Reverie-",
+            "artist": "おみー feat.Eleanor Forte obj:七海",
+            "levels": [
+                {
+                    "level": "乱打7",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "e065513d6b16c941c9d540e2cf20d7d7",
             "sha256": "21de851ca6bd47f619107b0ce87f8629b716d4d6020b44c0282a4add3e04f7cb",
             "title": "Critical Cannonball -Xe-",
@@ -32898,6 +33014,11 @@
                     "level": "4",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -33429,6 +33550,19 @@
                     "level": "10",
                     "table": "satellite",
                     "shortName": "sl"
+                }
+            ]
+        },
+        {
+            "md5": "64434cbed41e1b05c602b83f5b2ce184",
+            "sha256": "60306221fbd87519a7fa6eb78778db8faf9bec9f79d47c1f78d164898533e869",
+            "title": "DANCING KIWI [BIRD]",
+            "artist": "えびです OBJ:PHILO",
+            "levels": [
+                {
+                    "level": "1",
+                    "table": "stella",
+                    "shortName": "st"
                 }
             ]
         },
@@ -38707,10 +38841,15 @@
         },
         {
             "md5": "ba70410b5494ed8b7cdf161908cf9bc4",
-            "sha256": null,
+            "sha256": "16065ba9f75a74dbd4602ea0f51fa0941ecbaf3cfd0a356e1e4f90b3b2fbea9f",
             "title": "Dogma Blade [HEARTFUL]",
             "artist": "数％ウ obj:魔女",
             "levels": [
+                {
+                    "level": "5",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂5",
                     "table": "16thranda",
@@ -40391,9 +40530,9 @@
             "artist": "Team ε Ctrl+Z Generation",
             "levels": [
                 {
-                    "level": "12",
-                    "table": "satellite",
-                    "shortName": "sl"
+                    "level": "0",
+                    "table": "stella",
+                    "shortName": "st"
                 }
             ]
         },
@@ -41179,6 +41318,11 @@
             "title": "ERIS （Another+）",
             "artist": "Grand Thaw / obj:Risky*",
             "levels": [
+                {
+                    "level": "5",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "9",
                     "table": "insane",
@@ -42045,10 +42189,15 @@
         },
         {
             "md5": "b94931469f09b230256eadad8bd752c8",
-            "sha256": null,
+            "sha256": "3c7508bcb537f11936518355e2d1eb0852290e55a116b844cfa5cb41d595c4ff",
             "title": "EXCEED THE D [INSANE]",
             "artist": "69 de 74 BGI:DRIVE.",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "13",
                     "table": "new_generation",
@@ -44133,6 +44282,19 @@
             ]
         },
         {
+            "md5": "c32f4dc87a0380e3b0a7fde14807d454",
+            "sha256": "270193b727fa26f4a8936a60e141d12bba6ec0a43f059aa8d0523427c365caf6",
+            "title": "Endeavor [DELAY-E]",
+            "artist": "ZUN(Arr.sun3) obj:ina",
+            "levels": [
+                {
+                    "level": "11",
+                    "table": "satellite",
+                    "shortName": "sl"
+                }
+            ]
+        },
+        {
             "md5": "3095e46effd1e7b2627880d72aeaef61",
             "sha256": null,
             "title": "Endeavor [ごめんなさい]",
@@ -44461,6 +44623,19 @@
             "levels": [
                 {
                     "level": "乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "99bc6fdaa894516b57cb35140bb70fa3",
+            "sha256": null,
+            "title": "Energetic [!MM0Я74L]",
+            "artist": "Dolphin / obj:IBARAGI_YOSHIMI Movie: 140/fth",
+            "levels": [
+                {
+                    "level": "重発狂10",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -48115,6 +48290,19 @@
             ]
         },
         {
+            "md5": "528b7445564699f91a8b506120c6b0c0",
+            "sha256": "5501991f2a4f2d7637a193444662a952d5504fd4e6530f9a1a28abee7494c095",
+            "title": "FREEDOM DiVE [LAST BOSS]",
+            "artist": "xi / obj:BAECON",
+            "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                }
+            ]
+        },
+        {
             "md5": "05139b32372f05fed6c193b962e20908",
             "sha256": "0215b3a99255d4d22d2e8d344a099673c3463a1bd60fa47f158c5c71a1fae26a",
             "title": "FREEDOM DiVE [Normal]",
@@ -49685,6 +49873,11 @@
             "artist": "Kyuzo Sameura / obj:mirume",
             "levels": [
                 {
+                    "level": "2",
+                    "table": "stella",
+                    "shortName": "st"
+                },
+                {
                     "level": "重発狂2",
                     "table": "16thranda",
                     "shortName": ""
@@ -49889,6 +50082,11 @@
                     "level": "6",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打6",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -50812,7 +51010,7 @@
             "artist": "tarolabo/さ",
             "levels": [
                 {
-                    "level": "1",
+                    "level": "0",
                     "table": "stella",
                     "shortName": "st"
                 }
@@ -51270,6 +51468,19 @@
                     "level": "乱打2",
                     "table": "16thranda",
                     "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "c6f14285a27c9190e04b8952c4b8439a",
+            "sha256": "5368ed7a75c68017ccaaf8f25e761c542fac2b9b80b38c1a8c5aae366878fc1d",
+            "title": "Fleeing Sunlight -DP MARATHON-",
+            "artist": "おみー obj:ka2o",
+            "levels": [
+                {
+                    "level": "6",
+                    "table": "dpsatellite",
+                    "shortName": "DPsl"
                 }
             ]
         },
@@ -51976,6 +52187,19 @@
                     "level": "12",
                     "table": "like_st",
                     "shortName": "集"
+                }
+            ]
+        },
+        {
+            "md5": "73ebb3faa250c95ac33f07261e064afb",
+            "sha256": "cfd6ce7420df4e04df7cf9400f6577b5f60bc40a2d22384e3d323ae767922e07",
+            "title": "Fly up to : the Sky [DP Another]",
+            "artist": "Yu^ta feat. みずにんじん/obj:LLL",
+            "levels": [
+                {
+                    "level": "6",
+                    "table": "dpsatellite",
+                    "shortName": "DPsl"
                 }
             ]
         },
@@ -53173,6 +53397,19 @@
                     "level": "11",
                     "table": "new_generation",
                     "shortName": "▼"
+                }
+            ]
+        },
+        {
+            "md5": "94230ea2b88fb48be25d6d02a3ecf61a",
+            "sha256": null,
+            "title": "Frostwitch [Vanitas]",
+            "artist": "Abel & Kamisys with. ESPITZ (feat.重音テトSV) mov. marierie & VARD & Nima obj:でっていう99",
+            "levels": [
+                {
+                    "level": "重発狂0",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -54688,10 +54925,15 @@
         },
         {
             "md5": "a6771c323d296190f13c4eb7045f27c2",
-            "sha256": null,
+            "sha256": "5b681083c68bd7f58ab306281e3450e3e1aeb075a16489b29fe724f771581c87",
             "title": "GIFT [UNITHER]",
-            "artist": "Notorious(Nota & TRIAL) BGA:inukoro",
+            "artist": "Notorious(Nota & TRIAL) BGA:inukoro / obj:1008",
             "levels": [
+                {
+                    "level": "6",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "10",
                     "table": "new_generation",
@@ -57583,6 +57825,19 @@
                     "level": "乱打4",
                     "table": "16thranda",
                     "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "dfeffc8bdcd1bd972735b98c6d3b0683",
+            "sha256": "66daada81e5c6dec85720c7310d6947adea8412293621b662dbc5399d9642330",
+            "title": "Granblaze(K.S-Another)",
+            "artist": "カラフル・サウンズ・ポート / obj.k-spin",
+            "levels": [
+                {
+                    "level": "2",
+                    "table": "satellite",
+                    "shortName": "sl"
                 }
             ]
         },
@@ -63003,10 +63258,15 @@
         },
         {
             "md5": "73f309b2dd0997e55644b6428c4974f2",
-            "sha256": null,
+            "sha256": "2452ba933ba547087d0b881b39b35122a9923464e65a379411fa25b347877460",
             "title": "Howling the Nightmare (bms edit) [Hexagon]",
             "artist": "Le Dos-on arranged by s-don illust : jubeated / obj.hex",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "3",
                     "table": "dystopia",
@@ -66825,7 +67085,7 @@
             "artist": "polysha/obj:naiya",
             "levels": [
                 {
-                    "level": "2",
+                    "level": "3",
                     "table": "stella",
                     "shortName": "st"
                 },
@@ -71349,10 +71609,15 @@
         },
         {
             "md5": "86c64969c14b754b377fe99a9d21f124",
-            "sha256": null,
+            "sha256": "21a0cbf6c883508235edf0dcac832386e9e1d8ea8fb8947027ef4dbfa09503b1",
             "title": "LAST PROPOZE [ZOI]",
             "artist": "あとぅす feat.橘花音 BGI:りーふぱいザウルス / obj.SUZUKAZEΛ",
             "levels": [
+                {
+                    "level": "2",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "乱打3",
                     "table": "16thranda",
@@ -72285,10 +72550,15 @@
         },
         {
             "md5": "a38700e8b213e4f3ec30399c6e99f9d8",
-            "sha256": null,
-            "title": "La Mort de Notre Soleil -Godslayer- ",
+            "sha256": "9a46d9c7bb2fa299275386f51fb47f604eb2fb616bb01252e84dc45f7f8374c0",
+            "title": "La Mort de Notre Soleil -Godslayer-",
             "artist": "AYhaz / nyannurs obj. tyrcs",
             "levels": [
+                {
+                    "level": "9",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "4",
                     "table": "dystopia",
@@ -72655,10 +72925,15 @@
         },
         {
             "md5": "df4af740dc84007a614ee9d74c6d48e3",
-            "sha256": null,
+            "sha256": "2ddb51800f7380674ba117001f21e6f0eb238b230d72c6f30a0ed393f35b4e5d",
             "title": "Lacrimosa [Mournful]",
             "artist": "Abel & RiraN Movie:Minho Obj:Normid",
             "levels": [
+                {
+                    "level": "9",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂9",
                     "table": "16thranda",
@@ -74895,6 +75170,19 @@
                     "level": "3",
                     "table": "dystopia",
                     "shortName": "dy"
+                }
+            ]
+        },
+        {
+            "md5": "18ed54e6f91c4e7315f6c03885d892a2",
+            "sha256": "8bd7dc2f56b91a9e4e10712c66b9aed006c29629b57c4637322c76cad0b9eed7",
+            "title": "Let's Go With...(TearDrop Remix)feat.Mai/重音テト [ANOTHER]",
+            "artist": "やまだぶりん a.k.a ゲヘナアカモップ BGI:たんっっ",
+            "levels": [
+                {
+                    "level": "1",
+                    "table": "satellite",
+                    "shortName": "sl"
                 }
             ]
         },
@@ -77710,6 +77998,19 @@
             ]
         },
         {
+            "md5": "9905449c1faf4255bccfad2be8b843da",
+            "sha256": "4fa19080b44a8e8bc1b1cf61e188c2f077fade3f12174f6a840dec77c93134ec",
+            "title": "Love & Justice -Ragnarok-",
+            "artist": "フロン / ラズベリル / selene.",
+            "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                }
+            ]
+        },
+        {
             "md5": "c0fd4eec2200ad1a23f7bf31563cb4dc",
             "sha256": null,
             "title": "Love & Justice -Teufel-",
@@ -78240,10 +78541,15 @@
         },
         {
             "md5": "80a5ada4bb522345a935f9fac866fd54",
-            "sha256": null,
+            "sha256": "544209fcca085eb305d510970191c00fe58001890a22ef3f2e933a2817b75f47",
             "title": "Love-Colored Look of the Sky [S2]",
             "artist": "Yu^ta obj:西京極ラム子",
             "levels": [
+                {
+                    "level": "11",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "6",
                     "table": "dystopia",
@@ -79121,10 +79427,15 @@
         },
         {
             "md5": "3ade728dc5f5b830a10e6957429197cf",
-            "sha256": null,
+            "sha256": "c7f8839288dbc4a48d764affffa21f4b9bafcaee47a343d50007f10dbb27a521",
             "title": "Luminaria [Luminus]",
             "artist": "Lime",
             "levels": [
+                {
+                    "level": "10",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂10",
                     "table": "16thranda",
@@ -79980,10 +80291,15 @@
         },
         {
             "md5": "2d36e626233ce354ef3abe6c158a3099",
-            "sha256": null,
+            "sha256": "84d774f6c23eb82262174a5011d278debd3d150a6e160f12ab50e73a7f763734",
             "title": "MA.DA.KA.NA. MAKAIWARS (仮)",
             "artist": "SECRET HEROINE 朝霧-ASAGI- obj tyrcs",
             "levels": [
+                {
+                    "level": "10",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂9",
                     "table": "16thranda",
@@ -81373,7 +81689,7 @@
             "artist": "saaa / BGA : すずあ",
             "levels": [
                 {
-                    "level": "11",
+                    "level": "12",
                     "table": "satellite",
                     "shortName": "sl"
                 },
@@ -81749,9 +82065,14 @@
         {
             "md5": "488462df486b787b9f7907dfdb5af9a1",
             "sha256": "2698bcfd9088d6604be4e62cebfe064617ba10608bfed3de91148fd336d51bf6",
-            "title": "Magical Night Special [あたたかいまほう] ",
+            "title": "Magical Night Special [あたたかいまほう]",
             "artist": "Dogsix mov : 出前 obj : IBARAGI_YOSHIMI",
             "levels": [
+                {
+                    "level": "3",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "22",
                     "table": "solomon",
@@ -82252,6 +82573,11 @@
             "title": "Marion [ゴスロリ探偵]",
             "artist": "kozato obj:mukyu--",
             "levels": [
+                {
+                    "level": "0",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂0",
                     "table": "16thranda",
@@ -82778,10 +83104,15 @@
         },
         {
             "md5": "ec5cfca54e8ce69f662a68bad4db9ee5",
-            "sha256": null,
+            "sha256": "e379cf2c4a53776c176f007886f59f99d350c769aca57b6e371f3000f2453f4e",
             "title": "Meaning of Existence [miracle]",
             "artist": "TKR/obj.もにもに BGA:seizan",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "5",
                     "table": "gachimijoy",
@@ -84574,6 +84905,19 @@
                     "level": "10",
                     "table": "udegachi",
                     "shortName": "腕"
+                }
+            ]
+        },
+        {
+            "md5": "cc4f47393a4ccf44e1261c6f7ba305cc",
+            "sha256": "5381c654e96cb347809e0174fc3e781209e0935d96ef434ff754ff94abb4a9be",
+            "title": "Miracletale -To The Future-",
+            "artist": "kooridori & TRIAL BGA:浪漫映像制作倶楽部 / OBJ:七海",
+            "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
                 }
             ]
         },
@@ -86607,6 +86951,11 @@
                     "level": "5",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打5",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -90259,6 +90608,11 @@
             "levels": [
                 {
                     "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
+                {
+                    "level": "8",
                     "table": "udegachi",
                     "shortName": "腕"
                 },
@@ -90865,6 +91219,11 @@
             "title": "ORDER [Bivdu]",
             "artist": "outlogic obj:1mi",
             "levels": [
+                {
+                    "level": "6",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂6",
                     "table": "16thranda",
@@ -93554,10 +93913,15 @@
         },
         {
             "md5": "0de852e179cfef6b2a133495c9e2bea5",
-            "sha256": null,
+            "sha256": "4f1455313740a0d42407a592b20b94608ef8fcd7b8196acab9a69cf748e065a4",
             "title": "P8107 -Exorbitant-",
             "artist": "onoken obj: qtp13",
             "levels": [
+                {
+                    "level": "7",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "2",
                     "table": "dystopia",
@@ -94326,6 +94690,11 @@
                     "level": "3",
                     "table": "stella",
                     "shortName": "st"
+                },
+                {
+                    "level": "重発狂3",
+                    "table": "16thranda",
+                    "shortName": ""
                 },
                 {
                     "level": "3",
@@ -103518,7 +103887,7 @@
             "artist": "fen obj:momochi",
             "levels": [
                 {
-                    "level": "11",
+                    "level": "12",
                     "table": "satellite",
                     "shortName": "sl"
                 },
@@ -106445,7 +106814,7 @@
             "artist": "jet:tones obj:IBARAGI_YOSHIMI",
             "levels": [
                 {
-                    "level": "2",
+                    "level": "1",
                     "table": "stella",
                     "shortName": "st"
                 },
@@ -107243,7 +107612,7 @@
                     "shortName": "▼"
                 },
                 {
-                    "level": "乱打12",
+                    "level": "sub乱打12",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -107886,9 +108255,14 @@
         {
             "md5": "8e5d3a8fe5b5b61462973db1dc63d5b2",
             "sha256": "ce92243ee52da2ebd59df0b21c37ef22525ee66734438931c02c668376498034",
-            "title": "SCARLET NIGHT RESIDENT [Nightmare] ",
+            "title": "SCARLET NIGHT RESIDENT [Nightmare]",
             "artist": "lixound mov:AiLANE / obj:ugd",
             "levels": [
+                {
+                    "level": "2",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "21",
                     "table": "solomon",
@@ -108479,7 +108853,7 @@
             "artist": "eye burn / obj.meisaiidol Reading: 冬乃桜",
             "levels": [
                 {
-                    "level": "2",
+                    "level": "3",
                     "table": "stella",
                     "shortName": "st"
                 },
@@ -111835,6 +112209,11 @@
                     "level": "2",
                     "table": "new_generation",
                     "shortName": "▼"
+                },
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -113441,10 +113820,15 @@
         },
         {
             "md5": "21b57b9a05b5de8a9b95ca43cdb09788",
-            "sha256": null,
+            "sha256": "888334ed18ea3082b81d25a66ae25a693e0d14c570e29bff53c9be3b6f6f012d",
             "title": "Sirens [akather]",
-            "artist": "",
+            "artist": "Echo obj: akasaka",
             "levels": [
+                {
+                    "level": "6",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂6",
                     "table": "16thranda",
@@ -115768,6 +116152,19 @@
             ]
         },
         {
+            "md5": "f38a5b304b2987ef2aac7667d819bfa6",
+            "sha256": "16621f2d25ac46ab4d51cc388e5b84799f0d7d529e6d353c3c516243624c6b39",
+            "title": "Stargaze [DP]",
+            "artist": "HAKT obj:ka2o",
+            "levels": [
+                {
+                    "level": "3",
+                    "table": "dpsatellite",
+                    "shortName": "DPsl"
+                }
+            ]
+        },
+        {
             "md5": "c59cb869f9a6d9e531312ca841d98e31",
             "sha256": "a1ff15f8287f48fbfd8f87f05b871abd7ae718d9d2c6b2ec05110a7326cffe77",
             "title": "Stargaze [EX]",
@@ -116518,10 +116915,15 @@
         },
         {
             "md5": "d9105badd4619c0814291c1417996cad",
-            "sha256": null,
+            "sha256": "3df95e898aaa9be0f2c925d2fd06c30f133e45b77fe9e917038765b190072717",
             "title": "Stellaria sabun",
             "artist": "Lime obj:akasaka",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "3",
                     "table": "dystopia",
@@ -124532,7 +124934,7 @@
             "artist": "-45 obj:PiPiNeko",
             "levels": [
                 {
-                    "level": "10",
+                    "level": "11",
                     "table": "stella",
                     "shortName": "st"
                 },
@@ -132492,6 +132894,19 @@
             ]
         },
         {
+            "md5": "91e6e3dfc8070f251e9b974331bf7ba5",
+            "sha256": "a36198f380af68e2feda44c304a9b3dae76cd11ecfa978836296bec0ea58ddc9",
+            "title": "Winter Gals -ANOTHER-",
+            "artist": "DEMK",
+            "levels": [
+                {
+                    "level": "0",
+                    "table": "satellite",
+                    "shortName": "sl"
+                }
+            ]
+        },
+        {
             "md5": "feb8ba8b2575719616dced58a218a185",
             "sha256": "fbc7022812a097e5a10fde9c39e55003af981125690c3446e25010ed84156129",
             "title": "Winter harbor",
@@ -134158,10 +134573,15 @@
         },
         {
             "md5": "0de09bb41708f555c225fb22774d1290",
-            "sha256": null,
+            "sha256": "dd09e3ab7bae9f7ecc3b28a6dc44b52121a26428a7daca7601b5985156eba88f",
             "title": "YAKUI [Immortal]",
             "artist": "はがね bgi.ばんぶー / arr&obj:potechang",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "重発狂8",
                     "table": "16thranda",
@@ -137300,6 +137720,19 @@
             ]
         },
         {
+            "md5": "df030965072b1e3b5eaf6cf1b91ed98c",
+            "sha256": "35188393ab3dcad7fa8639e745f2d8c454ef30fdfa24900b61f82e092efca217",
+            "title": "analog sky [MANIAC(fix)]",
+            "artist": "knot / iimode-do obj.quad",
+            "levels": [
+                {
+                    "level": "4",
+                    "table": "satellite",
+                    "shortName": "sl"
+                }
+            ]
+        },
+        {
             "md5": "99126f3011628fbb58404692cecb32a5",
             "sha256": null,
             "title": "another justice (他所は他所　うちはうち)",
@@ -137708,6 +138141,11 @@
                     "level": "2",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -138865,6 +139303,19 @@
             ]
         },
         {
+            "md5": "7aca489d80449c70ad573f97fc4120bc",
+            "sha256": "38c4353d2c664270620b22cd0f667232c982f1f741452ba3488c86251e58c383",
+            "title": "carnation [etude for beginner]",
+            "artist": "ああああ И",
+            "levels": [
+                {
+                    "level": "11",
+                    "table": "satellite",
+                    "shortName": "sl"
+                }
+            ]
+        },
+        {
             "md5": "a87c666d3232097ac5359d6913ad5b23",
             "sha256": "7c45fdaef1760436d3cc82f75dff80db17a7f6cefc327b9c897620f71dfd00cf",
             "title": "carnation [for expert]",
@@ -139460,6 +139911,19 @@
                     "level": "7",
                     "table": "dpinsane",
                     "shortName": "DP★"
+                }
+            ]
+        },
+        {
+            "md5": "fa60610c7034ea6d11188827b8969903",
+            "sha256": "d516f2715ec10b32f73f78456b90f0ea16cd7ed7f8bafc8432628e7b23b4acd9",
+            "title": "cold planet (Oceanfront City Remix) [KF]",
+            "artist": "knot / Yamajet BGA: ichiAIR / obj.puppy",
+            "levels": [
+                {
+                    "level": "10",
+                    "table": "satellite",
+                    "shortName": "sl"
                 }
             ]
         },
@@ -151803,10 +152267,15 @@
         },
         {
             "md5": "6c8083d239d3800ded1957995ceb5b2c",
-            "sha256": null,
+            "sha256": "15818e5d5918647389523ee5da108901775f737089d506c9e0d3f8393adb3f8b",
             "title": "res extensa [SABOTHER]",
-            "artist": "adamthix",
+            "artist": "adamthix/さ",
             "levels": [
+                {
+                    "level": "5",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "3",
                     "table": "overjoy",
@@ -152486,6 +152955,11 @@
                     "level": "1",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "sub乱打1",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -154243,10 +154717,15 @@
         },
         {
             "md5": "635c37fb92dc077b5fc125a23cce4d6f",
-            "sha256": null,
+            "sha256": "cd972ff41ea4d2335a5b1ef6a2b61a1132f20db1fbe6e761233d159701cc80cc",
             "title": "story of dreamers [nightmare]",
             "artist": "ノア remixed by otokaz obj:1008",
             "levels": [
+                {
+                    "level": "1",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "1",
                     "table": "gachimijoy",
@@ -156522,6 +157001,19 @@
             ]
         },
         {
+            "md5": "384279f7dad7814c23836611c4c7ebf9",
+            "sha256": null,
+            "title": "tinnitus [Tiger's Earth Power]",
+            "artist": "SP-# obj.ゴールドタイガー",
+            "levels": [
+                {
+                    "level": "重発狂5",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "ff52797ef9b4e23b460228e374524a6f",
             "sha256": "8e2ba1438d2fcb35e8c71b65cbf3f58a88cc7a6220d1d352db711c2180ef3992",
             "title": "tinnitus [load]",
@@ -156643,6 +157135,11 @@
             "title": "tsuMo (8000All) (original:DooooorrrrrA!! / XxxxxxX) (chuuren)",
             "artist": "DJ Saw-Low obj:Frs1pw",
             "levels": [
+                {
+                    "level": "9",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "27",
                     "table": "solomon",
@@ -161061,6 +161558,19 @@
                     "level": "3",
                     "table": "satellite",
                     "shortName": "sl"
+                }
+            ]
+        },
+        {
+            "md5": "658ccecc4136ed4a4572a2cc3c45f63b",
+            "sha256": "2672d197c576faa3df25045754114cdc88273c4e72efa21d2340aa2221f04cd4",
+            "title": "あなた - ごめんなさいーえっくす-",
+            "artist": "mitssi feat. SeeU / obj:Monsta Movie: Sabhwa Note: LiTaNia",
+            "levels": [
+                {
+                    "level": "7",
+                    "table": "stella",
+                    "shortName": "st"
                 }
             ]
         },
@@ -166464,10 +166974,15 @@
         },
         {
             "md5": "8b01d413c3f73f51e43536e2c04e1df8",
-            "sha256": null,
+            "sha256": "3a5e030a41500081bc70ea28e7cdf00317788b79988b966e040b4d87759243ac",
             "title": "アフェクション・ラヴ [魅酔]",
             "artist": "kei_iwata 監督：KeiuO 美術監督：内村徹",
             "levels": [
+                {
+                    "level": "11",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "16",
                     "table": "new_generation",
@@ -168004,8 +168519,13 @@
             "md5": "630a648ca7e67b83fab9276b365b434b",
             "sha256": "349c6b6ad417f20926a746f1fccaa33f94b671a53002c949ab0e64ee947038a8",
             "title": "エヴァネセント [SP INSANE]",
-            "artist": "",
+            "artist": "stuv + qfeileadh bms:stuv | mov:kazari | obj:saaa",
             "levels": [
+                {
+                    "level": "0",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "19",
                     "table": "solomon",
@@ -171614,6 +172134,11 @@
             "artist": "Nuekawa BGI:まりも obj:toraji",
             "levels": [
                 {
+                    "level": "2",
+                    "table": "stella",
+                    "shortName": "st"
+                },
+                {
                     "level": "重発狂2",
                     "table": "16thranda",
                     "shortName": ""
@@ -172388,9 +172913,14 @@
         {
             "md5": "598ad0b7c6904962da8091bcd6999d1f",
             "sha256": "a4641d3922b860533003119f8139380dcc0e6cab13136dcdb0d35ed23c32f1d2",
-            "title": "スーパーマーケット モルフ　テーマソング [HEARTFUL]\r",
+            "title": "スーパーマーケット モルフ　テーマソング [HEARTFUL]",
             "artist": "店長:大前 司 | 鮮魚担当:はらもりよしな | 青果担当:ayame | 精肉担当:LLRK | 惣菜担当:魔女",
             "levels": [
+                {
+                    "level": "1",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "2",
                     "table": "like_st",
@@ -172811,6 +173341,19 @@
                     "level": "4",
                     "table": "new_generation",
                     "shortName": "▼"
+                }
+            ]
+        },
+        {
+            "md5": "8c2396060415226933be410d696024a0",
+            "sha256": "dc7cd1895b0867b316a2cec84f92f74c98f104003335905716559b14186738ca",
+            "title": "タイムリープで君を救う音頭 [HEARTLESS]",
+            "artist": "momo★yama obj:魔女",
+            "levels": [
+                {
+                    "level": "9",
+                    "table": "stella",
+                    "shortName": "st"
                 }
             ]
         },
@@ -173782,6 +174325,11 @@
             "levels": [
                 {
                     "level": "5",
+                    "table": "stella",
+                    "shortName": "st"
+                },
+                {
+                    "level": "5",
                     "table": "udegachi",
                     "shortName": "腕"
                 },
@@ -174359,7 +174907,7 @@
                     "shortName": "✡"
                 },
                 {
-                    "level": "重発狂1",
+                    "level": "重発狂3",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -176279,6 +176827,19 @@
             ]
         },
         {
+            "md5": "b8bca419bb89cccdc0fde35d631ff6d0",
+            "sha256": null,
+            "title": "バーチャルセラピー [乱打ASMR]",
+            "artist": "ふぃるまーち！（CV：ちょこ＆藍月なくる＆山田じぇみ子） MV: うまるつふり ＆ 自動車 原付 obj:でっていう99",
+            "levels": [
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "6c0d37102eddd177de86a304b95c647a",
             "sha256": "85068795dc0950fc82cdc61366c25c47fe7cb7206d660441d6799bb8f5fedf4e",
             "title": "バーチャルセラピー [物量セラピー]",
@@ -176689,6 +177250,19 @@
                     "level": "2",
                     "table": "like_st",
                     "shortName": "集"
+                }
+            ]
+        },
+        {
+            "md5": "cb0f2750594c6376daa704ce2a397e9c",
+            "sha256": "7547dfa885e418b266de55980b650ce927871a8cb6c4fc49acf761d2aeb08fdb",
+            "title": "ヒュブリスの頂に聳えるのは [SP ANOTHER]",
+            "artist": "qfeileadh feat.のあ Movie:Maeus / Illust:linglvz",
+            "levels": [
+                {
+                    "level": "1",
+                    "table": "satellite",
+                    "shortName": "sl"
                 }
             ]
         },
@@ -180258,7 +180832,7 @@
             "artist": "しーけー obj:mute",
             "levels": [
                 {
-                    "level": "0",
+                    "level": "1",
                     "table": "stella",
                     "shortName": "st"
                 },
@@ -180864,10 +181438,15 @@
         },
         {
             "md5": "447b6b0e912923da96a4e6d78f26468f",
-            "sha256": null,
+            "sha256": "a0b7b7d1983a028d15d6c22e0b76435aa57bba5ebffaabc7a5fa5a015485a363",
             "title": "ルーネイトエルフ～霧の湖の物語～ [KANITHER]",
             "artist": "9-zen obj.かに",
             "levels": [
+                {
+                    "level": "9",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "乱打8",
                     "table": "16thranda",
@@ -181179,10 +181758,15 @@
         },
         {
             "md5": "248df57fceeb8ae7667014eab37ab5e2",
-            "sha256": null,
+            "sha256": "b6caa0ec9f0eb3cbd1f0dae778310f7b1d49d94372c1b9e7ce9a7e2ecacf4d53",
             "title": "ロスト：ユートピアと真理と純粋の極彩世界 -ディストピアと狂気と混沌の黄昏世界-",
             "artist": "Sound piercer & Sobrem / selene.",
             "levels": [
+                {
+                    "level": "11",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "5",
                     "table": "dystopia",
@@ -183991,10 +184575,15 @@
         },
         {
             "md5": "ba156bdb9f1281dfffdd99a76e12c738",
-            "sha256": null,
+            "sha256": "ac82959c4173e7fb9d741ec27d51aac85377485f0c6625c9c0db8efe7899bb74",
             "title": "冥府蒸気質香味関数卵祭 [春宵一刻値千金]",
             "artist": "6CHA9N mov: ミツメサチ obj:でっていう99",
             "levels": [
+                {
+                    "level": "8",
+                    "table": "satellite",
+                    "shortName": "sl"
+                },
                 {
                     "level": "乱打8",
                     "table": "16thranda",
@@ -184830,8 +185419,13 @@
             "md5": "cee6ca596e55954864cab21ec8bcca96",
             "sha256": "ed4a4add378e3bfb9972cea4e36a2c34e52887a0e7621e23a0025c2e229e34e9",
             "title": "名もなき [HEARTFUL]",
-            "artist": "大前 司 movie:空読無 白眼 & 銹月",
+            "artist": "大前 司 movie:空読無 白眼 & 銹月 / obj:魔女",
             "levels": [
+                {
+                    "level": "6",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "4",
                     "table": "overjoy",
@@ -187080,6 +187674,19 @@
             ]
         },
         {
+            "md5": "80c8d8964ec848517a82fedc91f33ca5",
+            "sha256": null,
+            "title": "夜空の星に願いを込めて [Miracle]",
+            "artist": "鈎兎(KagiUsagi) / obj.meisaiidol",
+            "levels": [
+                {
+                    "level": "重発狂8",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "37cc734cb35cc8f74fa0f36d2ae0e916",
             "sha256": "9c1326cd262a970475d94b2f3fb3411a1249d64d6ead9a91caee25573f13d7ce",
             "title": "夜間飛行トラベラー [DP MANIAC]",
@@ -187648,6 +188255,19 @@
                     "level": "sub重発狂4",
                     "table": "16thranda",
                     "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "f0b3971acc700a79a2207dab9c657962",
+            "sha256": "365ef12e9d525dac6fae157af9e61ac751254a7f95c2d5253da93590b3acfe0d",
+            "title": "夢幻開華 [DP 202THER+]",
+            "artist": "YuKa feat.No.7 obj:plum",
+            "levels": [
+                {
+                    "level": "7",
+                    "table": "dpsatellite",
+                    "shortName": "DPsl"
                 }
             ]
         },
@@ -197373,7 +197993,7 @@
             "artist": "しゃのあ / obj:mordy",
             "levels": [
                 {
-                    "level": "5",
+                    "level": "6",
                     "table": "dpsatellite",
                     "shortName": "DPsl"
                 }
@@ -204005,24 +204625,6 @@
             ]
         },
         {
-            "md5": "49289319f1b5fcd916de2663eac910d9",
-            "sha256": "200fd8a6205ae66122d8f74905f0639891aeb1c21fb51afca21ba0f305b97632",
-            "title": "舞姫 ～buki～　 [無姫]",
-            "artist": "HOUJIROU / obj:BAECON",
-            "levels": [
-                {
-                    "level": "8",
-                    "table": "satellite",
-                    "shortName": "sl"
-                },
-                {
-                    "level": "13",
-                    "table": "new_generation",
-                    "shortName": "▼"
-                }
-            ]
-        },
-        {
             "md5": "357d04fd549a574a147f8fa44b11e614",
             "sha256": "fade61b9553f76e98c1af771049d6b55e8d9f8cbdd9f8d0b1eafb759ac29d7d4",
             "title": "舞姫 ～buki～　[★Beginner]",
@@ -204032,6 +204634,19 @@
                     "level": "1",
                     "table": "satellite",
                     "shortName": "sl"
+                }
+            ]
+        },
+        {
+            "md5": "49289319f1b5fcd916de2663eac910d9",
+            "sha256": null,
+            "title": "舞姫 ～buki～　[無姫]",
+            "artist": "HOUJIROU",
+            "levels": [
+                {
+                    "level": "13",
+                    "table": "new_generation",
+                    "shortName": "▼"
                 }
             ]
         },
@@ -204502,6 +205117,11 @@
             "title": "花鳥風月 [お祭り運営委員会]",
             "artist": "Phorni obj:TAKANASHI_HOSHINO",
             "levels": [
+                {
+                    "level": "3",
+                    "table": "stella",
+                    "shortName": "st"
+                },
                 {
                     "level": "3",
                     "table": "udegachi",
@@ -206481,24 +207101,6 @@
             ]
         },
         {
-            "md5": "6b75dbd7374feeb66011bfca6f6830e1",
-            "sha256": "90177ff1cf0a464bdc507086c7b632c3959407b91a70bdb92fd7fa879bdb745a",
-            "title": "超度 -Go Beyond- [FATALITY]",
-            "artist": "Daily天利 BGA by / obj O",
-            "levels": [
-                {
-                    "level": "26",
-                    "table": "solomon",
-                    "shortName": "✡"
-                },
-                {
-                    "level": "重発狂8",
-                    "table": "16thranda",
-                    "shortName": ""
-                }
-            ]
-        },
-        {
             "md5": "2ea69cd42b0143a7d5e35c32cf4b8995",
             "sha256": "9927e5f16358a57c65046700d035c9d85c7aa85709535bbc1512976e8a325a74",
             "title": "超度 -Go Beyond- [HEARTFUL]",
@@ -206537,6 +207139,29 @@
             "levels": [
                 {
                     "level": "重発狂6",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "6b75dbd7374feeb66011bfca6f6830e1",
+            "sha256": "90177ff1cf0a464bdc507086c7b632c3959407b91a70bdb92fd7fa879bdb745a",
+            "title": "超度 [FATALITY]",
+            "artist": "Daily天利 BGA by / obj O",
+            "levels": [
+                {
+                    "level": "8",
+                    "table": "stella",
+                    "shortName": "st"
+                },
+                {
+                    "level": "26",
+                    "table": "solomon",
+                    "shortName": "✡"
+                },
+                {
+                    "level": "重発狂8",
                     "table": "16thranda",
                     "shortName": ""
                 }

@@ -563,6 +563,17 @@
             "site_url": "https://stellabms.xyz/song/2201"
         },
         {
+            "id": 8086,
+            "md5": "1d6d2a32fe2bd1562d933ff19dd04b8e",
+            "sha256": "b9bce5ba030ca5bf2daa94b5a66dd28c9330800a47af2efacc3e44b927e7ebf1",
+            "title": "nightmare -Twilight-",
+            "artist": "U-hey Seta feat.madoka* / selene.",
+            "url": "https://drive.google.com/file/d/1LmHKoNAV1mTH8SCPN90pEG538nZflpso/view?usp=sharing",
+            "url_diff": "https://stellabms.xyz/upload/2927",
+            "level": "3",
+            "site_url": "https://stellabms.xyz/song/8086"
+        },
+        {
             "id": 1886,
             "md5": "419723373edcfa46b8437a45226fbcc1",
             "sha256": "69ccb5b5e69a955ed724beac37297763bb7b9b0a69481e3c803576d5d2dcae82",
@@ -770,6 +781,17 @@
             "url_diff": "",
             "level": "4",
             "site_url": "https://stellabms.xyz/song/1635"
+        },
+        {
+            "id": 1450,
+            "md5": "98e341e00e7355fe03132f6da49dc07f",
+            "sha256": "b1cff55b1d0cf3e2175d3d226827779ca0b1831ae77b8cc80828dd60542bfffa",
+            "title": "明空リュウセイグン [Daybreak]",
+            "artist": "idzuchi takl feat. TEA",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=356&event=123",
+            "url_diff": "https://drive.google.com/open?id=1UditZQwydvQ3SfGtynoFGyXvBtGI1WMJ",
+            "level": "4",
+            "site_url": "https://stellabms.xyz/song/1450"
         },
         {
             "id": 7023,
