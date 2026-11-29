@@ -1,5 +1,5 @@
 {
-    "Last Update": "2026-11-22 20:08:10",
+    "Last Update": "2026-11-29 21:08:48",
     "tables": [
         "satellite",
         "stella",
@@ -42202,6 +42202,11 @@
                     "level": "13",
                     "table": "new_generation",
                     "shortName": "▼"
+                },
+                {
+                    "level": "乱打8",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -68525,6 +68530,11 @@
                     "level": "3",
                     "table": "overjoy",
                     "shortName": "★★"
+                },
+                {
+                    "level": "sub重発狂4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -137729,6 +137739,11 @@
                     "level": "4",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -150160,6 +150175,11 @@
                     "level": "23",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "sub重発狂4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
