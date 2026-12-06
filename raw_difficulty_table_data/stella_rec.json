@@ -1025,6 +1025,17 @@
             "site_url": "https://stellabms.xyz/song/300"
         },
         {
+            "id": 1870,
+            "md5": "44a242e411cb99e924b26cfa342413f1",
+            "sha256": "bbc4276965fc8ff9534bcc3fa4df42f02220fa0ed380ff164575087e7c53c790",
+            "title": "宵桜回廊 [狂]",
+            "artist": "佐久丸(sak vs wumalutsufuri) obj:sak",
+            "url": "https://event.yaruki0.net/VSevent/impression/47",
+            "url_diff": "",
+            "level": "4",
+            "site_url": "https://stellabms.xyz/song/1870"
+        },
+        {
             "id": 5832,
             "md5": "58e5de4a2ce0ea6b106b88cc04f941a3",
             "sha256": "a96f556c03b9801b0cc4bb84dceea9cb1dbf4071ce586ff721b55024046351c3",
@@ -1111,6 +1122,17 @@
             "url_diff": "https://stellabms.xyz/upload/4111",
             "level": "5",
             "site_url": "https://stellabms.xyz/song/6546"
+        },
+        {
+            "id": 6539,
+            "md5": "1a9b6084b9abff615720ce5d84c33d27",
+            "sha256": "5b37418d02afc325d2e828b71c32a10cc19742861927b8bf33b9d092640fa41c",
+            "title": "orbitalgazer (KILONOVA)",
+            "artist": "qfeileadh Illust:linglvz",
+            "url": "http://k-bms.com/party_pabat/party.jsp?board_num=23&num=38&order=reg&odtype=a",
+            "url_diff": "",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/6539"
         },
         {
             "id": 4064,
@@ -1300,6 +1322,17 @@
             "site_url": "https://stellabms.xyz/song/5617"
         },
         {
+            "id": 1663,
+            "md5": "0c5a038e9fedb4c799051da04b3925d0",
+            "sha256": "84f76ee231e66c57808e10e87b2b0fd89400616365dbe8f9e494e90c1b28c8bc",
+            "title": "-雪月花- [Hexagon]",
+            "artist": "SOMON obj.hex",
+            "url": "https://venue.bmssearch.net/ippaitukuru2019/51",
+            "url_diff": "https://dl.dropboxusercontent.com/s/xwiu3epmae5el0t/%E2%98%85%E2%98%855%20-%E9%9B%AA%E6%9C%88%E8%8A%B1-%20%5BHexagon%5D.zip",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/1663"
+        },
+        {
             "id": 197,
             "md5": "048a48b58695b98537fd0a33ef1d17fd",
             "sha256": "992942784954ba42a02a73b5ee42f247d8486a571f4149c576fa6cf11c6758cb",
@@ -1421,6 +1454,17 @@
             "site_url": "https://stellabms.xyz/song/8337"
         },
         {
+            "id": 7067,
+            "md5": "3c9f971bab8debea33da16acd9355f8c",
+            "sha256": "28410756356b7c9fe652eb14983213754952621cd86a855c747d558dfe58a184",
+            "title": "World See Night [Deliberate Opaqueness]",
+            "artist": "CYLTIE. obj:Guanacoite",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=11&event=126",
+            "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/05324.zip",
+            "level": "8",
+            "site_url": "https://stellabms.xyz/song/7067"
+        },
+        {
             "id": 5446,
             "md5": "8e06aab7672b3fd3aefb61e3f961d28f",
             "sha256": "6ee27522c17713f50cb7453ab2022f2c68fad66f32a02ec57af4fd6cf5883506",
@@ -1474,6 +1518,17 @@
             "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/00912.zip",
             "level": "9",
             "site_url": "https://stellabms.xyz/song/712"
+        },
+        {
+            "id": 7805,
+            "md5": "068d285479ce0d3ed9fd87a2d12ae7b9",
+            "sha256": "7e3ae036bd0e0777c8420d52ce5fcbd1b61117313bd93b6e11d0e69dd1f5448d",
+            "title": "CUNNY TRIO [Immortal]",
+            "artist": "福建高速音楽研究学会（猫龍+DJ NORMAL1ZER+DJ Momo）/ obj:potechang",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=28&event=148",
+            "url_diff": "https://stellabms.xyz/upload/5726",
+            "level": "10",
+            "site_url": "https://stellabms.xyz/song/7805"
         },
         {
             "id": 407,

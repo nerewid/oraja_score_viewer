@@ -959,6 +959,17 @@
             "site_url": "https://stellabms.xyz/song/6170"
         },
         {
+            "id": 7124,
+            "md5": "0cdbaf3106bf3ee4391e7415d74262d4",
+            "sha256": "3ae91ef17fa2301f071fea1ef62b1596ee0d8a8e5b718143fab5bb3a63899679",
+            "title": "溶けたアイス、キミの声 [45 ICE CREAM]",
+            "artist": "kei_iwata feat.Noa / obj:どくだみ草 movie:tolz",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=403&event=133",
+            "url_diff": "https://stellabms.xyz/upload/5439",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/7124"
+        },
+        {
             "id": 2114,
             "md5": "4f49e165b2222bab7afd1015c62f7940",
             "sha256": "71a405caf5145d32806e44c971e2f885b8d7068fa0b3ecf236d1e75bb718cef5",
@@ -1837,6 +1848,17 @@
             "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/01106.zip",
             "level": "12",
             "site_url": "https://stellabms.xyz/song/865"
+        },
+        {
+            "id": 7340,
+            "md5": "05c4fa756c450a551d973a16409c8785",
+            "sha256": "64f3e01262246f9bfe4ad671f64ed4a448d92a4c7f86685fae17bd86464c6263",
+            "title": "CAT ROTATION [ねこ認識]",
+            "artist": "かたぎり BGA: mst",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=24&event=148",
+            "url_diff": "",
+            "level": "12",
+            "site_url": "https://stellabms.xyz/song/7340"
         },
         {
             "id": 7865,
