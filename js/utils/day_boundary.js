@@ -2,6 +2,7 @@
 // 深夜プレイをまとめたい場合に、0時ではなく指定した時刻を日の境界として扱う
 
 import { t } from '../i18n.js';
+import { readStorage, writeStorage } from './storage.js';
 
 const DAY_BOUNDARY_STORAGE_KEY = 'dayBoundaryHour';
 
@@ -10,25 +11,8 @@ const DAY_BOUNDARY_STORAGE_KEY = 'dayBoundaryHour';
  * 未保存・不正値の場合は0（従来通り0時切り替え）にフォールバックする。
  */
 export function getDayBoundaryHour() {
-    try {
-        const stored = localStorage.getItem(DAY_BOUNDARY_STORAGE_KEY);
-        const hour = parseInt(stored, 10);
-        if (Number.isInteger(hour) && hour >= 0 && hour <= 23) {
-            return hour;
-        }
-    } catch (error) {
-        // localStorageが使えない環境では黙って無視する
-    }
-    return 0;
-}
-
-// 日付の切り替え時刻を保存する
-function setDayBoundaryHour(hour) {
-    try {
-        localStorage.setItem(DAY_BOUNDARY_STORAGE_KEY, String(hour));
-    } catch (error) {
-        // localStorageが使えない環境では黙って無視する
-    }
+    const hour = parseInt(readStorage(DAY_BOUNDARY_STORAGE_KEY), 10);
+    return Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : 0;
 }
 
 /**
@@ -53,7 +37,7 @@ function renderOptions(select) {
 }
 
 // 日付切り替え時刻セレクタを初期化する（select要素の生成・保存値の復元・変更時の保存）
-export function initDayBoundarySelector() {
+function initDayBoundarySelector() {
     const select = document.getElementById('day-boundary-select');
     if (!select) return;
 
@@ -61,7 +45,7 @@ export function initDayBoundarySelector() {
 
     select.addEventListener('change', () => {
         const hour = parseInt(select.value, 10);
-        setDayBoundaryHour(Number.isInteger(hour) ? hour : 0);
+        writeStorage(DAY_BOUNDARY_STORAGE_KEY, String(Number.isInteger(hour) ? hour : 0));
     });
 
     // 言語切り替え時にoptionの表記を現在の言語で再生成する
@@ -70,6 +54,4 @@ export function initDayBoundarySelector() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    initDayBoundarySelector();
-});
+document.addEventListener('DOMContentLoaded', initDayBoundarySelector);

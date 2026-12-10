@@ -18,11 +18,7 @@ export function initializePagination() {
 
         // アイテムの表示/非表示
         allItems.forEach((item, index) => {
-            if (index >= startIndex && index < endIndex) {
-                item.style.display = '';
-            } else {
-                item.style.display = 'none';
-            }
+            item.style.display = (index >= startIndex && index < endIndex) ? '' : 'none';
         });
 
         // ページ情報更新
@@ -38,16 +34,11 @@ export function initializePagination() {
         // ボタンの有効/無効
         const disableFirst = currentPage === 1;
         const disableLast = currentPage === totalPages || totalPages === 0;
-
-        const firstBtn = document.getElementById('results-first-page');
-        const prevBtn = document.getElementById('results-prev-page');
-        const nextBtn = document.getElementById('results-next-page');
-        const lastBtn = document.getElementById('results-last-page');
-
-        if (firstBtn) firstBtn.disabled = disableFirst;
-        if (prevBtn) prevBtn.disabled = disableFirst;
-        if (nextBtn) nextBtn.disabled = disableLast;
-        if (lastBtn) lastBtn.disabled = disableLast;
+        const disabledByButton = { first: disableFirst, prev: disableFirst, next: disableLast, last: disableLast };
+        for (const [name, disabled] of Object.entries(disabledByButton)) {
+            const button = document.getElementById(`results-${name}-page`);
+            if (button) button.disabled = disabled;
+        }
 
         // スクロールを上部に
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -78,42 +69,26 @@ export function initializePagination() {
         }
     }
 
-    // イベントリスナー
-    const firstBtn = document.getElementById('results-first-page');
-    const prevBtn = document.getElementById('results-prev-page');
-    const nextBtn = document.getElementById('results-next-page');
-    const lastBtn = document.getElementById('results-last-page');
-    const itemsSelect = document.getElementById('results-items-per-page');
+    // イベントリスナー: 各ボタンの移動先ページを返す関数（移動しない場合は null）
+    const getTotalPages = () => Math.ceil(totalItems / itemsPerPage);
+    const navigation = {
+        first: () => 1,
+        prev: () => (currentPage > 1 ? currentPage - 1 : null),
+        next: () => (currentPage < getTotalPages() ? currentPage + 1 : null),
+        last: () => getTotalPages(),
+    };
+    for (const [name, getTargetPage] of Object.entries(navigation)) {
+        const button = document.getElementById(`results-${name}-page`);
+        if (!button) continue;
+        button.addEventListener('click', () => {
+            const targetPage = getTargetPage();
+            if (targetPage === null) return;
+            currentPage = targetPage;
+            updatePagination();
+        });
+    }
 
-    if (firstBtn) {
-        firstBtn.addEventListener('click', () => {
-            currentPage = 1;
-            updatePagination();
-        });
-    }
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            if (currentPage > 1) {
-                currentPage--;
-                updatePagination();
-            }
-        });
-    }
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            const totalPages = Math.ceil(totalItems / itemsPerPage);
-            if (currentPage < totalPages) {
-                currentPage++;
-                updatePagination();
-            }
-        });
-    }
-    if (lastBtn) {
-        lastBtn.addEventListener('click', () => {
-            currentPage = Math.ceil(totalItems / itemsPerPage);
-            updatePagination();
-        });
-    }
+    const itemsSelect = document.getElementById('results-items-per-page');
     if (itemsSelect) {
         itemsSelect.addEventListener('change', (e) => {
             itemsPerPage = parseInt(e.target.value);

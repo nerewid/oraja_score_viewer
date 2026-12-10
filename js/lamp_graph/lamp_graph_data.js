@@ -1,9 +1,7 @@
 // --- データ取得・処理モジュール ---
 
-import { sqlPromise } from '../db_uploader.js';
+import { sqlPromise, scoreDbData, songdataDbData } from '../db_uploader.js';
 import { getSha256ToMd5Map } from '../score_change_to_json.js';
-import { scoreDbData } from '../db_uploader.js';
-import { songdataDbData } from '../db_uploader.js';
 import { executeBatchQuery } from '../utils/batch-query.js';
 import { logger } from '../utils/logger.js';
 import { fetchJson, extractTablesArray } from '../utils/table_loader.js';
@@ -81,29 +79,21 @@ async function loadSongData(internalFileName) {
  * 指定された複数のSHA256ハッシュに対応するスコアデータをscoreDbData(Uint8Array)から一括取得する
  * @param {Array<string>} sha256List - 取得したいスコアのSHA256ハッシュ値の配列
  * @param {number} selectedLnModeValue - LNモード値
- * @returns {Promise<Map<string, { clear: number, minbp: number | null }>>} - SHA256をキーとしたスコアデータのMap
+ * @returns {Promise<Map<string, { clear: number, minbp: number | null, notes: number, exscore: number }>>} - SHA256をキーとしたスコアデータのMap
  */
 async function getScoresBySha256s(sha256List, selectedLnModeValue) {
     const modeNum = parseInt(selectedLnModeValue, 10);
-    const queryTemplate = `SELECT sha256, clear, minbp, notes, mode, epg, lpg, egr, lgr FROM score WHERE mode = ${modeNum} AND sha256 IN ({placeholders})`;
+    const queryTemplate = `SELECT sha256, clear, minbp, notes, epg, lpg, egr, lgr FROM score WHERE mode = ${modeNum} AND sha256 IN ({placeholders})`;
 
     const scoresMap = await executeBatchQuery(SQL, scoreDbData, queryTemplate, sha256List, (row, result) => {
-        const clearValue = Number(row.clear);
-        const minbpValue = row.minbp !== undefined && row.minbp !== null ? Number(row.minbp) : null;
-        const notes = Number(row.notes);
-        const mode = Number(row.mode);
-        const epg = Number(row.epg);
-        const lpg = Number(row.lpg);
-        const egr = Number(row.egr);
-        const lgr = Number(row.lgr);
-        const exscore = (epg + lpg) * 2 + egr + lgr;
+        const clear = Number(row.clear);
+        const minbp = row.minbp !== undefined && row.minbp !== null ? Number(row.minbp) : null;
 
         result.set(row.sha256, {
-            clear: isNaN(clearValue) ? 0 : clearValue,
-            minbp: isNaN(minbpValue) ? null : minbpValue,
-            notes: notes,
-            mode: mode,
-            exscore: exscore
+            clear: isNaN(clear) ? 0 : clear,
+            minbp: isNaN(minbp) ? null : minbp,
+            notes: Number(row.notes),
+            exscore: (Number(row.epg) + Number(row.lpg)) * 2 + Number(row.egr) + Number(row.lgr)
         });
     });
 
@@ -133,125 +123,75 @@ async function checkExistSongsBySha256s(sha256List) {
  * 楽曲リストとスコアデータを処理し、レベル別・クリア状況別に集計する
  * @param {Array<object>} songs - 楽曲データの配列
  * @param {number} selectedLnModeValue - LNモード値
- * @returns {Promise<{ songDetails: Array<object>, aggregatedData: Map<string, Map<string, { count: number, songs: Array<object> }>> }>}
+ * @returns {Promise<{ aggregatedData: Map<string, Map<string, { count: number, songs: Array<object> }>> }>}
  */
 async function processSongScores(songs, selectedLnModeValue) {
     const aggregatedData = new Map();
-    const songDetails = [];
-    const sha256ToFetch = new Set();
-    const tempSongInfos = [];
 
     if (!Md5Tosha256Map) {
         console.error("Md5Tosha256Mapが初期化されていません。");
-        return { songDetails: [], aggregatedData: new Map() };
+        return { aggregatedData };
     }
 
-    // --- フェーズ1: SHA256の特定と収集 ---
-    logger.debug("フェーズ1: SHA256の特定と収集を開始...");
-    for (const song of songs) {
-        let currentSha256 = song.sha256;
-        const md5 = song.md5;
-        const level = String(song.level);
-        const title = song.title;
-        const site_url = song.site_url ? song.site_url : null;
-
-        if (!currentSha256 && md5 && Md5Tosha256Map.has(md5)) {
-            currentSha256 = Md5Tosha256Map.get(md5);
+    // --- フェーズ1: SHA256の特定（難易度表に無ければMD5から逆引き） ---
+    const songInfos = songs.map(song => {
+        let sha256 = song.sha256;
+        if (!sha256 && song.md5 && Md5Tosha256Map.has(song.md5)) {
+            sha256 = Md5Tosha256Map.get(song.md5);
         }
-
-        tempSongInfos.push({
-            originalSong: song,
-            level: level,
-            title: title,
-            md5: md5,
-            sha256: currentSha256,
-            site_url: site_url,
+        return {
+            level: String(song.level),
+            title: song.title,
+            site_url: song.site_url ? song.site_url : null,
             url: song.url || null,
-            url_diff: song.url_diff || null
-        });
-
-        if (currentSha256) {
-            sha256ToFetch.add(currentSha256);
-        }
-    }
-    logger.debug(`フェーズ1完了。スコア取得対象のユニークなSHA256数: ${sha256ToFetch.size}`);
-
+            url_diff: song.url_diff || null,
+            md5: song.md5,
+            sha256: sha256
+        };
+    });
+    const sha256List = Array.from(new Set(songInfos.map(info => info.sha256).filter(Boolean)));
+    logger.debug(`フェーズ1完了。スコア取得対象のユニークなSHA256数: ${sha256List.length}`);
 
     // --- フェーズ2: スコアデータの一括取得 ---
-    logger.debug("フェーズ2: スコアデータの一括取得を開始...");
-    const sha256List = Array.from(sha256ToFetch);
-    const songsMap = await checkExistSongsBySha256s(sha256List);
+    const existingSongs = await checkExistSongsBySha256s(sha256List);
     const scoresMap = await getScoresBySha256s(sha256List, 0);
-    let scoresMapXn = null
-    if (Number(selectedLnModeValue) !== 0) {
-        scoresMapXn = await getScoresBySha256s(sha256List, selectedLnModeValue)
-    }
+    // LN以外のモードでは、そのモードのスコアがある譜面だけ上書きする
+    const scoresMapXn = Number(selectedLnModeValue) !== 0
+        ? await getScoresBySha256s(sha256List, selectedLnModeValue)
+        : null;
     logger.debug("フェーズ2完了。");
 
     // --- フェーズ3: スコアデータのマージと集計 ---
-    logger.debug("フェーズ3: スコアデータのマージと集計を開始...");
-    for (const songInfo of tempSongInfos) {
-        let clear = -1;
-        let minbp = null;
-        let notes = null
-        let mode = null;
-        let exscore = null;
-        let sha256 = null;
-
-        if (songInfo.sha256 && songsMap.has(songInfo.sha256)){
-            clear = 0;
-            sha256 = songInfo.sha256
-        }
-
-        if (sha256 && scoresMap.has(sha256)) {
-            const scoreRecord = scoresMap.get(sha256);
-            clear = scoreRecord.clear;
-            minbp = scoreRecord.minbp;
-            mode = scoreRecord.mode;
-            notes = scoreRecord.notes;
-            exscore = scoreRecord.exscore;
-        }
-        if (sha256 && scoresMapXn && scoresMapXn.has(sha256)) {
-            const scoreRecordXn = scoresMapXn.get(sha256);
-            clear = scoreRecordXn.clear;
-            minbp = scoreRecordXn.minbp;
-            mode = scoreRecordXn.mode;
-            notes = scoreRecordXn.notes;
-            exscore = scoreRecordXn.exscore;
-        }
+    for (const songInfo of songInfos) {
+        // songdata.db に譜面が無ければ No Chart(-1)、あってスコアが無ければ NoPlay(0)
+        const hasChart = Boolean(songInfo.sha256) && existingSongs.has(songInfo.sha256);
+        const score = hasChart
+            ? (scoresMapXn?.get(songInfo.sha256) ?? scoresMap.get(songInfo.sha256))
+            : undefined;
 
         const finalSongInfo = {
-            level: songInfo.level,
-            title: songInfo.title,
-            site_url: songInfo.site_url,
-            url: songInfo.url,
-            url_diff: songInfo.url_diff,
-            md5: songInfo.md5,
-            sha256: songInfo.sha256,
-            clear: String(clear),
-            minbp: minbp,
-            notes: notes,
-            exscore: exscore
+            ...songInfo,
+            clear: String(score ? score.clear : (hasChart ? 0 : -1)),
+            minbp: score ? score.minbp : null,
+            notes: score ? score.notes : null,
+            exscore: score ? score.exscore : null
         };
-        songDetails.push(finalSongInfo);
 
-        // --- 集計処理 ---
         if (!aggregatedData.has(finalSongInfo.level)) {
             aggregatedData.set(finalSongInfo.level, new Map());
         }
         const levelData = aggregatedData.get(finalSongInfo.level);
 
-        const clearStr = finalSongInfo.clear;
-        if (!levelData.has(clearStr)) {
-            levelData.set(clearStr, { count: 0, songs: [] });
+        if (!levelData.has(finalSongInfo.clear)) {
+            levelData.set(finalSongInfo.clear, { count: 0, songs: [] });
         }
-        const clearData = levelData.get(clearStr);
+        const clearData = levelData.get(finalSongInfo.clear);
         clearData.count++;
         clearData.songs.push(finalSongInfo);
     }
     logger.debug("フェーズ3完了。");
 
-    return { songDetails, aggregatedData };
+    return { aggregatedData };
 }
 
 /**

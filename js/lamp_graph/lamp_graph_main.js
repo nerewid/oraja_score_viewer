@@ -35,17 +35,15 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
         return;
     }
 
-    // score.db が読み込まれているか確認
+    // score.db と SQL.js の準備ができていなければ、理由を表示して選択を戻す
+    let notReadyMessage = null;
     if (!scoreDbData) {
-        lampGraphArea.innerHTML = `<p style="color: red;">${t('lamp.load_score_first')}</p>`;
-        if (difficultyTableSelect) {
-            difficultyTableSelect.value = '';
-        }
-        return;
+        notReadyMessage = t('lamp.load_score_first');
+    } else if (!isSQLInitialized()) {
+        notReadyMessage = 'データベースライブラリが初期化されていません。';
     }
-    // SQL.jsが初期化されているか確認
-    if (!isSQLInitialized()) {
-        lampGraphArea.innerHTML = '<p style="color: red;">データベースライブラリが初期化されていません。</p>';
+    if (notReadyMessage) {
+        lampGraphArea.innerHTML = `<p style="color: red;">${notReadyMessage}</p>`;
         if (difficultyTableSelect) {
             difficultyTableSelect.value = '';
         }

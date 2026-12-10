@@ -19,15 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTranslations();
 
     // クリックイベント
-    langJa.addEventListener('click', () => {
-        setLang('ja');
-        updateButtonState();
-        applyTranslations();
-    });
-
-    langEn.addEventListener('click', () => {
-        setLang('en');
-        updateButtonState();
-        applyTranslations();
-    });
+    for (const [button, lang] of [[langJa, 'ja'], [langEn, 'en']]) {
+        button.addEventListener('click', () => {
+            setLang(lang);
+            updateButtonState();
+            applyTranslations();
+        });
+    }
 });

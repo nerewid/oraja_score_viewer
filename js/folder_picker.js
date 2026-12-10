@@ -1,6 +1,7 @@
 import { loadDbFromArrayBuffer } from './db_uploader.js';
 import { t } from './i18n.js';
 import { saveDirectoryHandle, loadDirectoryHandle, clearDirectoryHandle } from './utils/handle_store.js';
+import { readStorage, writeStorage } from './utils/storage.js';
 
 /**
  * File System Access API (showDirectoryPicker) を使って beatoraja ルートフォルダを選択させ、
@@ -60,45 +61,34 @@ async function handleRestore() {
     resetStatus();
     if (selectWrap) selectWrap.hidden = true;
 
+    // ハンドルが消えていた・権限が得られなかった場合は通常のフォルダ選択へ誘導
     const handle = await loadDirectoryHandle();
-    if (!handle) {
-        // ハンドルが消えていた場合は通常のフォルダ選択へ誘導
-        await forgetStoredFolder();
-        showError(t('folder.error_restore'));
-        return;
-    }
-
-    let granted = true;
-    try {
-        // queryPermission / requestPermission が無い実装（古い環境・モック）は granted 扱い
-        if (typeof handle.queryPermission === 'function') {
-            const status = await handle.queryPermission({ mode: 'read' });
-            if (status !== 'granted') {
-                if (typeof handle.requestPermission === 'function') {
-                    const req = await handle.requestPermission({ mode: 'read' });
-                    granted = req === 'granted';
-                } else {
-                    granted = false;
-                }
-            }
-        }
-    } catch (e) {
-        granted = false;
-    }
-
-    if (!granted) {
-        await forgetStoredFolder();
-        showError(t('folder.error_restore'));
+    if (!handle || !(await ensureReadPermission(handle))) {
+        await failRestore();
         return;
     }
 
     await processDirectory(handle, { fromRestore: true });
 }
 
-// 記憶を破棄し、復元ボタンを隠す
-async function forgetStoredFolder() {
+// 読み取り権限を確認し、未許可なら要求する。
+// queryPermission が無い実装（古い環境・モック）は許可済み扱い、requestPermission が無ければ要求できないので不許可。
+async function ensureReadPermission(handle) {
+    try {
+        if (typeof handle.queryPermission !== 'function') return true;
+        if (await handle.queryPermission({ mode: 'read' }) === 'granted') return true;
+        if (typeof handle.requestPermission !== 'function') return false;
+        return await handle.requestPermission({ mode: 'read' }) === 'granted';
+    } catch (e) {
+        return false;
+    }
+}
+
+// 記憶したフォルダが使えない場合: 記憶を破棄して復元ボタンを隠し、選び直しへ誘導する
+async function failRestore() {
     await clearDirectoryHandle();
     if (restoreBtn) restoreBtn.hidden = true;
+    showError(t('folder.error_restore'));
 }
 
 // 複数プロファイル選択時に、確定ボタンから参照するための状態
@@ -135,9 +125,8 @@ async function processDirectory(rootHandle, options = {}) {
         config = JSON.parse(await file.text());
     } catch (e) {
         if (fromRestore) {
-            // 記憶したフォルダが移動・削除された場合は記憶を破棄して選び直しへ誘導
-            await forgetStoredFolder();
-            showError(t('folder.error_restore'));
+            // 記憶したフォルダが移動・削除された場合
+            await failRestore();
         } else {
             showError(t('folder.error_not_beatoraja'));
         }
@@ -148,14 +137,14 @@ async function processDirectory(rootHandle, options = {}) {
     const playerpath = config.playerpath || 'player';
 
     // 2. songdata.db を解決
-    const songdataHandle = await resolveFileHandle(rootHandle, songpath, 'songdata.db');
+    const songdataHandle = await resolveHandle(rootHandle, songpath, 'songdata.db', 'file');
     if (!songdataHandle) {
         showError(t('folder.error_no_songdata'));
         return;
     }
 
     // 3. player ディレクトリを解決
-    const playerDir = await resolveDirHandle(rootHandle, playerpath, 'player');
+    const playerDir = await resolveHandle(rootHandle, playerpath, 'player', 'directory');
     if (!playerDir) {
         showError(t('folder.error_no_player'));
         return;
@@ -184,7 +173,7 @@ async function processDirectory(rootHandle, options = {}) {
 
 // 自動選択の優先順: 前回読み込んだプレイヤー（localStorage） → config_sys.json の playername → 先頭
 function pickAutoProfileIndex(candidates, config) {
-    const remembered = localStorage.getItem(LAST_PLAYER_STORAGE_KEY);
+    const remembered = readStorage(LAST_PLAYER_STORAGE_KEY);
     if (remembered) {
         const i = candidates.findIndex(c => c.name === remembered);
         if (i >= 0) return i;
@@ -264,11 +253,7 @@ async function loadProfile(profileHandle, songdataHandle) {
     }
 
     // 次回フォルダ選択時の自動選択用に、最後に読み込んだプレイヤーを記憶する
-    try {
-        localStorage.setItem(LAST_PLAYER_STORAGE_KEY, profileHandle.name);
-    } catch (e) {
-        // localStorage が使えない環境（プライベートモード等）では記憶をスキップ
-    }
+    writeStorage(LAST_PLAYER_STORAGE_KEY, profileHandle.name);
 
     // 読み込み完全成功時に、次回再利用のためルートフォルダのハンドルを永続化する。
     // 保存失敗（モックハンドル・非対応環境等）は握りつぶし、本体フローには影響させない。
@@ -300,56 +285,32 @@ function splitPath(rawPath) {
         .filter(seg => seg && seg !== '.');
 }
 
-// rawPath をファイルハンドルとして解決。絶対パスや非標準構成は解決不能として null を返す。
-async function tryResolveFile(root, rawPath) {
-    const normalized = rawPath.replace(/\\/g, '/');
-    if (isAbsolutePath(normalized)) return null;
+// rawPath をルートからの相対パスとして辿り、ファイル/ディレクトリのハンドルを返す。
+// 絶対パスや存在しないパスは解決不能として null を返す。kind: 'file' | 'directory'
+async function tryResolve(root, rawPath, kind) {
+    if (isAbsolutePath(rawPath.replace(/\\/g, '/'))) return null;
     const segments = splitPath(rawPath);
-    if (segments.length === 0) return null;
-    const fileName = segments.pop();
-    let dir = root;
+    let fileName = null;
+    if (kind === 'file') {
+        if (segments.length === 0) return null;
+        fileName = segments.pop();
+    }
     try {
+        let dir = root;
         for (const seg of segments) {
             dir = await dir.getDirectoryHandle(seg);
         }
-        return await dir.getFileHandle(fileName);
+        return kind === 'file' ? await dir.getFileHandle(fileName) : dir;
     } catch (e) {
         return null;
     }
 }
 
-// rawPath で解決を試み、失敗したら既定ファイル名でルート直下を再試行する
-async function resolveFileHandle(root, rawPath, defaultName) {
-    const handle = await tryResolveFile(root, rawPath);
-    if (handle) return handle;
-    if (rawPath !== defaultName) {
-        return await tryResolveFile(root, defaultName);
-    }
-    return null;
-}
-
-async function tryResolveDir(root, rawPath) {
-    const normalized = rawPath.replace(/\\/g, '/');
-    if (isAbsolutePath(normalized)) return null;
-    const segments = splitPath(rawPath);
-    let dir = root;
-    try {
-        for (const seg of segments) {
-            dir = await dir.getDirectoryHandle(seg);
-        }
-        return dir;
-    } catch (e) {
-        return null;
-    }
-}
-
-async function resolveDirHandle(root, rawPath, defaultName) {
-    const dir = await tryResolveDir(root, rawPath);
-    if (dir) return dir;
-    if (rawPath !== defaultName) {
-        return await tryResolveDir(root, defaultName);
-    }
-    return null;
+// rawPath で解決を試み、失敗したら既定名でルート直下を再試行する
+async function resolveHandle(root, rawPath, defaultName, kind) {
+    const handle = await tryResolve(root, rawPath, kind);
+    if (handle || rawPath === defaultName) return handle;
+    return tryResolve(root, defaultName, kind);
 }
 
 /* ============================================
@@ -357,25 +318,20 @@ async function resolveDirHandle(root, rawPath, defaultName) {
    ============================================ */
 
 function resetStatus() {
-    if (!statusEl) return;
-    statusEl.textContent = '';
-    statusEl.classList.remove('message-error', 'message-success');
+    showStatus('', 'info');
 }
 
-// kind: 'info' | 'success'
+// kind: 'info' | 'success' | 'error'
 function showStatus(message, kind) {
     if (!statusEl) return;
     statusEl.textContent = message;
     statusEl.classList.remove('message-error', 'message-success');
-    if (kind === 'success') {
-        statusEl.classList.add('message-success');
+    if (kind !== 'info') {
+        statusEl.classList.add(`message-${kind}`);
     }
 }
 
 // エラー表示。手動選択へのフォールバック誘導を末尾に付ける。
 function showError(message) {
-    if (!statusEl) return;
-    statusEl.textContent = message + t('folder.fallback_hint');
-    statusEl.classList.remove('message-success');
-    statusEl.classList.add('message-error');
+    showStatus(message + t('folder.fallback_hint'), 'error');
 }

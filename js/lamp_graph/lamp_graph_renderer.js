@@ -31,6 +31,25 @@ function getContrastColor(color) {
     return (yiq >= 128) ? 'black' : 'white';
 }
 
+// 数値として扱える値か（スコア未取得の曲は null / undefined / NaN になる）
+function isNumber(value) {
+    return value !== null && !isNaN(value);
+}
+
+/**
+ * 数値カラムのソートに使う値を取り出す（値が無い曲は null）
+ * @param {object} song
+ * @param {string} column - 'bp' | 'notes' | 'exscore' | 'rate'
+ * @returns {number|null}
+ */
+function getSortValue(song, column) {
+    if (column === 'rate') {
+        return (song.notes && isNumber(song.exscore) && song.notes > 0) ? (song.exscore / (song.notes * 2)) * 100 : null;
+    }
+    const value = column === 'bp' ? song.minbp : song[column];
+    return isNumber(value) ? value : null;
+}
+
 /**
  * 曲リストをソートする
  * @param {Array<object>} songs - ソート対象の曲配列
@@ -46,21 +65,8 @@ function sortSongs(songs, column, ascending) {
             return ascending ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
         }
 
-        // 数値カラム
-        let aVal, bVal;
-        if (column === 'bp') {
-            aVal = (a.minbp !== null && !isNaN(a.minbp)) ? a.minbp : null;
-            bVal = (b.minbp !== null && !isNaN(b.minbp)) ? b.minbp : null;
-        } else if (column === 'notes') {
-            aVal = (a.notes !== null && !isNaN(a.notes)) ? a.notes : null;
-            bVal = (b.notes !== null && !isNaN(b.notes)) ? b.notes : null;
-        } else if (column === 'exscore') {
-            aVal = (a.exscore !== null && !isNaN(a.exscore)) ? a.exscore : null;
-            bVal = (b.exscore !== null && !isNaN(b.exscore)) ? b.exscore : null;
-        } else if (column === 'rate') {
-            aVal = (a.notes && a.exscore !== null && !isNaN(a.exscore) && a.notes > 0) ? (a.exscore / (a.notes * 2)) * 100 : null;
-            bVal = (b.notes && b.exscore !== null && !isNaN(b.exscore) && b.notes > 0) ? (b.exscore / (b.notes * 2)) * 100 : null;
-        }
+        const aVal = getSortValue(a, column);
+        const bVal = getSortValue(b, column);
 
         // null値はソート末尾に配置
         if (aVal === null && bVal === null) return 0;
@@ -111,6 +117,18 @@ function createUrlCell(url) {
 }
 
 /**
+ * 数値セルを生成する
+ * @param {number|string} text - 表示内容
+ * @returns {HTMLTableCellElement}
+ */
+function createNumericCell(text) {
+    const td = document.createElement('td');
+    td.classList.add('numeric-cell');
+    td.textContent = text;
+    return td;
+}
+
+/**
  * tbodyのみを再描画する
  * @param {HTMLTableElement} table - 対象テーブル
  * @param {Array<object>} songs - 元の曲配列
@@ -148,34 +166,15 @@ function createTableBody(table, songs, noChart = false) {
             return;
         }
 
-        // BP
-        const tdBp = document.createElement('td');
-        tdBp.classList.add('numeric-cell');
-        tdBp.textContent = (song.minbp !== null && !isNaN(song.minbp)) ? song.minbp : '-';
-        tr.appendChild(tdBp);
-
-        // Notes
-        const tdNotes = document.createElement('td');
-        tdNotes.classList.add('numeric-cell');
-        tdNotes.textContent = (song.notes !== null && !isNaN(song.notes) && song.notes > 0) ? song.notes : '-';
-        tr.appendChild(tdNotes);
-
-        // EXスコア
-        const tdExscore = document.createElement('td');
-        tdExscore.classList.add('numeric-cell');
-        tdExscore.textContent = (song.exscore !== null && !isNaN(song.exscore) && song.exscore > 0) ? song.exscore : '-';
-        tr.appendChild(tdExscore);
-
-        // スコアレート
-        const tdRate = document.createElement('td');
-        tdRate.classList.add('numeric-cell');
-        if (song.notes && song.notes > 0 && song.exscore !== null && !isNaN(song.exscore) && song.exscore > 0) {
-            const rate = (song.exscore / (song.notes * 2)) * 100;
-            tdRate.textContent = rate.toFixed(2) + '%';
-        } else {
-            tdRate.textContent = '-';
-        }
-        tr.appendChild(tdRate);
+        // BP / Notes / EXスコア / スコアレート（値が無いものは「-」）
+        const hasNotes = isNumber(song.notes) && song.notes > 0;
+        const hasExscore = isNumber(song.exscore) && song.exscore > 0;
+        tr.appendChild(createNumericCell(isNumber(song.minbp) ? song.minbp : '-'));
+        tr.appendChild(createNumericCell(hasNotes ? song.notes : '-'));
+        tr.appendChild(createNumericCell(hasExscore ? song.exscore : '-'));
+        tr.appendChild(createNumericCell(
+            hasNotes && hasExscore ? ((song.exscore / (song.notes * 2)) * 100).toFixed(2) + '%' : '-'
+        ));
 
         tbody.appendChild(tr);
     });

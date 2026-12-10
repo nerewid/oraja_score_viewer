@@ -11,6 +11,8 @@
 // なお console.warn / console.error は「意図的な警告・エラー」として
 // 各モジュールで直接呼び出しており、本ロガーの制御対象外(常に出力)。
 
+import { readStorage } from './storage.js';
+
 function resolveDebugEnabled() {
     try {
         const queryValue = new URLSearchParams(window.location.search).get('debug');
@@ -19,11 +21,7 @@ function resolveDebugEnabled() {
     } catch (e) {
         // location 取得に失敗した場合は localStorage 判定にフォールバック
     }
-    try {
-        return window.localStorage.getItem('oraja_debug') === '1';
-    } catch (e) {
-        return false;
-    }
+    return readStorage('oraja_debug') === '1';
 }
 
 const DEBUG_ENABLED = resolveDebugEnabled();

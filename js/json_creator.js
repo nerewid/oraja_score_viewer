@@ -1,6 +1,7 @@
 import { splitIntoChunks } from './utils/sql-chunker.js';
 import { INITIAL_CLEAR, UNIX_TO_MS } from './constants.js';
 import { shiftUnixSeconds } from './utils/day_boundary.js';
+import { formatDate } from './utils/date_format.js';
 
 /**
  * sha256とdateの組み合わせキーを生成する
@@ -27,11 +28,12 @@ function parseScorelogRow(row) {
  * チャンクのエントリに対応するscorelogをクエリし、結果をMapで返す
  */
 function queryChunkResults(scorelogDb, keyMap) {
-    const placeholders = Array.from(keyMap.keys()).map(() => '(?, ?)').join(',');
-    const query = `SELECT sha256, date, oldclear, clear, oldscore, score, oldminbp, minbp FROM scorelog WHERE (sha256, date) IN (${placeholders})`;
-    const values = Array.from(keyMap.keys()).flatMap(key => key.split('-'));
+    const keys = Array.from(keyMap.keys());
+    if (keys.length === 0) return null;
 
-    if (values.length === 0) return null;
+    const placeholders = keys.map(() => '(?, ?)').join(',');
+    const query = `SELECT sha256, date, oldclear, clear, oldscore, score, oldminbp, minbp FROM scorelog WHERE (sha256, date) IN (${placeholders})`;
+    const values = keys.flatMap(key => key.split('-'));
 
     const stmt = scorelogDb.prepare(query);
     stmt.bind(values);
@@ -122,21 +124,7 @@ export async function createJsonFromScoreLogs(scorelogDb, scorelogEntries) {
     }
 
     // MapからObjectに変換して返す
-    const finalJsonOutput = {};
-    for (const [date, titleMap] of jsonOutput) {
-        finalJsonOutput[date] = {};
-        for (const [title, data] of titleMap) {
-            finalJsonOutput[date][title] = data;
-        }
-    }
-
-    return finalJsonOutput;
-}
-
-
-export function formatDate(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}/${month}/${day}`;
+    return Object.fromEntries(
+        Array.from(jsonOutput, ([date, titleMap]) => [date, Object.fromEntries(titleMap)])
+    );
 }

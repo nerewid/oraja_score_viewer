@@ -1,3 +1,5 @@
+import { readStorage, writeStorage } from './utils/storage.js';
+
 const translations = {
     ja: {
         // index.html
@@ -189,7 +191,7 @@ const translations = {
     }
 };
 
-let currentLang = localStorage.getItem('lang') || 'ja';
+let currentLang = readStorage('lang') || 'ja';
 
 // 翻訳テキストを取得
 export function t(key, params = {}) {
@@ -204,7 +206,7 @@ export function t(key, params = {}) {
 // 言語を設定
 export function setLang(lang) {
     currentLang = lang;
-    localStorage.setItem('lang', lang);
+    writeStorage('lang', lang);
     // HTMLのlang属性も更新
     document.documentElement.lang = lang;
 }
