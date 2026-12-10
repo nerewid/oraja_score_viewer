@@ -98,7 +98,7 @@ async function createScoreHistory() {
 
         logger.time("create json");
         updateLoading(t('loading.json_create'), 70);
-        const jsonOutput = await createJsonFromScoreLogs(scorelogDb, scorelogEntries);
+        const jsonOutput = createJsonFromScoreLogs(scorelogEntries);
         logger.timeEnd("create json");
 
         return jsonOutput;

@@ -24,8 +24,9 @@ export async function findScoresBySha256s(scorelogDb, sha256ToMd5Map,songDataMap
 
     const allResults = await executeBatchQueryOnDb(
         scorelogDb,
+        // 更新履歴の作成に必要な列をここでまとめて取得する（後から (sha256, date) で引き直さない）。
         // インデックスを使うと取得順がハッシュ順になるため、記録順（rowid順）を明示して表示順を保つ
-        'SELECT sha256, date FROM scorelog WHERE sha256 IN ({placeholders}) ORDER BY rowid',
+        'SELECT sha256, date, oldclear, clear, oldscore, score, oldminbp, minbp FROM scorelog WHERE sha256 IN ({placeholders}) ORDER BY rowid',
         sha256List,
         (row, result) => result.push(row),
         () => []
