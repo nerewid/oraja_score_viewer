@@ -5,6 +5,7 @@
   "main": "index.html",
   "scripts": {
     "serve": "python3 -m http.server",
+    "test": "playwright test",
     "fetch-tables": "python3 py/fetch_tables.py",
     "merge-tables": "python3 py/merge_tables.py",
     "update-tables": "python3 py/fetch_tables.py && python3 py/merge_tables.py"

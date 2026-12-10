@@ -266,6 +266,8 @@ export function getLang() {
 
 // HTML要素に翻訳を適用
 export function applyTranslations() {
+    // 保存済みの言語で開いた場合も、HTMLのlang属性を現在の言語に合わせる
+    document.documentElement.lang = currentLang;
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         const translation = t(key);
