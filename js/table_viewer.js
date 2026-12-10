@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         await loadDifficultyTables();
     } catch (error) {
-        showError(`難易度表一覧の読み込みに失敗しました: ${error.message}`);
+        showError(t('table_viewer.error_list_load') + error.message);
     }
 });
 
@@ -50,7 +50,7 @@ async function loadDifficultyTables() {
         const tables = extractTablesArray(data);
 
         if (!tables) {
-            throw new Error('予期しない形式の難易度表一覧データです');
+            throw new Error(t('table_viewer.error_list_format'));
         }
 
         difficultyTablesConfig = tables;
@@ -88,14 +88,14 @@ async function displayTable(internalFileName) {
         // 難易度表の設定を取得
         const tableConfig = difficultyTablesConfig.find(t => t.internalFileName === internalFileName);
         if (!tableConfig) {
-            throw new Error('難易度表の設定が見つかりません');
+            throw new Error(t('table_viewer.error_config_missing'));
         }
 
         // 難易度表データを読み込み
         const tableData = await loadTableData(internalFileName);
 
         if (!tableData.songs || !Array.isArray(tableData.songs)) {
-            throw new Error('難易度表データの形式が不正です');
+            throw new Error(t('table_viewer.error_data_format'));
         }
 
         // ソート（levels配列が定義されていればその順序、なければ自動ソート）
@@ -111,7 +111,7 @@ async function displayTable(internalFileName) {
     } catch (error) {
         console.error('難易度表の表示エラー:', error);
         hideLoading();
-        showError(`難易度表の表示に失敗しました: ${error.message}`);
+        showError(t('table_viewer.error_display') + error.message);
     }
 }
 

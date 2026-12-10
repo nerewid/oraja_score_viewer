@@ -1,4 +1,3 @@
-import { splitIntoChunks } from './utils/sql-chunker.js';
 import { INITIAL_CLEAR, UNIX_TO_MS } from './constants.js';
 import { shiftUnixSeconds } from './utils/day_boundary.js';
 import { formatDate } from './utils/date_format.js';
@@ -22,29 +21,6 @@ function parseScorelogRow(row) {
         oldScore: parseInt(row.oldscore),
         score: parseInt(row.score),
     };
-}
-
-/**
- * チャンクのエントリに対応するscorelogをクエリし、結果をMapで返す
- */
-function queryChunkResults(scorelogDb, keyMap) {
-    const keys = Array.from(keyMap.keys());
-    if (keys.length === 0) return null;
-
-    const placeholders = keys.map(() => '(?, ?)').join(',');
-    const query = `SELECT sha256, date, oldclear, clear, oldscore, score, oldminbp, minbp FROM scorelog WHERE (sha256, date) IN (${placeholders})`;
-    const values = keys.flatMap(key => key.split('-'));
-
-    const stmt = scorelogDb.prepare(query);
-    stmt.bind(values);
-
-    const results = new Map();
-    while (stmt.step()) {
-        const row = stmt.getAsObject();
-        results.set(compositeKey(row.sha256, row.date), row);
-    }
-    stmt.free();
-    return results;
 }
 
 /**
@@ -75,52 +51,45 @@ function updateSongData(existingData, parsed) {
     }
 }
 
-export async function createJsonFromScoreLogs(scorelogDb, scorelogEntries) {
+/**
+ * scorelogの記録から、日付 → 曲名 → 更新内容 のオブジェクトを作成する
+ * @param {Array<object>} scorelogEntries - findScoresBySha256s が返す、曲名付きのscorelog行
+ * @returns {object}
+ */
+export function createJsonFromScoreLogs(scorelogEntries) {
+    // 同じ譜面・同じ時刻の記録が複数ある場合は、最後の1件だけを使う
+    const uniqueEntries = new Map();
+    for (const entry of scorelogEntries) {
+        uniqueEntries.set(compositeKey(entry.sha256, entry.date), entry);
+    }
+
     const jsonOutput = new Map();
-    const chunks = splitIntoChunks(scorelogEntries);
+    for (const entry of uniqueEntries.values()) {
+        const parsed = parseScorelogRow(entry);
 
-    for (const chunk of chunks) {
-        const keyMap = new Map();
-        chunk.forEach(entry => {
-            keyMap.set(compositeKey(entry.sha256, entry.date), entry);
-        });
-
-        const results = queryChunkResults(scorelogDb, keyMap);
-        if (!results) continue;
-
-        for (const [key, entry] of keyMap) {
-            const row = results.get(key);
-            if (!row) {
-                console.warn(`sha256: ${entry.sha256}, date: ${entry.date} に対応するscorelogが見つかりません。`);
-                continue;
-            }
-
-            const parsed = parseScorelogRow(row);
-            const formattedDate = formatDate(new Date(shiftUnixSeconds(entry.date) * UNIX_TO_MS));
-
-            // ランプ・BP・スコアがすべて変わらない場合のみスキップ
-            if (parsed.oldClear === parsed.clear && parsed.oldBp === parsed.newBp && parsed.oldScore === parsed.score) {
-                continue;
-            }
-
-            if (!jsonOutput.has(formattedDate)) {
-                jsonOutput.set(formattedDate, new Map());
-            }
-
-            const dateMap = jsonOutput.get(formattedDate);
-            if (!dateMap.has(entry.title)) {
-                dateMap.set(entry.title, {
-                    clear: INITIAL_CLEAR,
-                    old_bp: parsed.oldBp,
-                    new_bp: parsed.newBp,
-                    old_score: parsed.oldScore,
-                    new_score: parsed.score,
-                    sha256: entry.sha256
-                });
-            }
-
-            updateSongData(dateMap.get(entry.title), parsed);
+        // ランプ・BP・スコアがすべて変わらない場合のみスキップ
+        if (parsed.oldClear === parsed.clear && parsed.oldBp === parsed.newBp && parsed.oldScore === parsed.score) {
+            continue;
         }
+
+        const formattedDate = formatDate(new Date(shiftUnixSeconds(entry.date) * UNIX_TO_MS));
+        if (!jsonOutput.has(formattedDate)) {
+            jsonOutput.set(formattedDate, new Map());
+        }
+
+        const dateMap = jsonOutput.get(formattedDate);
+        if (!dateMap.has(entry.title)) {
+            dateMap.set(entry.title, {
+                clear: INITIAL_CLEAR,
+                old_bp: parsed.oldBp,
+                new_bp: parsed.newBp,
+                old_score: parsed.oldScore,
+                new_score: parsed.score,
+                sha256: entry.sha256
+            });
+        }
+
+        updateSongData(dateMap.get(entry.title), parsed);
     }
 
     // MapからObjectに変換して返す

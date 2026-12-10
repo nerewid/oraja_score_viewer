@@ -38,7 +38,7 @@
             <button id="folder-picker-btn" data-i18n="folder.pick_button" aria-describedby="folder-picker-status">beatorajaフォルダから読み込む</button>
             <div id="folder-player-select-wrap" hidden>
                 <label for="folder-player-select" data-i18n="folder.player_label">プレイヤー:</label>
-                <select id="folder-player-select" aria-label="プレイヤーを選択"></select>
+                <select id="folder-player-select" aria-label="プレイヤーを選択" data-i18n-aria-label="aria.player_select"></select>
                 <span id="folder-player-select-hint" data-i18n="folder.player_hint">選択すると自動で読み込みます</span>
             </div>
             <div id="folder-picker-status" class="message" role="status"></div>
@@ -46,7 +46,7 @@
 
         <div id="day-boundary-section">
             <label for="day-boundary-select" class="day-boundary-label" data-i18n="day_boundary.label" data-i18n-title="day_boundary.hint" title="深夜プレイをまとめたい場合に設定します（例: 4時 → 午前3:59のプレイは前日扱い）">日付の切り替え時刻:</label>
-            <select id="day-boundary-select" aria-label="日付の切り替え時刻"></select>
+            <select id="day-boundary-select" aria-label="日付の切り替え時刻" data-i18n-aria-label="aria.day_boundary"></select>
         </div>
 
         <details id="manual-upload">
@@ -55,21 +55,21 @@
             <span data-i18n="upload.songdata_location" data-i18n-html>songdata.dbは <span style="font-weight: bold;">beatoraja0.x.x/</span> フォルダにあります。</span><br>
             <div class="upload-row">
                 <button id="uploadscoredb" data-i18n="button.load_score" aria-describedby="message-score">score.db を読み込む</button>
-                <input type="file" id="fileInputscore" accept=".db" style="display: none;" aria-label="score.dbファイルを選択">
+                <input type="file" id="fileInputscore" accept=".db" style="display: none;" aria-label="score.dbファイルを選択" data-i18n-aria-label="aria.file_score">
                 <div id="fileinfoscore"></div>
                 <div id="message-score" class="message" role="status"></div>
             </div>
 
             <div class="upload-row">
                 <button id="uploadscorelogdb" data-i18n="button.load_scorelog" aria-describedby="message-scorelog">scorelog.db を読み込む</button>
-                <input type="file" id="fileInputscorelog" accept=".db" style="display: none;" aria-label="scorelog.dbファイルを選択">
+                <input type="file" id="fileInputscorelog" accept=".db" style="display: none;" aria-label="scorelog.dbファイルを選択" data-i18n-aria-label="aria.file_scorelog">
                 <div id="fileinfoscorelog"></div>
                 <div id="message-scorelog" class="message" role="status"></div>
             </div>
 
             <div class="upload-row">
                 <button id="uploadsongdatadb" data-i18n="button.load_songdata" aria-describedby="message-songdata">songdata.db を読み込む</button>
-                <input type="file" id="fileInputsongdata" accept=".db" style="display: none;" aria-label="songdata.dbファイルを選択">
+                <input type="file" id="fileInputsongdata" accept=".db" style="display: none;" aria-label="songdata.dbファイルを選択" data-i18n-aria-label="aria.file_songdata">
                 <div id="fileinfosongdata"></div>
                 <div id="message-songdata" class="message" role="status"></div>
             </div>
@@ -104,7 +104,7 @@
         <span data-i18n="link.details">本ツールの詳細、対応している難易度表については</span><a href="https://github.com/nerewid/oraja_score_viewer" data-i18n="link.here">こちら。</a>
     </div>
 
-    <div class="tab" id="tab-buttons" role="tablist" aria-label="ビューワー切替">
+    <div class="tab" id="tab-buttons" role="tablist" aria-label="ビューワー切替" data-i18n-aria-label="aria.viewer_tabs">
         <button class="tablinks active" data-tab="tabA" role="tab" aria-selected="true" aria-controls="tabA" id="tab-btn-a">Score Log Viewer</button>
         <button class="tablinks" data-tab="tabB" role="tab" aria-selected="false" aria-controls="tabB" id="tab-btn-b">Lamp viewer</button>
     </div>
@@ -121,8 +121,8 @@
 
     <div id="tabB" class="tabcontent" role="tabpanel" aria-labelledby="tab-btn-b">
         <div class="horizontal-container">
-            <select id="difficulty-table-select" aria-label="難易度表を選択"></select>
-            <fieldset style="display: flex; gap: 15px; align-items: center; border: none; padding: 0; margin: 0;" role="radiogroup" aria-label="LNモード選択">
+            <select id="difficulty-table-select" aria-label="難易度表を選択" data-i18n-aria-label="aria.table_select"></select>
+            <fieldset style="display: flex; gap: 15px; align-items: center; border: none; padding: 0; margin: 0;" role="radiogroup" aria-label="LNモード選択" data-i18n-aria-label="aria.ln_mode">
                 <label style="cursor: pointer; user-select: none;">
                     <input type="radio" name="ln-mode" value="0" checked style="cursor: pointer; margin-right: 5px;"> LN
                 </label>
@@ -147,7 +147,7 @@
             <div class="legend-item"><span class="legend-color" style="background: rgba(128, 0, 0, 0.8);"></span>Failed</div>
             <div class="legend-item"><span class="legend-color" style="background: rgba(32, 32, 32, 0.8);"></span>NoPlay</div>
         </div>
-        <div id="lamp-graph-area" role="img" aria-label="ランプ分布グラフ"></div>
+        <div id="lamp-graph-area" role="img" aria-label="ランプ分布グラフ" data-i18n-aria-label="aria.lamp_graph"></div>
         <div id="song-list-area" aria-live="polite"></div>
     </div>
 
@@ -162,8 +162,6 @@
     <script type="module" src="./js/utils/day_boundary.js"></script>
     <script type="module" src="./js/db_uploader.js"></script>
     <script type="module" src="./js/folder_picker.js"></script>
-    <!-- 「データ処理開始」のリスナーは登録順に実行される。ヒートマップ → 更新履歴の順を保つこと -->
-    <script type="module" src="./js/heatmap_generator.js"></script>
     <script type="module" src="./js/score_change_to_json.js"></script>
     <script type="module" src="./js/lamp_graph/lamp_graph_main.js"></script>
 

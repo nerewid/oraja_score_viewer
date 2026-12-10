@@ -1,5 +1,6 @@
 // ページネーション機能
 import { logger } from './utils/logger.js';
+import { t } from './i18n.js';
 
 export function initializePagination() {
     let currentPage = 1;
@@ -22,7 +23,7 @@ export function initializePagination() {
         });
 
         // ページ情報更新
-        const pageInfo = `${startIndex + 1}-${Math.min(endIndex, totalItems)} / ${totalItems}日`;
+        const pageInfo = t('pagination.info', { start: startIndex + 1, end: Math.min(endIndex, totalItems), total: totalItems });
         const pageInfoElement = document.getElementById('results-page-info');
         if (pageInfoElement) {
             pageInfoElement.textContent = pageInfo;

@@ -1,4 +1,5 @@
 import { executeBatchQueryOnDb } from './utils/batch-query.js';
+import { t } from './i18n.js';
 
 export async function findMissingSha256sByMd5s(db, md5List) {
     if (md5List.length === 0) {
@@ -23,7 +24,9 @@ export async function findScoresBySha256s(scorelogDb, sha256ToMd5Map,songDataMap
 
     const allResults = await executeBatchQueryOnDb(
         scorelogDb,
-        'SELECT sha256, date FROM scorelog WHERE sha256 IN ({placeholders})',
+        // 更新履歴の作成に必要な列をここでまとめて取得する（後から (sha256, date) で引き直さない）。
+        // インデックスを使うと取得順がハッシュ順になるため、記録順（rowid順）を明示して表示順を保つ
+        'SELECT sha256, date, oldclear, clear, oldscore, score, oldminbp, minbp FROM scorelog WHERE sha256 IN ({placeholders}) ORDER BY rowid',
         sha256List,
         (row, result) => result.push(row),
         () => []
@@ -32,7 +35,7 @@ export async function findScoresBySha256s(scorelogDb, sha256ToMd5Map,songDataMap
     const results = allResults.filter(result => sha256ToMd5Map.has(result.sha256)).map(result => {
         const md5 = sha256ToMd5Map.get(result.sha256);
         const song = songDataMap.get(md5);
-        let formattedTitle = song?.title || "不明"; // デフォルト値は「不明」
+        let formattedTitle = song?.title || t('song.unknown_title'); // 難易度表に曲名が無い場合
 
         if (song?.levels && Array.isArray(song.levels)) {
             if (song.levels.length === 1) {

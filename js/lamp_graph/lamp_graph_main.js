@@ -40,7 +40,7 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
     if (!scoreDbData) {
         notReadyMessage = t('lamp.load_score_first');
     } else if (!isSQLInitialized()) {
-        notReadyMessage = 'データベースライブラリが初期化されていません。';
+        notReadyMessage = t('lamp.sql_not_ready');
     }
     if (notReadyMessage) {
         lampGraphArea.innerHTML = `<p style="color: red;">${notReadyMessage}</p>`;
@@ -57,7 +57,7 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
         const songs = songListData?.songs;
         const shortName = songListData?.shortName;
         if (!Array.isArray(songs)) {
-            throw new Error(`読み込んだJSONに 'songs' 配列が含まれていません (${selectedInternalFileName}.json)`);
+            throw new Error(t('lamp.invalid_song_data', { file: selectedInternalFileName }));
         }
 
         // 2. 楽曲リストとスコアDBを突き合わせて処理・集計
@@ -77,7 +77,7 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
 
     } catch (error) {
         console.error('難易度表データの処理中にエラーが発生しました:', error);
-        lampGraphArea.innerHTML = `<p style="color: red;">データの処理中にエラーが発生しました: ${error.message}</p>`;
+        lampGraphArea.innerHTML = `<p style="color: red;">${t('lamp.process_error')}${error.message}</p>`;
         currentAggregatedData = null;
     }
 }

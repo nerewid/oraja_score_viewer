@@ -20,8 +20,35 @@ for (const name of ['score', 'scorelog', 'songdata']) {
     fileInput.addEventListener('change', handleFileSelect(`${name}.db`), false);
 }
 
+// 各DBについて、アプリが参照するテーブル。読み込み時に存在を検証する
+const REQUIRED_TABLES = {
+    "score.db": ["score", "player"],
+    "scorelog.db": ["scorelog"],
+    "songdata.db": ["song"],
+};
+
 /**
- * ArrayBuffer から DB を読み込み、検証・インデックス作成・module 変数への格納までを行う共通処理。
+ * SQLite として読めること・必要なテーブルがあることを検証する。
+ * sql.js は Database 生成時にはファイルの中身を検証しないため、ここで実際にクエリを実行して確かめる。
+ * @throws 問題があれば、画面にそのまま表示できる翻訳済みメッセージの Error
+ */
+function validateDb(db, expectedFileName) {
+    let tableNames;
+    try {
+        const result = db.exec("SELECT name FROM sqlite_master WHERE type = 'table'");
+        tableNames = result.length > 0 ? result[0].values.map(([name]) => String(name).toLowerCase()) : [];
+    } catch (e) {
+        throw new Error(t('message.not_sqlite'));
+    }
+
+    const missingTables = REQUIRED_TABLES[expectedFileName].filter(name => !tableNames.includes(name));
+    if (missingTables.length > 0) {
+        throw new Error(t('message.missing_table', { table: missingTables.join(', '), file: expectedFileName }));
+    }
+}
+
+/**
+ * ArrayBuffer から DB を読み込み、検証・module 変数への格納までを行う共通処理。
  * 手動アップロード（input）とフォルダ選択（File System Access API）の両経路から呼ばれる。
  * 成功/失敗は対応する message-* 要素にも反映し、失敗時は例外を再スローして呼び出し元に通知する。
  *
@@ -34,20 +61,14 @@ async function loadDbFromArrayBuffer(expectedFileName, arrayBuffer) {
         const uint8Array = new Uint8Array(arrayBuffer);
         const SQL = await sqlPromise;
         const db = new SQL.Database(uint8Array);
-        logger.debug(expectedFileName + "の読み込みに成功しました");
-
-        // インデックス作成処理
-        if (expectedFileName === "songdata.db") {
-            db.run("CREATE INDEX IF NOT EXISTS idx_song_md5 ON song (md5);");
-            logger.debug("songdata.dbのmd5インデックスを作成しました");
-        } else if (expectedFileName === "scorelog.db") {
-            db.run("CREATE INDEX IF NOT EXISTS idx_scorelog_sha256_date ON scorelog (sha256, date);"); // 複合インデックスを作成
-            logger.debug("scorelog.dbの(sha256, date)複合インデックスを作成しました");
-            db.run("CREATE INDEX IF NOT EXISTS idx_scorelog_sha256 ON scorelog (sha256);"); // sha256単独のインデックスも作成(findMatchingScoresで使用)
-            logger.debug("scorelog.dbのsha256インデックスを作成しました");
+        try {
+            validateDb(db, expectedFileName);
+            logger.debug(expectedFileName + "の読み込みに成功しました");
+        } finally {
+            // 検証用に開いただけなので必ず閉じる。以降の処理は保持したバイト列からDBを開き直すため、
+            // ここでインデックスを作っても残らない（インデックスはクエリを実行する側で作成する）
+            db.close();
         }
-
-        db.close();
 
         if (expectedFileName === "score.db") {
             scoreDbData = uint8Array;
