@@ -1,8 +1,8 @@
-import {generateNotesData} from './heatmap_generator.js'; // ヒートマップ用のノーツ数データを生成する関数をインポート
-import {scoreDbData, sqlPromise} from './db_uploader.js'; // スコアデータベースのデータとSQL.jsのPromiseをインポート
-import { t } from './i18n.js'; // i18n翻訳関数をインポート
-import { CLEAR_STATUS } from './constants.js'; // 共有定数をインポート
-import { splitIntoChunks, createPlaceholders } from './utils/sql-chunker.js'; // チャンク分割・プレースホルダ生成
+import { generateNotesData } from './heatmap_data.js';
+import { scoreDbData, sqlPromise } from './db_uploader.js';
+import { t } from './i18n.js';
+import { CLEAR_STATUS, INITIAL_CLEAR } from './constants.js';
+import { splitIntoChunks, createPlaceholders } from './utils/sql-chunker.js';
 
 /**
  * JSON形式のデータとテンプレートファイルを受け取り、HTMLを生成する非同期関数
@@ -32,7 +32,7 @@ export async function generateHtmlFromJson(jsonOutput, templateFile) {
                     .map(title => ({ title: title, data: jsonOutput[date][title] }));
                 // ランプ/BPセクション用（スコアのみ変更の曲を除外）
                 const titles = allTitles
-                    .filter(t => t.data.clear !== "-1" || t.data.old_bp !== t.data.new_bp)
+                    .filter(t => t.data.clear !== INITIAL_CLEAR || t.data.old_bp !== t.data.new_bp)
                     .sort((a, b) => parseInt(b.data.clear) - parseInt(a.data.clear));
                 return { date, titles, allTitles };
             });
@@ -42,20 +42,10 @@ export async function generateHtmlFromJson(jsonOutput, templateFile) {
             const scoreDb = new SQL.Database(new Uint8Array(scoreDbData));
             let html;
             try {
-                // スコアデータベースからノーツ数データを生成
-                const noteData = await generateNotesData(scoreDb);
-                // ノーツ数データを日付の形式を揃えて整形
-                const formattedNoteData = noteData.map(item => {
-                    return {
-                        date: item.date.replace(/-/g, "/"), // 日付のハイフンをスラッシュに置換
-                        value: item.value
-                    };
-                });
-                // 整形されたノーツ数データを日付をキーとするオブジェクトに変換
-                const notesMap = formattedNoteData.reduce((accumulator, currentItem) => {
-                    accumulator[currentItem.date] = currentItem.value;
-                    return accumulator;
-                }, {});
+                // 日別ノーツ数を、更新履歴の日付表記（YYYY/MM/DD）をキーとするオブジェクトに変換
+                const notesMap = Object.fromEntries(
+                    generateNotesData(scoreDb).map(item => [item.date.replace(/-/g, "/"), item.value])
+                );
 
                 // スコア更新用にノーツ数を取得
                 const allSha256s = [...new Set(

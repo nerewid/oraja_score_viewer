@@ -6,29 +6,19 @@ let scorelogDbData;
 let songdataDbData;
 let sqlPromise;
 
-document.addEventListener('DOMContentLoaded', async () => {
-    const pathSegments = window.location.pathname.split('/').filter(segment => segment !== '');
-    // HTMLファイル名を除外してベースパスを取得
-    const filteredSegments = pathSegments.filter(segment => !segment.endsWith('.html'));
-    const repoName = filteredSegments.length > 0 ? '/' + filteredSegments[0] + '/' : '/';
+document.addEventListener('DOMContentLoaded', () => {
+    // index.html が <base> でリポジトリのトップを指しているため、wasm の場所は baseURI 基準で解決する
     sqlPromise = initSqlJs({
-        locateFile: filename => `${repoName}js/lib/${filename}`
+        locateFile: filename => new URL(`js/lib/${filename}`, document.baseURI).href
     });
 });
 
-document.getElementById('uploadscoredb').addEventListener('click', () => {
-  document.getElementById('fileInputscore').click();
-});
-document.getElementById('uploadscorelogdb').addEventListener('click', () => {
-  document.getElementById('fileInputscorelog').click();
-});
-document.getElementById('uploadsongdatadb').addEventListener('click', () => {
-  document.getElementById('fileInputsongdata').click();
-});
-
-document.getElementById('fileInputscore').addEventListener('change', handleFileSelect("score.db"), false);
-document.getElementById('fileInputscorelog').addEventListener('change', handleFileSelect("scorelog.db"), false);
-document.getElementById('fileInputsongdata').addEventListener('change', handleFileSelect("songdata.db"), false);
+// 手動アップロード: 「〜を読み込む」ボタンは非表示の file input を開くだけ
+for (const name of ['score', 'scorelog', 'songdata']) {
+    const fileInput = document.getElementById(`fileInput${name}`);
+    document.getElementById(`upload${name}db`).addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', handleFileSelect(`${name}.db`), false);
+}
 
 /**
  * ArrayBuffer から DB を読み込み、検証・インデックス作成・module 変数への格納までを行う共通処理。

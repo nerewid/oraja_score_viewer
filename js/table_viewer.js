@@ -203,41 +203,37 @@ function generateTable(songs, tableConfig) {
 
         // そのレベルの楽曲行
         songsInLevel.forEach((song) => {
-            html += '<tr>';
-
             // Title（site_url優先、なければstellabms IRのチャートページへのリンク）
-            if (song.site_url) {
-                html += `<td class="title-cell"><a href="${escapeHtml(song.site_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(song.title)}</a></td>`;
-            } else if (song.md5) {
-                const chartUrl = `https://ir.stellabms.xyz/charts/${song.md5}`;
-                html += `<td class="title-cell"><a href="${chartUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(song.title)}</a></td>`;
-            } else {
-                html += `<td class="title-cell">${escapeHtml(song.title)}</td>`;
-            }
+            const titleUrl = song.site_url || (song.md5 ? `https://ir.stellabms.xyz/charts/${song.md5}` : '');
+            const title = escapeHtml(song.title);
 
-            // Artist
+            html += '<tr>';
+            html += `<td class="title-cell">${titleUrl ? externalLink(titleUrl, title) : title}</td>`;
             html += `<td class="artist-cell">${escapeHtml(song.artist || '')}</td>`;
-
-            // BMS URL
-            if (song.url) {
-                html += `<td class="url-cell"><a href="${escapeHtml(song.url)}" target="_blank" rel="noopener noreferrer">🔗</a></td>`;
-            } else {
-                html += '<td class="url-cell">-</td>';
-            }
-
-            // Chart URL (url_diff)
-            if (song.url_diff) {
-                html += `<td class="url-cell"><a href="${escapeHtml(song.url_diff)}" target="_blank" rel="noopener noreferrer">🔗</a></td>`;
-            } else {
-                html += '<td class="url-cell">-</td>';
-            }
-
+            html += urlCell(song.url);      // BMS URL
+            html += urlCell(song.url_diff); // Chart URL
             html += '</tr>';
         });
     });
 
     html += '</tbody></table>';
     tableContainer.innerHTML = html;
+}
+
+/**
+ * 別タブで開く外部リンクのHTMLを生成する
+ * @param {string} url - リンク先（エスケープ前）
+ * @param {string} innerHtml - リンクの中身（エスケープ済みHTML）
+ */
+function externalLink(url, innerHtml) {
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${innerHtml}</a>`;
+}
+
+/**
+ * URLリンクセル（🔗 または「-」）のHTMLを生成する
+ */
+function urlCell(url) {
+    return `<td class="url-cell">${url ? externalLink(url, '🔗') : '-'}</td>`;
 }
 
 /**

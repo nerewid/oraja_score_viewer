@@ -157,15 +157,14 @@
     <script src="./js/lib/cal-heatmap.min.js"></script>
     <script src="./js/lib/popper.min.js"></script>
     <script src="./js/lib/Tooltip.min.js"></script>
-    <script src="./js/lib/FileSaver.min.js"></script>
 
     <script type="module" src="./js/lang_switcher.js"></script>
     <script type="module" src="./js/utils/day_boundary.js"></script>
     <script type="module" src="./js/db_uploader.js"></script>
     <script type="module" src="./js/folder_picker.js"></script>
-    <script type="module" src="./js/score_change_to_json.js"></script>
-    <script type="module" src="./js/json_creator.js"></script>
+    <!-- 「データ処理開始」のリスナーは登録順に実行される。ヒートマップ → 更新履歴の順を保つこと -->
     <script type="module" src="./js/heatmap_generator.js"></script>
+    <script type="module" src="./js/score_change_to_json.js"></script>
     <script type="module" src="./js/lamp_graph/lamp_graph_main.js"></script>
 
     <script>

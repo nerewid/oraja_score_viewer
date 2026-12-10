@@ -1,7 +1,6 @@
 // --- UI操作モジュール ---
 
 import { t } from '../i18n.js';
-import { logger } from '../utils/logger.js';
 
 // HTML要素への参照
 const difficultyTableSelect = document.getElementById('difficulty-table-select');
@@ -38,31 +37,14 @@ function populateDifficultySelect(tablesData) {
  * @param {Function} onGraphClick - グラフセグメントクリック時のコールバック (level, clearStatus) => void
  */
 function setupEventListeners(onSelectionChange, onGraphClick) {
-    // プルダウンリスト変更時の処理
-    difficultyTableSelect.addEventListener('change', async (event) => {
-        const selectedInternalFileName = event.target.value;
-        let selectedLnModeValue;
-        for (const radio of lnModeRadios) {
-            if (radio.checked) {
-                selectedLnModeValue = Number(radio.value);
-                break;
-            }
-        }
-        await onSelectionChange(selectedInternalFileName, selectedLnModeValue);
-    });
-
-    // LN mode変更時の処理
-    lnModeRadios.forEach(radio => {
-        radio.addEventListener('change', async (event) => {
-            const selectedLnModeValue = Number(event.target.value);
-            const selectedInternalFileName = difficultyTableSelect.value;
-
-            logger.debug(`LNモードが変更されました: ${selectedLnModeValue}`);
-            logger.debug(`現在の難易度ファイル名: ${selectedInternalFileName}`);
-
-            await onSelectionChange(selectedInternalFileName, selectedLnModeValue);
-        });
-    });
+    // 難易度表・LNモードのどちらが変わっても、現在の選択の組で再集計する
+    const notifySelectionChange = () => {
+        const checkedRadio = Array.from(lnModeRadios).find(radio => radio.checked);
+        const selectedLnModeValue = checkedRadio ? Number(checkedRadio.value) : undefined;
+        return onSelectionChange(difficultyTableSelect.value, selectedLnModeValue);
+    };
+    difficultyTableSelect.addEventListener('change', notifySelectionChange);
+    lnModeRadios.forEach(radio => radio.addEventListener('change', notifySelectionChange));
 
     // 帯グラフエリアでのクリックイベント処理 (イベント委譲)
     lampGraphArea.addEventListener('click', (event) => {
