@@ -70,6 +70,11 @@ async function createScoreHistory() {
     const songdataDb = new SQL.Database(songdataDbData);
 
     try {
+        // ハッシュのIN句検索を速くするインデックスを、クエリを実行するこのDBインスタンスに作る。
+        // （保持しているバイト列には残らないため、読み込み時ではなくここで作成する）
+        createIndex(songdataDb, "CREATE INDEX IF NOT EXISTS idx_song_md5 ON song (md5)");
+        createIndex(scorelogDb, "CREATE INDEX IF NOT EXISTS idx_scorelog_sha256_date ON scorelog (sha256, date)");
+
         updateLoading(t('loading.table_loading'), 30);
         const mergedDifficultyTables = await loadJsonFile('difficulty_table_data/merged_difficulty_tables.json');
         if (!mergedDifficultyTables) {
@@ -101,6 +106,19 @@ async function createScoreHistory() {
         // エラー時も、開いたDBは必ず閉じる（再実行のたびにメモリが増えないようにする）
         scorelogDb.close();
         songdataDb.close();
+    }
+}
+
+/**
+ * インデックスを作成する。失敗しても検索が遅くなるだけなので、警告を出して処理は続ける。
+ * @param {object} db - sql.js のDBインスタンス
+ * @param {string} statement - CREATE INDEX 文
+ */
+function createIndex(db, statement) {
+    try {
+        db.run(statement);
+    } catch (error) {
+        console.warn("インデックスの作成に失敗しました（処理は継続します）:", error);
     }
 }
 
