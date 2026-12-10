@@ -6,6 +6,7 @@
   "scripts": {
     "serve": "python3 -m http.server",
     "test": "playwright test",
+    "build:template": "node scripts/precompile-template.js",
     "fetch-tables": "python3 py/fetch_tables.py",
     "merge-tables": "python3 py/merge_tables.py",
     "update-tables": "python3 py/fetch_tables.py && python3 py/merge_tables.py"
