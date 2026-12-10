@@ -2,28 +2,37 @@
 import { logger } from './utils/logger.js';
 import { t } from './i18n.js';
 
+/**
+ * 更新履歴（[data-page-item] の要素）のページネーションを初期化する
+ * @returns {{ setItems: (items: Array<Element>) => void }} 表示対象を差し替えるための操作
+ */
 export function initializePagination() {
     let currentPage = 1;
     let itemsPerPage = 100;
-    const allItems = document.querySelectorAll('[data-page-item]');
-    const totalItems = allItems.length;
+    const allItems = Array.from(document.querySelectorAll('[data-page-item]'));
+    // ページ送りの対象。検索で絞り込むと allItems の一部になる
+    let items = allItems;
 
-    logger.debug('Pagination initialized:', totalItems, 'items');
+    logger.debug('Pagination initialized:', allItems.length, 'items');
 
-    function updatePagination() {
-        const totalPages = Math.ceil(totalItems / itemsPerPage);
+    const getTotalPages = () => Math.ceil(items.length / itemsPerPage);
+
+    function updatePagination({ scrollToTop = true } = {}) {
+        const totalItems = items.length;
+        const totalPages = getTotalPages();
         const startIndex = (currentPage - 1) * itemsPerPage;
         const endIndex = startIndex + itemsPerPage;
 
         logger.debug(`Showing items ${startIndex + 1}-${Math.min(endIndex, totalItems)} of ${totalItems}`);
 
-        // アイテムの表示/非表示
-        allItems.forEach((item, index) => {
-            item.style.display = (index >= startIndex && index < endIndex) ? '' : 'none';
+        // 現在のページのアイテムだけを表示（絞り込みで対象外になったアイテムも隠す）
+        const pageItems = new Set(items.slice(startIndex, endIndex));
+        allItems.forEach((item) => {
+            item.style.display = pageItems.has(item) ? '' : 'none';
         });
 
         // ページ情報更新
-        const pageInfo = t('pagination.info', { start: startIndex + 1, end: Math.min(endIndex, totalItems), total: totalItems });
+        const pageInfo = t('pagination.info', { start: totalItems === 0 ? 0 : startIndex + 1, end: Math.min(endIndex, totalItems), total: totalItems });
         const pageInfoElement = document.getElementById('results-page-info');
         if (pageInfoElement) {
             pageInfoElement.textContent = pageInfo;
@@ -42,7 +51,9 @@ export function initializePagination() {
         }
 
         // スクロールを上部に
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (scrollToTop) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     }
 
     function updatePageNumbers(totalPages) {
@@ -71,7 +82,6 @@ export function initializePagination() {
     }
 
     // イベントリスナー: 各ボタンの移動先ページを返す関数（移動しない場合は null）
-    const getTotalPages = () => Math.ceil(totalItems / itemsPerPage);
     const navigation = {
         first: () => 1,
         prev: () => (currentPage > 1 ? currentPage - 1 : null),
@@ -99,7 +109,16 @@ export function initializePagination() {
     }
 
     // 初期化
-    if (totalItems > 0) {
+    if (allItems.length > 0) {
         updatePagination();
     }
+
+    return {
+        // 表示対象を差し替えて1ページ目に戻す（入力中に画面が動かないよう、スクロールはしない）
+        setItems(nextItems) {
+            items = nextItems;
+            currentPage = 1;
+            updatePagination({ scrollToTop: false });
+        },
+    };
 }

@@ -118,6 +118,15 @@ const translations = {
         'template.new_clear': '新規',
         'template.days_per_page': '日/ページ',
         'template.score_update': 'スコア更新',
+        // song_history.js（曲名検索・曲ごとの履歴）
+        'search.placeholder': '曲名で絞り込み',
+        'search.matches': '該当: {count}曲',
+        'search.no_match': '該当する曲がありません。',
+        'history.show': 'この曲の更新履歴を表示',
+        'history.col_date': '日付',
+        'history.col_lamp': 'ランプ',
+        'history.col_bp': 'BP',
+        'history.col_score': 'スコア',
     },
     en: {
         // index.html
@@ -236,6 +245,15 @@ const translations = {
         'template.new_clear': 'New ',
         'template.days_per_page': ' days/page',
         'template.score_update': 'Score Update',
+        // song_history.js (song search / per-song history)
+        'search.placeholder': 'Filter by song title',
+        'search.matches': 'Songs matched: {count}',
+        'search.no_match': 'No matching songs.',
+        'history.show': 'Show update history of this song',
+        'history.col_date': 'Date',
+        'history.col_lamp': 'Lamp',
+        'history.col_bp': 'BP',
+        'history.col_score': 'Score',
     }
 };
 

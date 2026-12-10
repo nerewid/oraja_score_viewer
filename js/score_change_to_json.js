@@ -3,8 +3,9 @@ import { scoreDbData, scorelogDbData, songdataDbData, sqlPromise, releaseScorelo
 import { renderHeatmaps } from './heatmap_generator.js';
 import { createJsonFromScoreLogs } from './json_creator.js';
 import { findScoresBySha256s, findMissingSha256sByMd5s } from './score_data_processor.js';
-import { generateHtmlFromJson } from './html_generator.js';
+import { generateScoreLogView } from './html_generator.js';
 import { initializePagination } from './pagination.js';
+import { initializeSongHistory } from './song_history.js';
 import { t } from './i18n.js';
 import { BP_NOT_PLAYED, INITIAL_CLEAR } from './constants.js';
 import { logger } from './utils/logger.js';
@@ -35,13 +36,14 @@ document.getElementById("processData").addEventListener("click", async () => {
         showTabButtons();
 
         updateLoading(t('loading.html_gen'), 85);
-        const html = await generateHtmlFromJson(jsonOutput);
+        const { html, days } = await generateScoreLogView(jsonOutput);
 
         updateLoading(t('loading.display'), 95);
         document.getElementById("results-area").innerHTML = html;
         document.getElementById('tabA').style.display = 'block'; // タブ切り替え機能のため維持
 
-        initializePagination();
+        const pagination = initializePagination();
+        initializeSongHistory(days, pagination);
 
         updateLoading(t('loading.complete'), 100);
         setTimeout(hideLoading, 500);
