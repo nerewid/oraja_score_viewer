@@ -1,76 +1,76 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Player Clear Information</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+{# Score Log Viewer（更新履歴）のテンプレート。
+   編集したら `npm run build:template` で js/template.precompiled.js を再生成すること。 #}
+<div class="score-log-header">
     <div style="display: inline-flex; justify-content: space-between;">
         <span style="font-size: 1.5em; font-weight: bold;">{{ i18n.history }}    </span>
         <button id="downloadJson" style="margin-left: 10px;">{{ i18n.downloadJson }}</button>
     </div>
+    <div class="song-search-box">
+        <span id="song-search-count" class="song-search-count" role="status"></span>
+        <input type="search" id="song-search" class="song-search" placeholder="{{ i18n.searchPlaceholder }}" aria-label="{{ i18n.searchPlaceholder }}" autocomplete="off">
+    </div>
+</div>
 
-    <div id="paginated-content">
-    {% set notes_data_map = {} %} {# ループの外で初期化 #}
-    {% for date_data in clear_info %}
-        <div class="date-section" data-page-item>
-            <h2 class="date-title">{{ date_data.date }} {{  notes[date_data.date] }}Notes</h2>
-            {% set displayed_clear_lamps = [] %}
-            {% for title_data in date_data.titles %}
-                {% set data = title_data.data %}
-                {% set title = title_data.title %}
-                {% if data.clear not in displayed_clear_lamps %}
-                    {% if data.clear == "-1" %}
-                        <h3 style="background-color: rgba(240, 240, 240, 0.15); padding: 5px 10px; border-radius: 4px;">{{ i18n.bpOnly }}</h3>
-                        <ul class="title-list">
-                        {% set displayed_clear_lamps = displayed_clear_lamps + [data.clear] %}
-                    {% else %}
-                        <h3 style="color: {{ clear_status[data.clear]['color'] }}; background-color: rgba(240, 240, 240, 0.15); padding: 5px 10px; border-radius: 4px;">{{ i18n.newClear }}{{ clear_status[data.clear]['name'] }}</h3>
-                        <ul class="title-list">
-                        {% set displayed_clear_lamps = displayed_clear_lamps + [data.clear] %}
-                    {% endif %}
-                {% endif %}
-                <li class="title-item">{{ title }}
+<div id="paginated-content">
+{% for day in days %}
+    <div class="date-section" data-page-item>
+        <h2 class="date-title">{{ day.date }} {{ day.notes }}Notes</h2>
+        {% for group in day.groups %}
+        <div class="update-group">
+            <h3 class="update-group-title"{% if group.color %} style="color: {{ group.color }};"{% endif %}>{{ group.label }}</h3>
+            <ul class="title-list">
+            {% for item in group.items %}
+                <li class="title-item" data-song-title="{{ item.title }}"><button type="button" class="song-title-link" title="{{ i18n.showSongHistory }}">{{ item.title }}</button>
                     <ul class="bp-list">
-                    <li>BP: {% if data.old_bp != 2147483647 %}{{ data.old_bp }}{% else %}Not Played{% endif %} -> {{ data.new_bp }}</li>
+                    <li>{{ item.detail }}</li>
                     </ul>
                 </li>
             {% endfor %}
-            {% if date_data.score_updates and date_data.score_updates | length > 0 %}
-                <h3 style="background-color: rgba(240, 240, 240, 0.15); padding: 5px 10px; border-radius: 4px;">{{ i18n.scoreUpdate }}</h3>
-                <ul class="title-list">
-                {% for score_data in date_data.score_updates %}
-                    <li class="title-item">{{ score_data.title }}
-                        <ul class="bp-list">
-                            <li>Score: {{ score_data.old_score }} → {{ score_data.new_score }}{% if score_data.score_rate %} ({{ score_data.score_rate }}%){% endif %}</li>
-                        </ul>
-                    </li>
-                {% endfor %}
-                </ul>
-            {% endif %}
+            </ul>
         </div>
-    {% endfor %}
+        {% endfor %}
     </div>
+{% endfor %}
+</div>
+<p id="song-search-empty" class="song-search-empty" hidden>{{ i18n.searchNoMatch }}</p>
 
-    <!-- ページネーション（下部のみ） -->
-    <div class="pagination-container" id="results-pagination">
-        <div class="pagination-controls">
-            <button id="results-first-page">&lt;&lt;</button>
-            <button id="results-prev-page">&lt;</button>
-            <span id="results-page-numbers"></span>
-            <button id="results-next-page">&gt;</button>
-            <button id="results-last-page">&gt;&gt;</button>
-        </div>
-        <div class="pagination-info">
-            <select id="results-items-per-page">
-                <option value="10">10{{ i18n.daysPerPage }}</option>
-                <option value="20">20{{ i18n.daysPerPage }}</option>
-                <option value="50">50{{ i18n.daysPerPage }}</option>
-                <option value="100" selected>100{{ i18n.daysPerPage }}</option>
-            </select>
-            <span id="results-page-info"></span>
-        </div>
+<!-- 曲ごとの更新履歴（曲名をクリックすると開く） -->
+<dialog id="song-history-dialog" class="song-history-dialog" aria-labelledby="song-history-title">
+    <div class="song-history-head">
+        <h3 id="song-history-title"></h3>
+        <button type="button" id="song-history-close" class="btn">{{ i18n.close }}</button>
     </div>
-</body>
-</html>
+    <div class="song-history-body">
+        <table class="song-history-table">
+            <thead>
+                <tr>
+                    <th>{{ i18n.colDate }}</th>
+                    <th>{{ i18n.colLamp }}</th>
+                    <th>{{ i18n.colBp }}</th>
+                    <th>{{ i18n.colScore }}</th>
+                </tr>
+            </thead>
+            <tbody id="song-history-rows"></tbody>
+        </table>
+    </div>
+</dialog>
+
+<!-- ページネーション（下部のみ） -->
+<div class="pagination-container" id="results-pagination">
+    <div class="pagination-controls">
+        <button id="results-first-page">&lt;&lt;</button>
+        <button id="results-prev-page">&lt;</button>
+        <span id="results-page-numbers"></span>
+        <button id="results-next-page">&gt;</button>
+        <button id="results-last-page">&gt;&gt;</button>
+    </div>
+    <div class="pagination-info">
+        <select id="results-items-per-page">
+            <option value="10">10{{ i18n.daysPerPage }}</option>
+            <option value="20">20{{ i18n.daysPerPage }}</option>
+            <option value="50">50{{ i18n.daysPerPage }}</option>
+            <option value="100" selected>100{{ i18n.daysPerPage }}</option>
+        </select>
+        <span id="results-page-info"></span>
+    </div>
+</div>

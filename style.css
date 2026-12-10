@@ -249,6 +249,164 @@ a:hover {
     margin-left: auto;
 }
 
+/* 見出しグループ（新規ランプ / BP更新のみ / スコア更新） */
+.update-group-title {
+    background-color: rgba(240, 240, 240, 0.15);
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* 検索で該当しない曲・グループは隠す（display 指定が hidden 属性より優先されるため明示する） */
+.title-item[hidden],
+.update-group[hidden] {
+    display: none;
+}
+
+/* 曲名: クリックするとその曲の更新履歴を開く。見た目は通常のテキストのまま */
+.song-title-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.song-title-link:hover,
+.song-title-link:focus-visible {
+    color: var(--accent-primary);
+    text-decoration: underline;
+}
+
+/* ============================================
+   Score Log: Search & Song History
+   ============================================ */
+.score-log-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+}
+
+.song-search-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.song-search {
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    width: 16rem;
+    max-width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius-md);
+}
+
+.song-search::placeholder {
+    color: var(--text-muted);
+}
+
+.song-search:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.song-search-count,
+.song-search-empty {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.song-search-empty {
+    padding: var(--space-lg) 0;
+}
+
+.song-history-dialog {
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: min(80vh, 40rem);
+    padding: 0;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--accent-secondary);
+    border-radius: var(--radius-md);
+}
+
+/* 開いているときだけ縦並びのレイアウトにする（閉じている dialog を display で表示してしまわないため） */
+.song-history-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.song-history-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.song-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.song-history-head h3 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.song-history-head .btn {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.song-history-body {
+    overflow-y: auto;
+    padding: var(--space-sm) var(--space-lg) var(--space-lg);
+}
+
+.song-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.song-history-table th,
+.song-history-table td {
+    padding: var(--space-sm);
+    text-align: left;
+    border-bottom: 1px solid var(--bg-tertiary);
+    white-space: nowrap;
+}
+
+.song-history-table th {
+    position: sticky;
+    top: 0;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    font-weight: 500;
+}
+
+.song-history-table td {
+    font-family: var(--font-mono);
+}
+
+.lamp-chip {
+    display: inline-block;
+    padding: 1px var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    color: var(--text-primary);
+}
+
 /* ============================================
    Heatmap Enhancements
    ============================================ */

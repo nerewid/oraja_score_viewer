@@ -2,13 +2,14 @@
 scorelog viewer for beatoraja
 - 難易度表を閲覧できます
 - 日毎のランプ更新とBP更新を確認できます
+- 更新履歴を曲名で絞り込み、曲ごとの更新履歴を確認できます
 - 難易度表別にランプグラフを閲覧できます
 
 以下から利用できます。
 
 https://nerewid.github.io/oraja_score_viewer/
 
-最終機能更新日: 2026/07/18
+最終機能更新日: 2026/12/11
 
 最終難易度表情報更新日: 2026/12/07
 
@@ -52,13 +53,14 @@ $ python3 -m http.server
 Scorelog viewer for beatoraja
 - Browse difficulty tables
 - Check daily lamp updates and BP updates
+- Filter the update history by song title and view the update history of each song
 - View lamp graphs by difficulty table
 
 Available at:
 
 https://nerewid.github.io/oraja_score_viewer/
 
-Last feature update: 2026/07/18
+Last feature update: 2026/12/11
 
 Last difficulty table update: 2026/12/07
 

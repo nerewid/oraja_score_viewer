@@ -1,92 +1,127 @@
 import { generateNotesData } from './heatmap_data.js';
 import { scoreDbData, sqlPromise } from './db_uploader.js';
 import { t } from './i18n.js';
-import { CLEAR_STATUS, INITIAL_CLEAR } from './constants.js';
+import { CLEAR_STATUS, INITIAL_CLEAR, BP_NOT_PLAYED } from './constants.js';
 import { splitIntoChunks, createPlaceholders } from './utils/sql-chunker.js';
 
 // 事前コンパイル済みテンプレートの名前（js/template.precompiled.js が window.nunjucksPrecompiled に登録する）
 const TEMPLATE_NAME = 'template.njk';
 
 /**
- * 更新履歴のデータから、Score Log Viewer に表示するHTMLを生成する
+ * 更新履歴のデータから、Score Log Viewer に表示するHTMLと、曲ごとの履歴表示に使う日別データを生成する
  * @param {object} jsonOutput - 日付 → 曲名 → 更新内容 のオブジェクト
- * @returns {Promise<string>} 生成されたHTML文字列
+ * @returns {Promise<{ html: string, days: Array<{ date: string, entries: Array<object> }> }>}
+ *   days は日付の新しい順。entries はその日に更新があった曲（スコアレート付き）
  */
-export async function generateHtmlFromJson(jsonOutput) {
+export async function generateScoreLogView(jsonOutput) {
     try {
         // テンプレートは事前コンパイル済みのものを使う。ブラウザ上でコンパイルすると new Function() が使われ、
         // CSP に 'unsafe-eval' が必要になるため（js/template.njk を編集したら npm run build:template で再生成する）
         const environment = new nunjucks.Environment(new nunjucks.PrecompiledLoader(window.nunjucksPrecompiled));
         const template = environment.getTemplate(TEMPLATE_NAME);
 
-        // JSONデータのキー（日付）を降順にソート
         const sortedDates = Object.keys(jsonOutput).sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
-        // ソートされた日付に基づいて、表示するデータを整形
-        const sortedJsonOutputWithKeys = sortedDates.map(date => {
-            // フィルタ前の全タイトル
-            const allTitles = Object.keys(jsonOutput[date])
-                .map(title => ({ title: title, data: jsonOutput[date][title] }));
-            // ランプ/BPセクション用（スコアのみ変更の曲を除外）
-            const titles = allTitles
-                .filter(t => t.data.clear !== INITIAL_CLEAR || t.data.old_bp !== t.data.new_bp)
-                .sort((a, b) => parseInt(b.data.clear) - parseInt(a.data.clear));
-            return { date, titles, allTitles };
-        });
-        // SQL.jsを初期化（db_uploader.jsで初期化済みのPromiseを再利用）
+
+        // db_uploader.jsで初期化済みのPromiseを再利用し、score.db を開く
         const SQL = await sqlPromise;
-        // スコアデータベースをUint8Arrayから初期化
         const scoreDb = new SQL.Database(new Uint8Array(scoreDbData));
-        let html;
+        let notesByDate;
+        let songNotesMap;
         try {
             // 日別ノーツ数を、更新履歴の日付表記（YYYY/MM/DD）をキーとするオブジェクトに変換
-            const notesMap = Object.fromEntries(
+            notesByDate = Object.fromEntries(
                 generateNotesData(scoreDb).map(item => [item.date.replace(/-/g, "/"), item.value])
             );
-
-            // スコア更新用にノーツ数を取得
+            // スコアレートの計算に使う、譜面ごとのノーツ数
             const allSha256s = [...new Set(
-                sortedJsonOutputWithKeys.flatMap(d => d.allTitles.map(t => t.data.sha256)).filter(Boolean)
+                sortedDates.flatMap(date => Object.values(jsonOutput[date]).map(data => data.sha256)).filter(Boolean)
             )];
-            const songNotesMap = querySongNotesMap(scoreDb, allSha256s);
-
-            // 各日付にscore_updatesを追加
-            for (const dateData of sortedJsonOutputWithKeys) {
-                dateData.score_updates = dateData.allTitles
-                    .filter(t => t.data.new_score > t.data.old_score)
-                    .map(t => {
-                        const notes = songNotesMap.get(t.data.sha256) || 0;
-                        const scoreRate = notes > 0 ? (t.data.new_score / (notes * 2) * 100) : null;
-                        return {
-                            title: t.title,
-                            old_score: t.data.old_score,
-                            new_score: t.data.new_score,
-                            score_rate: scoreRate !== null ? scoreRate.toFixed(2) : null
-                        };
-                    })
-                    .sort((a, b) => (parseFloat(b.score_rate) || 0) - (parseFloat(a.score_rate) || 0));
-                // allTitlesはテンプレートに不要なので削除
-                delete dateData.allTitles;
-            }
-
-            // テンプレートにデータを渡してHTMLをレンダリング
-            const i18n = {
-                history: t('template.history'),
-                downloadJson: t('template.download_json'),
-                bpOnly: t('template.bp_only'),
-                newClear: t('template.new_clear'),
-                daysPerPage: t('template.days_per_page'),
-                scoreUpdate: t('template.score_update'),
-            };
-            html = template.render({ clear_info: sortedJsonOutputWithKeys, clear_status: CLEAR_STATUS, notes: notesMap, i18n: i18n });
+            songNotesMap = querySongNotesMap(scoreDb, allSha256s);
         } finally {
             scoreDb.close(); // メモリリーク防止のため確実にクローズ
         }
-        return html; // 生成されたHTMLを返す
+
+        const days = sortedDates.map(date => ({
+            date,
+            entries: Object.entries(jsonOutput[date]).map(([title, data]) => {
+                const notes = songNotesMap.get(data.sha256) || 0;
+                const improved = data.new_score > data.old_score;
+                return {
+                    title,
+                    clear: data.clear,
+                    old_bp: data.old_bp,
+                    new_bp: data.new_bp,
+                    old_score: data.old_score,
+                    new_score: data.new_score,
+                    // スコアが伸びた場合のみ、小数2桁の文字列で持つ
+                    score_rate: improved && notes > 0 ? (data.new_score / (notes * 2) * 100).toFixed(2) : null
+                };
+            })
+        }));
+
+        const html = template.render({
+            days: days.map(day => ({ date: day.date, notes: notesByDate[day.date], groups: buildGroups(day.entries) })),
+            i18n: {
+                history: t('template.history'),
+                downloadJson: t('template.download_json'),
+                daysPerPage: t('template.days_per_page'),
+                searchPlaceholder: t('search.placeholder'),
+                searchNoMatch: t('search.no_match'),
+                showSongHistory: t('history.show'),
+                close: t('button.close'),
+                colDate: t('history.col_date'),
+                colLamp: t('history.col_lamp'),
+                colBp: t('history.col_bp'),
+                colScore: t('history.col_score'),
+            }
+        });
+        return { html, days };
     } catch (nunjucksError) {
         // テンプレートの描画エラーをコンソールに出力し、エラーメッセージを含むHTMLを返す
         console.error("Nunjucks template error:", nunjucksError);
-        return `<div style="color: red;">Nunjucks template error: ${nunjucksError.message}</div>`;
+        return { html: `<div style="color: red;">Nunjucks template error: ${nunjucksError.message}</div>`, days: [] };
     }
+}
+
+/**
+ * 1日ぶんの更新を、表示する見出し（新規ランプごと → BP更新のみ → スコア更新）のグループに分ける
+ * @param {Array<object>} entries - その日に更新があった曲
+ * @returns {Array<{ label: string, color: string|null, items: Array<{ title: string, detail: string }> }>}
+ */
+function buildGroups(entries) {
+    const groups = [];
+
+    // ランプまたはBPが変わった曲を、ランプの高い順に（スコアのみ更新の曲はここには出さない）
+    const lampOrBpUpdates = entries
+        .filter(entry => entry.clear !== INITIAL_CLEAR || entry.old_bp !== entry.new_bp)
+        .sort((a, b) => parseInt(b.clear) - parseInt(a.clear));
+    let currentClear = null;
+    for (const entry of lampOrBpUpdates) {
+        if (entry.clear !== currentClear) {
+            currentClear = entry.clear;
+            groups.push(entry.clear === INITIAL_CLEAR
+                ? { label: t('template.bp_only'), color: null, items: [] }
+                : { label: t('template.new_clear') + CLEAR_STATUS[entry.clear].name, color: CLEAR_STATUS[entry.clear].color, items: [] });
+        }
+        const oldBp = entry.old_bp !== BP_NOT_PLAYED ? entry.old_bp : 'Not Played';
+        groups[groups.length - 1].items.push({ title: entry.title, detail: `BP: ${oldBp} -> ${entry.new_bp}` });
+    }
+
+    // スコアが伸びた曲を、スコアレートの高い順に
+    const scoreUpdates = entries
+        .filter(entry => entry.new_score > entry.old_score)
+        .sort((a, b) => (parseFloat(b.score_rate) || 0) - (parseFloat(a.score_rate) || 0));
+    if (scoreUpdates.length > 0) {
+        groups.push({
+            label: t('template.score_update'),
+            color: null,
+            items: scoreUpdates.map(entry => ({
+                title: entry.title,
+                detail: `Score: ${entry.old_score} → ${entry.new_score}` + (entry.score_rate ? ` (${entry.score_rate}%)` : '')
+            }))
+        });
+    }
+    return groups;
 }
 
 /**
