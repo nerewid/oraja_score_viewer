@@ -11,7 +11,8 @@ permissions:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    # Playwright が対応している OS に固定する（ubuntu-latest が新しくなるとブラウザをインストールできないことがある）
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:

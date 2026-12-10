@@ -1,5 +1,5 @@
 // 合成データから beatoraja 形式の DB と難易度表 JSON を tests/.generated/ に生成する。
-// Playwright の globalSetup として実行される（単体でも `node tests/fixtures/build-fixtures.js` で実行可能）。
+// テスト開始前に tests/global-setup.js から呼ばれる（単体でも `node tests/fixtures/build-fixtures.js` で実行可能）。
 // SQLite ファイルの生成には、アプリが同梱している sql.js（js/lib/sql-wasm.js）をそのまま使う。
 
 const fs = require('fs');

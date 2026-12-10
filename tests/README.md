@@ -13,7 +13,7 @@ npx playwright test tests/score-log.spec.js   # ファイルを指定
 npx playwright test --ui            # 画面を見ながら実行
 ```
 
-`python3 -m http.server` がポート 8123 で自動的に起動します。
+テスト用の静的サーバ（`fixtures/static-server.js`）がポート 8123 で自動的に起動し、リポジトリのルートを配信します。
 
 ## テストデータ
 
