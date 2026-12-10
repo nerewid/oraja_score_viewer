@@ -35,7 +35,7 @@ document.getElementById("processData").addEventListener("click", async () => {
         showTabButtons();
 
         updateLoading(t('loading.html_gen'), 85);
-        const html = await generateHtmlFromJson(jsonOutput, 'js/template.njk');
+        const html = await generateHtmlFromJson(jsonOutput);
 
         updateLoading(t('loading.display'), 95);
         document.getElementById("results-area").innerHTML = html;
