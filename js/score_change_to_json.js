@@ -1,5 +1,6 @@
-// --- 「データ処理開始」: scorelog から日別の更新履歴を作り、Score Log Viewer に表示する ---
-import { scorelogDbData, songdataDbData, sqlPromise, releaseScorelogData } from './db_uploader.js';
+// --- 「データ処理開始」: ヒートマップを描画し、scorelog から日別の更新履歴を作って Score Log Viewer に表示する ---
+import { scoreDbData, scorelogDbData, songdataDbData, sqlPromise, releaseScorelogData } from './db_uploader.js';
+import { renderHeatmaps } from './heatmap_generator.js';
 import { createJsonFromScoreLogs } from './json_creator.js';
 import { findScoresBySha256s, findMissingSha256sByMd5s } from './score_data_processor.js';
 import { generateHtmlFromJson } from './html_generator.js';
@@ -15,7 +16,7 @@ import { showLoading, updateLoading, hideLoading, showProcessError } from './pro
 let sha256ToMd5Map = null;
 
 document.getElementById("processData").addEventListener("click", async () => {
-    if (!scorelogDbData || !songdataDbData) {
+    if (!scoreDbData || !scorelogDbData || !songdataDbData) {
         alert(t('alert.missing_db'));
         return;
     }
@@ -23,47 +24,11 @@ document.getElementById("processData").addEventListener("click", async () => {
     showLoading(t('loading.db_init'), 10);
 
     try {
-        logger.time("prepation");
-        const SQL = await sqlPromise;
-        updateLoading(t('loading.db_loading'), 20);
-        const scorelogDb = new SQL.Database(scorelogDbData);
-        const songdataDb = new SQL.Database(songdataDbData);
+        // ヒートマップは scorelog を使うため、データを解放する前に描画する。
+        // ここで失敗した場合（score.db が壊れている等）は以降の処理に進まず、エラーを表示する
+        await renderHeatmaps();
 
-        updateLoading(t('loading.table_loading'), 30);
-        const mergedDifficultyTables = await loadJsonFile('difficulty_table_data/merged_difficulty_tables.json');
-
-        if (!mergedDifficultyTables) {
-            console.error("merged_difficulty_tables.jsonの読み込みに失敗しました。");
-            hideLoading();
-            alert("データ処理中にエラーが発生しました。merged_difficulty_tables.jsonの読み込みに失敗しました。");
-            return;
-        }
-        if (!Array.isArray(mergedDifficultyTables.songs)) {
-            console.error("merged_difficulty_tables.jsonのsongsプロパティの形式が不正です。");
-            hideLoading();
-            alert("データ処理中にエラーが発生しました。merged_difficulty_tables.jsonの形式が不正です。");
-            return;
-        }
-        logger.timeEnd("prepation");
-
-        updateLoading(t('loading.song_prep'), 40);
-        const songDataMap = createSongDataMap(mergedDifficultyTables.songs);
-
-        updateLoading(t('loading.hash_mapping'), 50);
-        sha256ToMd5Map = await createSha256ToMd5Map(songdataDb, mergedDifficultyTables.songs);
-
-        logger.time("find scores");
-        updateLoading(t('loading.score_search'), 60);
-        const scorelogEntries = await findScoresBySha256s(scorelogDb, sha256ToMd5Map, songDataMap);
-        logger.timeEnd("find scores");
-
-        logger.time("create json");
-        updateLoading(t('loading.json_create'), 70);
-        const jsonOutput = await createJsonFromScoreLogs(scorelogDb, scorelogEntries);
-        logger.timeEnd("create json");
-
-        scorelogDb.close();
-        songdataDb.close();
+        const jsonOutput = await createScoreHistory();
         // scorelogのUint8Arrayは以降使わないので解放してメモリを節約
         releaseScorelogData();
 
@@ -91,6 +56,53 @@ document.getElementById("processData").addEventListener("click", async () => {
         showProcessError(error);
     }
 });
+
+/**
+ * scorelog と難易度表を突き合わせ、日付 → 曲名 → 更新内容 の更新履歴を作成する
+ * @returns {Promise<object>}
+ * @throws 難易度表の読み込みに失敗した場合など
+ */
+async function createScoreHistory() {
+    logger.time("prepation");
+    const SQL = await sqlPromise;
+    updateLoading(t('loading.db_loading'), 20);
+    const scorelogDb = new SQL.Database(scorelogDbData);
+    const songdataDb = new SQL.Database(songdataDbData);
+
+    try {
+        updateLoading(t('loading.table_loading'), 30);
+        const mergedDifficultyTables = await loadJsonFile('difficulty_table_data/merged_difficulty_tables.json');
+        if (!mergedDifficultyTables) {
+            throw new Error(t('error.tables_load_failed'));
+        }
+        if (!Array.isArray(mergedDifficultyTables.songs)) {
+            throw new Error(t('error.tables_invalid'));
+        }
+        logger.timeEnd("prepation");
+
+        updateLoading(t('loading.song_prep'), 40);
+        const songDataMap = createSongDataMap(mergedDifficultyTables.songs);
+
+        updateLoading(t('loading.hash_mapping'), 50);
+        sha256ToMd5Map = await createSha256ToMd5Map(songdataDb, mergedDifficultyTables.songs);
+
+        logger.time("find scores");
+        updateLoading(t('loading.score_search'), 60);
+        const scorelogEntries = await findScoresBySha256s(scorelogDb, sha256ToMd5Map, songDataMap);
+        logger.timeEnd("find scores");
+
+        logger.time("create json");
+        updateLoading(t('loading.json_create'), 70);
+        const jsonOutput = await createJsonFromScoreLogs(scorelogDb, scorelogEntries);
+        logger.timeEnd("create json");
+
+        return jsonOutput;
+    } finally {
+        // エラー時も、開いたDBは必ず閉じる（再実行のたびにメモリが増えないようにする）
+        scorelogDb.close();
+        songdataDb.close();
+    }
+}
 
 /**
  * JSONファイルをロードする。取得・パースに失敗した場合はnullを返す。

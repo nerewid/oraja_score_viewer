@@ -53,7 +53,23 @@ const translations = {
         'link.table_viewer': '難易度表を閲覧する',
         'message.load_success': '読み込みに成功しました。',
         'message.load_failed': '読み込みに失敗しました: ',
-        'alert.missing_db': 'scorelog.dbまたはsongdata.dbファイルが不足しています。',
+        'message.not_sqlite': 'SQLiteデータベースとして読み込めません。',
+        'message.missing_table': '{table} テーブルがありません。{file} を選択しているか確認してください。',
+        'alert.missing_db': 'score.db / scorelog.db / songdata.db のいずれかが不足しています。',
+        'error.tables_load_failed': '難易度表データ（merged_difficulty_tables.json）の読み込みに失敗しました。',
+        'error.tables_invalid': '難易度表データ（merged_difficulty_tables.json）の形式が不正です。',
+        'song.unknown_title': '不明',
+        'pagination.info': '{start}-{end} / {total}日',
+        // aria-label（スクリーンリーダー向け）
+        'aria.player_select': 'プレイヤーを選択',
+        'aria.day_boundary': '日付の切り替え時刻',
+        'aria.file_score': 'score.dbファイルを選択',
+        'aria.file_scorelog': 'scorelog.dbファイルを選択',
+        'aria.file_songdata': 'songdata.dbファイルを選択',
+        'aria.viewer_tabs': 'ビューワー切替',
+        'aria.table_select': '難易度表を選択',
+        'aria.ln_mode': 'LNモード選択',
+        'aria.lamp_graph': 'ランプ分布グラフ',
         'alert.process_error': 'データ処理中にエラーが発生しました。ファイルが正しいか確認してください。',
         // lamp_graph_generator.js
         'lamp.select_table': '難易度表を選択してください',
@@ -63,6 +79,9 @@ const translations = {
         'lamp.load_score_first': 'score.db を先に読み込んでください。',
         'lamp.song_list_error': '曲リストの表示に失敗しました。',
         'lamp.table_load_error': '難易度表読込エラー',
+        'lamp.sql_not_ready': 'データベースライブラリが初期化されていません。',
+        'lamp.invalid_song_data': "読み込んだJSONに 'songs' 配列が含まれていません ({file}.json)",
+        'lamp.process_error': 'データの処理中にエラーが発生しました: ',
         'lamp.table.title': '譜面名',
         'lamp.table.bp': 'BP',
         'lamp.table.notes': 'Notes',
@@ -79,7 +98,6 @@ const translations = {
         'heatmap.show_monthly': '月別を表示',
         'heatmap.hide_monthly': '月別を隠す',
         'heatmap.day_suffix': '日',
-        'heatmap.missing_db': 'score.dbまたはscorelog.dbファイルが不足しています。先にアップロードしてください。',
         // table_viewer.html
         'table_viewer.title': '各BMS難易度表を閲覧する',
         'table_viewer.back': 'メインページに戻る',
@@ -87,6 +105,12 @@ const translations = {
         'table_viewer.select_placeholder': '-- 難易度表を選択してください --',
         'table_viewer.loading': '難易度表を読み込み中...',
         'table_viewer.stats': '総曲数: {count}曲 / レベル数: {levels}',
+        'table_viewer.page_title': '各BMS難易度表を閲覧する - oraja_score_viewer',
+        'table_viewer.error_list_load': '難易度表一覧の読み込みに失敗しました: ',
+        'table_viewer.error_list_format': '予期しない形式の難易度表一覧データです',
+        'table_viewer.error_config_missing': '難易度表の設定が見つかりません',
+        'table_viewer.error_data_format': '難易度表データの形式が不正です',
+        'table_viewer.error_display': '難易度表の表示に失敗しました: ',
         // template.njk
         'template.history': '更新履歴',
         'template.download_json': 'JSONダウンロード',
@@ -147,7 +171,23 @@ const translations = {
         'link.table_viewer': 'Browse difficulty tables',
         'message.load_success': 'Loaded successfully.',
         'message.load_failed': 'Failed to load: ',
-        'alert.missing_db': 'scorelog.db or songdata.db file is missing.',
+        'message.not_sqlite': 'This file is not a SQLite database.',
+        'message.missing_table': 'Missing table: {table}. Please make sure you selected {file}.',
+        'alert.missing_db': 'One of score.db / scorelog.db / songdata.db is missing.',
+        'error.tables_load_failed': 'Failed to load difficulty table data (merged_difficulty_tables.json).',
+        'error.tables_invalid': 'Difficulty table data (merged_difficulty_tables.json) has an invalid format.',
+        'song.unknown_title': 'Unknown',
+        'pagination.info': '{start}-{end} / {total} days',
+        // aria-label (for screen readers)
+        'aria.player_select': 'Select player',
+        'aria.day_boundary': 'Day boundary time',
+        'aria.file_score': 'Select score.db file',
+        'aria.file_scorelog': 'Select scorelog.db file',
+        'aria.file_songdata': 'Select songdata.db file',
+        'aria.viewer_tabs': 'Switch viewer',
+        'aria.table_select': 'Select difficulty table',
+        'aria.ln_mode': 'LN mode',
+        'aria.lamp_graph': 'Lamp distribution graph',
         'alert.process_error': 'An error occurred during processing. Please check if the files are correct.',
         // lamp_graph_generator.js
         'lamp.select_table': 'Select a difficulty table',
@@ -157,6 +197,9 @@ const translations = {
         'lamp.load_score_first': 'Please load score.db first.',
         'lamp.song_list_error': 'Failed to display song list.',
         'lamp.table_load_error': 'Table load error',
+        'lamp.sql_not_ready': 'The database library is not initialized.',
+        'lamp.invalid_song_data': "The loaded JSON does not contain a 'songs' array ({file}.json)",
+        'lamp.process_error': 'An error occurred while processing data: ',
         'lamp.table.title': 'Title',
         'lamp.table.bp': 'BP',
         'lamp.table.notes': 'Notes',
@@ -173,7 +216,6 @@ const translations = {
         'heatmap.show_monthly': 'Show monthly',
         'heatmap.hide_monthly': 'Hide monthly',
         'heatmap.day_suffix': 'd',
-        'heatmap.missing_db': 'score.db or scorelog.db is missing. Please upload first.',
         // table_viewer.html
         'table_viewer.title': 'Browse BMS Difficulty Tables',
         'table_viewer.back': 'Back to main page',
@@ -181,6 +223,12 @@ const translations = {
         'table_viewer.select_placeholder': '-- Select a difficulty table --',
         'table_viewer.loading': 'Loading difficulty table...',
         'table_viewer.stats': 'Total songs: {count} / Levels: {levels}',
+        'table_viewer.page_title': 'Browse BMS Difficulty Tables - oraja_score_viewer',
+        'table_viewer.error_list_load': 'Failed to load the difficulty table list: ',
+        'table_viewer.error_list_format': 'Unexpected format in the difficulty table list.',
+        'table_viewer.error_config_missing': 'Difficulty table settings were not found.',
+        'table_viewer.error_data_format': 'The difficulty table data has an invalid format.',
+        'table_viewer.error_display': 'Failed to display the difficulty table: ',
         // template.njk
         'template.history': 'Update History',
         'template.download_json': 'Download JSON',
@@ -230,6 +278,10 @@ export function applyTranslations() {
     // title属性の翻訳（ツールチップ用）
     document.querySelectorAll('[data-i18n-title]').forEach(el => {
         el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+    // aria-label属性の翻訳（スクリーンリーダー用）
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
     });
     // JSで動的生成された要素（セレクトのoption等）にも再翻訳を通知
     document.dispatchEvent(new CustomEvent('translations-applied'));

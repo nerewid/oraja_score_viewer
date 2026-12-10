@@ -3,7 +3,6 @@ import { scoreDbData, scorelogDbData } from './db_uploader.js';
 import { t } from './i18n.js';
 import { HEATMAP_CONFIG } from './constants.js';
 import { generateHeatmapData, summarizeMonths } from './heatmap_data.js';
-import { showProcessError } from './process_ui.js';
 import { readStorage, writeStorage } from './utils/storage.js';
 
 // 描画済みヒートマップの設定。言語切り替え時の再描画に使う
@@ -81,6 +80,9 @@ function renderSummary(config) {
 async function displayCalHeatmap(config) {
     const { data, elementId, limit, colorScheme, tooltipUnit } = config;
     try {
+        // エラー後の再実行で二重に描画されないよう、前回の描画を消してから描く
+        document.getElementById(elementId).innerHTML = '';
+
         const cal = new CalHeatmap();
         const startDate = new Date();
         startDate.setFullYear(startDate.getFullYear() - 1);
@@ -142,40 +144,33 @@ document.addEventListener('translations-applied', () => {
     heatmapSections.forEach((config) => renderSummary(config));
 });
 
-// 「データ処理開始」でヒートマップを描画する
-document.getElementById("processData").addEventListener("click", async () => {
-    if (!scoreDbData || !scorelogDbData) {
-        alert(t('heatmap.missing_db'));
-        return;
-    }
+/**
+ * 打鍵数・更新数のヒートマップを描画する（「データ処理開始」の処理から呼ばれる）。
+ * DBの読み込みや描画に失敗した場合は例外を投げ、エラー表示は呼び出し元に任せる。
+ */
+export async function renderHeatmaps() {
+    const heatmapData = await generateHeatmapData(scoreDbData, scorelogDbData);
 
-    try {
-        const heatmapData = await generateHeatmapData(scoreDbData, scorelogDbData);
-
-        await displayCalHeatmap({
-            sectionKey: 'notes',
-            elementId: 'cal-heatmap-notes',
-            data: heatmapData.notes,
-            labelKey: 'heatmap.notes',
-            unitKey: 'heatmap.unit_notes',
-            limit: HEATMAP_CONFIG.NOTES_LIMIT,
-            colorScheme: HEATMAP_CONFIG.NOTES_COLOR_SCHEME,
-            tooltipUnit: 'Notes',
-            showPlayDays: true
-        });
-        await displayCalHeatmap({
-            sectionKey: 'progress',
-            elementId: 'cal-heatmap-progress',
-            data: heatmapData.progress,
-            labelKey: 'heatmap.progress',
-            unitKey: 'heatmap.unit_updates',
-            limit: HEATMAP_CONFIG.PROGRESS_LIMIT,
-            colorScheme: HEATMAP_CONFIG.PROGRESS_COLOR_SCHEME,
-            tooltipUnit: t('heatmap.updates'),
-            showPlayDays: false
-        });
-    } catch (error) {
-        console.error("ヒートマップ処理エラー:", error);
-        showProcessError(error);
-    }
-});
+    await displayCalHeatmap({
+        sectionKey: 'notes',
+        elementId: 'cal-heatmap-notes',
+        data: heatmapData.notes,
+        labelKey: 'heatmap.notes',
+        unitKey: 'heatmap.unit_notes',
+        limit: HEATMAP_CONFIG.NOTES_LIMIT,
+        colorScheme: HEATMAP_CONFIG.NOTES_COLOR_SCHEME,
+        tooltipUnit: 'Notes',
+        showPlayDays: true
+    });
+    await displayCalHeatmap({
+        sectionKey: 'progress',
+        elementId: 'cal-heatmap-progress',
+        data: heatmapData.progress,
+        labelKey: 'heatmap.progress',
+        unitKey: 'heatmap.unit_updates',
+        limit: HEATMAP_CONFIG.PROGRESS_LIMIT,
+        colorScheme: HEATMAP_CONFIG.PROGRESS_COLOR_SCHEME,
+        tooltipUnit: t('heatmap.updates'),
+        showPlayDays: false
+    });
+}
