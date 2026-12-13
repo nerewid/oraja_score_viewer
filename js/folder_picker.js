@@ -1,4 +1,4 @@
-import { loadDbFromArrayBuffer } from './db_uploader.js';
+import { loadDbFromArrayBuffer, loadBmzFromArrayBuffers } from './db_uploader.js';
 import { t } from './i18n.js';
 import { saveDirectoryHandle, loadDirectoryHandle, clearDirectoryHandle } from './utils/handle_store.js';
 import { readStorage, writeStorage } from './utils/storage.js';
@@ -6,6 +6,8 @@ import { readStorage, writeStorage } from './utils/storage.js';
 /**
  * File System Access API (showDirectoryPicker) を使って beatoraja ルートフォルダを選択させ、
  * config_sys.json を起点に score.db / scorelog.db / songdata.db を自動特定して読み込む。
+ * BMZ Player のデータフォルダ（library.db と profiles/）か、その親のフォルダ（data/ を含む）を選んだ場合は、
+ * library.db と profiles/<id>/score.db（それぞれ -wal があれば一緒に）を読み込み、beatoraja 形式に変換する。
  * 非対応ブラウザ（Chromium 系以外）ではセクションを非表示にし、手動アップロードへフォールバックする。
  * 一度読み込んだフォルダのハンドルは IndexedDB に記憶し、次回は権限確認だけで再読み込みできる。
  */
@@ -91,9 +93,9 @@ async function failRestore() {
     showError(t('folder.error_restore'));
 }
 
-// 複数プロファイル選択時に、確定ボタンから参照するための状態
+// プレイヤー（プロファイル）切り替え時に参照する状態。pendingLoad は候補1つを読み込む関数
 let pendingCandidates = null;
-let pendingSongdataHandle = null;
+let pendingLoad = null;
 
 async function handlePick() {
     resetStatus();
@@ -117,14 +119,17 @@ async function processDirectory(rootHandle, options = {}) {
     // 読み込み成功時に永続化する対象として保持
     currentRootHandle = rootHandle;
 
-    // 1. config_sys.json の存在で beatoraja ルートを判定
+    // 1. config_sys.json の存在で beatoraja ルートを判定。無ければ BMZ Player のデータフォルダかを調べる
     let config;
     try {
         const fh = await rootHandle.getFileHandle('config_sys.json');
         const file = await fh.getFile();
         config = JSON.parse(await file.text());
     } catch (e) {
-        if (fromRestore) {
+        const bmzDataDir = await findBmzDataDir(rootHandle);
+        if (bmzDataDir) {
+            await processBmzDirectory(bmzDataDir);
+        } else if (fromRestore) {
             // 記憶したフォルダが移動・削除された場合
             await failRestore();
         } else {
@@ -168,33 +173,90 @@ async function processDirectory(rootHandle, options = {}) {
     }
 
     // 5. プレイヤーセレクトを表示し、自動選択したプレイヤーを即読み込む
-    await setupProfileSelect(candidates, songdataHandle, config);
+    await setupProfileSelect(candidates, (profile) => loadProfile(profile, songdataHandle), config.playername);
 }
 
-// 自動選択の優先順: 前回読み込んだプレイヤー（localStorage） → config_sys.json の playername → 先頭
-function pickAutoProfileIndex(candidates, config) {
+/* ============================================
+   BMZ Player
+   ============================================ */
+
+// 子ディレクトリ・ファイルのハンドル。無ければ null
+async function childDirectory(dir, name) {
+    try { return await dir.getDirectoryHandle(name); } catch (e) { return null; }
+}
+async function childFile(dir, name) {
+    try { return await dir.getFileHandle(name); } catch (e) { return null; }
+}
+
+// BMZ のデータフォルダ（library.db と profiles/ を持つ）を返す。ポータブル版のフォルダなら data/ を見る
+async function findBmzDataDir(rootHandle) {
+    for (const dir of [rootHandle, await childDirectory(rootHandle, 'data')]) {
+        if (dir && await childFile(dir, 'library.db') && await childDirectory(dir, 'profiles')) return dir;
+    }
+    return null;
+}
+
+async function processBmzDirectory(dataDir) {
+    const libraryHandle = await childFile(dataDir, 'library.db');
+    const profilesDir = await childDirectory(dataDir, 'profiles');
+    const candidates = [];
+    for await (const entry of profilesDir.values()) {
+        if (entry.kind === 'directory' && await childFile(entry, 'score.db')) candidates.push(entry);
+    }
+    if (candidates.length === 0) {
+        showError(t('bmz.error_no_profiles'));
+        return;
+    }
+    // BMZ の既定のプロファイル名は default
+    await setupProfileSelect(candidates, (profile) => loadBmzProfile(profile, dataDir, libraryHandle), 'default');
+}
+
+// ファイルの中身。-wal のように無いことがあるものは null
+async function readOptional(dir, name) {
+    const handle = await childFile(dir, name);
+    return handle ? (await handle.getFile()).arrayBuffer() : null;
+}
+
+async function loadBmzProfile(profileHandle, dataDir, libraryHandle) {
+    showStatus(t('folder.loading'), 'info');
+    try {
+        await loadBmzFromArrayBuffers({
+            library: await (await libraryHandle.getFile()).arrayBuffer(),
+            libraryWal: await readOptional(dataDir, 'library.db-wal'),
+            score: await (await (await profileHandle.getFileHandle('score.db')).getFile()).arrayBuffer(),
+            scoreWal: await readOptional(profileHandle, 'score.db-wal'),
+        });
+    } catch (e) {
+        showError(t('folder.error_load') + (e && e.message ? e.message : e));
+        return;
+    }
+    await finishProfileLoad(profileHandle);
+}
+
+// 自動選択の優先順: 前回読み込んだプレイヤー（localStorage） → 既定のプレイヤー（beatoraja は config_sys.json の playername） → 先頭
+function pickAutoProfileIndex(candidates, defaultName) {
     const remembered = readStorage(LAST_PLAYER_STORAGE_KEY);
     if (remembered) {
         const i = candidates.findIndex(c => c.name === remembered);
         if (i >= 0) return i;
     }
-    if (config.playername) {
-        const i = candidates.findIndex(c => c.name === config.playername);
+    if (defaultName) {
+        const i = candidates.findIndex(c => c.name === defaultName);
         if (i >= 0) return i;
     }
     return 0;
 }
 
-async function setupProfileSelect(candidates, songdataHandle, config) {
-    const autoIndex = pickAutoProfileIndex(candidates, config);
+async function setupProfileSelect(candidates, load, defaultName) {
+    const autoIndex = pickAutoProfileIndex(candidates, defaultName);
 
     if (!selectWrap || !profileSelect) {
         // select UI が無い環境では自動選択のみ（安全側フォールバック）
-        await loadProfile(candidates[autoIndex], songdataHandle);
+        await load(candidates[autoIndex]);
         return;
     }
     pendingCandidates = candidates;
-    pendingSongdataHandle = songdataHandle;
+    pendingLoad = load;
 
     profileSelect.innerHTML = '';
     candidates.forEach((c, i) => {
@@ -208,7 +270,7 @@ async function setupProfileSelect(candidates, songdataHandle, config) {
     profileSelect.disabled = candidates.length === 1;
     selectWrap.hidden = false;
 
-    await loadProfile(candidates[autoIndex], songdataHandle);
+    await load(candidates[autoIndex]);
 }
 
 // セレクト変更で即座に選択プレイヤーを再読み込みする
@@ -216,8 +278,8 @@ async function handleProfileChange() {
     if (!pendingCandidates || !profileSelect) return;
     const idx = parseInt(profileSelect.value, 10);
     const profile = pendingCandidates[idx];
-    if (!profile) return;
-    await loadProfile(profile, pendingSongdataHandle);
+    if (!profile || !pendingLoad) return;
+    await pendingLoad(profile);
 }
 
 async function loadProfile(profileHandle, songdataHandle) {
@@ -251,7 +313,11 @@ async function loadProfile(profileHandle, songdataHandle) {
         showError(t('folder.error_load') + (e && e.message ? e.message : e));
         return;
     }
+    await finishProfileLoad(profileHandle);
+}
 
+// 読み込み成功後の共通処理（beatoraja / BMZ）
+async function finishProfileLoad(profileHandle) {
     // 次回フォルダ選択時の自動選択用に、最後に読み込んだプレイヤーを記憶する
     writeStorage(LAST_PLAYER_STORAGE_KEY, profileHandle.name);
 

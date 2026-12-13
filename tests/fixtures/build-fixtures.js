@@ -118,6 +118,9 @@ async function buildFixtures() {
     writeJson('difficulty_tables.json', TABLES);
     writeJson('merged_difficulty_tables.json', buildMergedTables());
     TABLES.forEach((table) => writeJson(`${table.internalFileName}.json`, buildRawTable(table)));
+
+    // 同じ内容の BMZ Player 形式の DB（tests/.generated/bmz/）
+    require('./build-bmz-fixtures.js')();
 }
 
 module.exports = buildFixtures;
