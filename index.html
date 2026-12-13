@@ -35,6 +35,7 @@
 
         <section id="folder-picker-section" hidden>
             <p data-i18n="folder.section_desc">beatorajaフォルダを選ぶと score.db / scorelog.db / songdata.db を自動で読み込みます。</p>
+            <p data-i18n="bmz.section_desc">BMZ Player の場合は data フォルダ（library.db と profiles があるフォルダ）か、BMZ Player のフォルダを選んでください。</p>
             <button id="folder-restore-btn" aria-describedby="folder-picker-status" hidden></button>
             <button id="folder-picker-btn" data-i18n="folder.pick_button" aria-describedby="folder-picker-status">beatorajaフォルダから読み込む</button>
             <div id="folder-player-select-wrap" hidden>
@@ -74,6 +75,22 @@
                 <div id="fileinfosongdata"></div>
                 <div id="message-songdata" class="message" role="status"></div>
             </div>
+
+            <section id="manual-upload-bmz">
+                <h4 data-i18n="bmz.manual_title">BMZ Player の場合</h4>
+                <span data-i18n="bmz.manual_desc" data-i18n-html>data フォルダの <span style="font-weight: bold;">library.db</span> と <span style="font-weight: bold;">profiles/(プロファイル)/score.db</span> を選んでください。同じ場所に <span style="font-weight: bold;">-wal</span> で終わるファイルがあれば、一緒に選ぶと最新のプレイまで反映されます。</span><br>
+                <div class="upload-row">
+                    <button id="uploadBmzlibrary" data-i18n="bmz.load_library" aria-describedby="message-bmz-library">library.db を読み込む</button>
+                    <input type="file" id="fileInputBmzlibrary" accept=".db,.db-wal" multiple style="display: none;" aria-label="BMZ Player の library.db を選択" data-i18n-aria-label="aria.file_bmz_library">
+                    <div id="message-bmz-library" class="message" role="status"></div>
+                </div>
+                <div class="upload-row">
+                    <button id="uploadBmzscore" data-i18n="bmz.load_score" aria-describedby="message-bmz-score">score.db を読み込む</button>
+                    <input type="file" id="fileInputBmzscore" accept=".db,.db-wal" multiple style="display: none;" aria-label="BMZ Player の score.db を選択" data-i18n-aria-label="aria.file_bmz_score">
+                    <div id="message-bmz-score" class="message" role="status"></div>
+                </div>
+                <div id="message-bmz" class="message" role="status"></div>
+            </section>
         </details>
 
         <button id="processData" disabled data-i18n="button.process">データ処理開始</button>
