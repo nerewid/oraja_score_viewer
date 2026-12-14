@@ -1,5 +1,5 @@
 {
-    "Last Update": "2026-12-06 21:04:49",
+    "Last Update": "2026-12-14 04:07:30",
     "tables": [
         "satellite",
         "stella",
@@ -2008,6 +2008,19 @@
             "levels": [
                 {
                     "level": "5",
+                    "table": "delta",
+                    "shortName": "δ"
+                }
+            ]
+        },
+        {
+            "md5": "85e5d1b6fddcd8740c5bffdc0b2234b7",
+            "sha256": "c8c02faa34b0327700dbe601c5287a2fdc5d1ff92f7178d934c59801a92481f0",
+            "title": "06 (mknrmx)",
+            "artist": "牧野 / obj BUUFAA",
+            "levels": [
+                {
+                    "level": "10",
                     "table": "delta",
                     "shortName": "δ"
                 }
@@ -11094,6 +11107,11 @@
                     "level": "2",
                     "table": "stella",
                     "shortName": "st"
+                },
+                {
+                    "level": "sub重発狂2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -13954,6 +13972,11 @@
                     "level": "10",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打10",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -14202,6 +14225,19 @@
                     "level": "4",
                     "table": "like_st",
                     "shortName": "集"
+                }
+            ]
+        },
+        {
+            "md5": "bc60cdf6385820b289079f2db8958f97",
+            "sha256": null,
+            "title": "Ascarise [重発狂の星]",
+            "artist": "keres obj:keres（トレーナーのすがた）",
+            "levels": [
+                {
+                    "level": "重発狂0",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -55331,6 +55367,19 @@
             ]
         },
         {
+            "md5": "c3a061419139427fb3798e34fdf09471",
+            "sha256": "568e56475a636b099bdc5d4bec92c11817cd2733b96469e0d5a956b3e9d30ee8",
+            "title": "GIRIMECHALA Reflects! (Indra)",
+            "artist": "Graviton vs kinaphar / obj:alt",
+            "levels": [
+                {
+                    "level": "6",
+                    "table": "dpinsane",
+                    "shortName": "DP★"
+                }
+            ]
+        },
+        {
             "md5": "1656187531c03dd7b4edcfb90de75e32",
             "sha256": "1c948c205f34922eb998177e72d2ff7a022ee46793128631efab0aa8573330bc",
             "title": "GLAZ [OTs-03]",
@@ -55714,7 +55763,7 @@
                     "shortName": "▼"
                 },
                 {
-                    "level": "sl6",
+                    "level": "乱打6",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -55890,6 +55939,19 @@
                     "level": "7",
                     "table": "dpsatellite",
                     "shortName": "DPsl"
+                }
+            ]
+        },
+        {
+            "md5": "e95019a3a9fd7c9388f930aece91256b",
+            "sha256": null,
+            "title": "GOODTEK [GOODSTREAM]",
+            "artist": "EBIMAYO obj.PJ",
+            "levels": [
+                {
+                    "level": "重発狂4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -56130,6 +56192,19 @@
                     "level": "6",
                     "table": "like_st",
                     "shortName": "集"
+                }
+            ]
+        },
+        {
+            "md5": "6714b557e89142feff7fdfe87dd69d99",
+            "sha256": null,
+            "title": "GREMLIN [civilization]",
+            "artist": "kanoryo BGA:Nectoroune obj:でっていう99",
+            "levels": [
+                {
+                    "level": "乱打10",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -65370,6 +65445,19 @@
             ]
         },
         {
+            "md5": "da90b983f89e395f517628b0a28a54cb",
+            "sha256": null,
+            "title": "Icicle Stinger [ZOI]",
+            "artist": "ROKINA BGA:出前 / obj:SUZUKAZEΛ",
+            "levels": [
+                {
+                    "level": "乱打6",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "cc46defcf924610674964ebf4f7acaaa",
             "sha256": "a5215d9bec0f6f4ae5ec32ffe0cb2d6a9764bdf9666d10188cbafaddc66c76ca",
             "title": "Icicle Stinger [反逆の月]",
@@ -69259,6 +69347,11 @@
                     "level": "0",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打0",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -94812,6 +94905,19 @@
             ]
         },
         {
+            "md5": "91f2efe5ffdc93fa2227546075e5eb8e",
+            "sha256": null,
+            "title": "PHANTOM DIGITAL [SLOPSQUATTING]",
+            "artist": "Roxx obj.Gemini 4 Neon feat.Meat Proxy",
+            "levels": [
+                {
+                    "level": "乱打12",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "6430d67026d64dbab1173e3f8cea671e",
             "sha256": "28daf12e189dbb62fb232726516ddf5ecafc8eb62491930c8a7d0834cde2634c",
             "title": "PHANTOM KILLER [DP INSANE]",
@@ -102626,6 +102732,19 @@
             ]
         },
         {
+            "md5": "334e911c031cf59371cc5dcb86a5db13",
+            "sha256": null,
+            "title": "RE_EXECUTiON [TRAIN]",
+            "artist": "VXΛ mov:140/fth/obj:SNN",
+            "levels": [
+                {
+                    "level": "重発狂4",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "5d16320ae4dbf25972da9e9770838787",
             "sha256": "e8969837205b0ec38eb5f26cc152ee54ab1e60cc557afc4e2a4b2af604ed9d04",
             "title": "REspEcT-B.A.U MIX- EX",
@@ -105678,6 +105797,19 @@
             ]
         },
         {
+            "md5": "636edca95e305d01cfe653e0eaafb46f",
+            "sha256": null,
+            "title": "Replace [Simple7]",
+            "artist": "Heavysnow / obj:Siimamu",
+            "levels": [
+                {
+                    "level": "乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "eea5d6b7c98ae051bec6a42d5e23d27d",
             "sha256": "d5bd2153a0867b409e2a11e960c157d78bad1959e9af47671f732036259aafca",
             "title": "Replace [heavy]",
@@ -105831,6 +105963,19 @@
                     "level": "4",
                     "table": "like_st",
                     "shortName": "集"
+                }
+            ]
+        },
+        {
+            "md5": "99e4fa559ab57172d0737f7482101368",
+            "sha256": "0305918b55fb750bea02306fabecbfdba51ec437df3d9fa854ad3eac3550ede7",
+            "title": "Resist(BMS Refine) -DP ANOTHER-",
+            "artist": "CYLTIE.",
+            "levels": [
+                {
+                    "level": "9",
+                    "table": "dpinsane",
+                    "shortName": "DP★"
                 }
             ]
         },
@@ -144697,6 +144842,11 @@
                     "level": "2",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -145809,7 +145959,7 @@
             "artist": "recognize m. / bga-RED /obj-Redrum",
             "levels": [
                 {
-                    "level": "10",
+                    "level": "11",
                     "table": "delta",
                     "shortName": "δ"
                 },
@@ -149798,6 +149948,19 @@
                     "level": "4",
                     "table": "gachimijoy",
                     "shortName": "双"
+                }
+            ]
+        },
+        {
+            "md5": "b5ae3e0b89941750fb465dce1495ad3e",
+            "sha256": null,
+            "title": "night vision [24:86]",
+            "artist": "hzk / obj:sagoo",
+            "levels": [
+                {
+                    "level": "乱打6",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -157530,6 +157693,19 @@
                     "level": "10",
                     "table": "insane",
                     "shortName": "★"
+                }
+            ]
+        },
+        {
+            "md5": "73a96bec79512889132f88e91922f070",
+            "sha256": null,
+            "title": "tryTrytryTry [pfither]",
+            "artist": "Lamanya obj : tami",
+            "levels": [
+                {
+                    "level": "sub乱打4",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -165775,7 +165951,7 @@
                     "shortName": "sl"
                 },
                 {
-                    "level": "重発狂0",
+                    "level": "乱打12",
                     "table": "16thranda",
                     "shortName": ""
                 },
@@ -169966,6 +170142,19 @@
             "sha256": "37550d8ce86b1dafd66e74e107f77b256369a017cbd93e795391f674c702125e",
             "title": "キマグレ☆テキトウ・ポップミュージック！ [DP HYPER]",
             "artist": "CYLTIE. Vo:初音ミク",
+            "levels": [
+                {
+                    "level": "2",
+                    "table": "dpinsane",
+                    "shortName": "DP★"
+                }
+            ]
+        },
+        {
+            "md5": "d647bf109798cc20e4a5a576b7145907",
+            "sha256": "dd2144891c0285569756651defbffdf6dc5e636eb29edc3998556a706f5e5dd1",
+            "title": "キミとスキ [DP EXTRA]",
+            "artist": "Rinko Kobayakawa feat. Peko Azusawa obj:ucc",
             "levels": [
                 {
                     "level": "2",
@@ -192176,6 +192365,19 @@
             ]
         },
         {
+            "md5": "7c55fbb8a6fb6ccbe9aa8654f0898ff9",
+            "sha256": null,
+            "title": "恋 [<3]",
+            "artist": "Yu^ta // 差分 Eri",
+            "levels": [
+                {
+                    "level": "乱打10",
+                    "table": "16thranda",
+                    "shortName": ""
+                }
+            ]
+        },
+        {
             "md5": "92402cdd564d2cc287f35f8d6bee362b",
             "sha256": null,
             "title": "恋 [片思い]",
@@ -205497,6 +205699,19 @@
                     "level": "乱打11",
                     "table": "16thranda",
                     "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "2082403c6d0ca885f0ec990e3b05f310",
+            "sha256": "b2367ee79ad6007ad5441502c74c8d65b322f084a98088bf9529d9902df6d0b2",
+            "title": "花嵐、空に溶けて [DP ANOTHER]",
+            "artist": "DJ Raisei vs. Setca. feat. 咲良ゆの obj. 0ne Movie:蒼",
+            "levels": [
+                {
+                    "level": "11",
+                    "table": "delta",
+                    "shortName": "δ"
                 }
             ]
         },

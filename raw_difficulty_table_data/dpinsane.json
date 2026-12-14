@@ -1491,6 +1491,18 @@
         },
         {
             "level": "2",
+            "md5": "d647bf109798cc20e4a5a576b7145907",
+            "sha256": "dd2144891c0285569756651defbffdf6dc5e636eb29edc3998556a706f5e5dd1",
+            "genre": "Hyper ElectroPop",
+            "title": "キミとスキ [DP EXTRA]",
+            "artist": "Rinko Kobayakawa feat. Peko Azusawa obj:ucc",
+            "url": "https://drive.google.com/file/d/1tDO-bS6MC8nWua7x6Lyyo7W-uMfgU4bx/view",
+            "url_diff": "",
+            "comment": null,
+            "site_url": "https://ir.stellabms.xyz/charts/d647bf109798cc20e4a5a576b7145907"
+        },
+        {
+            "level": "2",
             "md5": "4033bc7e7d4c47dcdae9fbad20f06b68",
             "sha256": "b3ced6b5fd64aba94ae88fffd7e11c90203e7e9c96d31ba4b478e8a7651590ab",
             "genre": "Flat design",
@@ -4383,6 +4395,18 @@
         },
         {
             "level": "6",
+            "md5": "c3a061419139427fb3798e34fdf09471",
+            "sha256": "568e56475a636b099bdc5d4bec92c11817cd2733b96469e0d5a956b3e9d30ee8",
+            "genre": "Psychedelic Trance",
+            "title": "GIRIMECHALA Reflects! (Indra)",
+            "artist": "Graviton vs kinaphar / obj:alt",
+            "url": "https://drive.google.com/drive/folders/1oCrSwmo-CxYJXMmM7tzf2UJCFOsvsudz",
+            "url_diff": "https://drive.google.com/file/d/1uQ-oMLK0YqhLXEKp5mE8L_guno7cazPG/view",
+            "comment": null,
+            "site_url": "https://ir.stellabms.xyz/charts/c3a061419139427fb3798e34fdf09471"
+        },
+        {
+            "level": "6",
             "md5": "84fc0cbecd1fa762a2666dccab340f99",
             "sha256": "a9b077ed4659d87a14735df9c6d0d384ccd158bcbe1b438d55dd1fde2a65fbea",
             "genre": "Glitch Hop",
@@ -6972,6 +6996,18 @@
             "url_diff": "https://docs.google.com/uc?id=0B4Lag8JPHqO3LU1BMnZVMmNhR0k&export=download",
             "comment": "dpbms_0739.zip旧アップローダ落ちているため、δ難易度表http://dpbmsdelta.web.fc2.com/のその他のリンクから「DPBMSアップローダー保管(復旧できた分のみ)」をDLし、上記0739番。或いは新DPBMSアップローダーhttp://ux.getuploader.com/dpbms/から「今まで作ったやつ.zip」をDLし解凍。本体は難易度表保管https://mega.nz/folder/FNFDCQaT#wfv-iI4UuSIaGpP0oFZdtQ/folder/UB8gABwB",
             "site_url": "https://ir.stellabms.xyz/charts/c8dc214003898e6ace09d3341701fc01"
+        },
+        {
+            "level": "9",
+            "md5": "99e4fa559ab57172d0737f7482101368",
+            "sha256": "0305918b55fb750bea02306fabecbfdba51ec437df3d9fa854ad3eac3550ede7",
+            "genre": "Rolling Bass×Sampling Music",
+            "title": "Resist(BMS Refine) -DP ANOTHER-",
+            "artist": "CYLTIE.",
+            "url": "https://k-bms.com/party_pabat/party.jsp?board_num=21&num=6&order=reg&odtype=a&ckattempt=1",
+            "url_diff": "",
+            "comment": null,
+            "site_url": "https://ir.stellabms.xyz/charts/99e4fa559ab57172d0737f7482101368"
         },
         {
             "level": "9",
