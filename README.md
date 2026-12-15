@@ -12,7 +12,7 @@ https://nerewid.github.io/oraja_score_viewer/
 
 最終機能更新日: 2026/12/11
 
-最終難易度表情報更新日: 2026/12/14
+最終難易度表情報更新日: 2026/12/15
 
 対応している難易度表
 - Satellite 難易度表
@@ -31,6 +31,7 @@ https://nerewid.github.io/oraja_score_viewer/
 - DP Overjoy
 - DP Satellite
 - DP Stella
+- AIDP難易度表 (AI Pattern)
 
 実装予定
 - 表示する難易度を選択する機能
@@ -64,7 +65,7 @@ https://nerewid.github.io/oraja_score_viewer/
 
 Last feature update: 2026/12/11
 
-Last difficulty table update: 2026/12/14
+Last difficulty table update: 2026/12/15
 
 Supported Difficulty Tables
 - Satellite
@@ -83,6 +84,7 @@ Supported Difficulty Tables
 - DP Overjoy
 - DP Satellite
 - DP Stella
+- AIDP (AI Pattern)
 
 Planned Features
 - Feature to select which difficulty levels to display

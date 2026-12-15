@@ -116,5 +116,16 @@
     "internalFileName": "dpstella",
     "shortName": "DPst",
     "url": "https://stellabms.xyz/dpst/score.json"
+  },
+  {
+    "tableFullName": "AIDP難易度表",
+    "internalFileName": "aidp",
+    "shortName": "AI",
+    "header_url": "https://hcs8913.neocities.org/header.json",
+    "url": "https://hcs8913.neocities.org/data.json",
+    "levels": [
+      "DPsl0", "DPsl1", "DPsl2", "DPsl3", "DPsl4", "DPsl5", "DPsl6", "DPsl7", "DPsl8", "DPsl9", "DPsl10", "Neon1", "Neon2", "Neon3", "Neon4", "Neon5", "Neon6", "Neon7", "Neon8", "Neon9"
+    ],
+    "excludeLevels": ["Earlier Drafts", "BGM Edit"]
   }
 ]

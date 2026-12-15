@@ -101,6 +101,9 @@ def download_and_save_json(item, difficulty_table_dir, session=None):
         # "url_diff" が "同梱譜面" の場合は空文字列に置き換え
         json_data_from_url = replace_bundled_url_diff(json_data_from_url)
 
+        # excludeLevels に指定されたレベルの楽曲を取り除く
+        json_data_from_url = exclude_levels(json_data_from_url, item.get("excludeLevels"))
+
         # URLベースで判定（stellabms.xyzドメインかどうか）
         if url.startswith("https://stellabms.xyz/"):
             # stellabms.xyzの場合、internalFileNameに応じてsite_urlのプレフィックスを設定
@@ -146,6 +149,25 @@ def replace_bundled_url_diff(json_data):
         if json_data.get("url_diff") == "同梱譜面":
             json_data["url_diff"] = ""
     return json_data
+
+
+def exclude_levels(json_data, levels_to_exclude):
+    """
+    level が levels_to_exclude に含まれる楽曲をリストから取り除く。
+    表の一部レベル（下書きなど）を取り込まないための設定（difficulty_tables.json の excludeLevels）。
+
+    Args:
+        json_data (list or dict): JSONデータ。
+        levels_to_exclude (list or None): 除外するレベルのリスト。
+
+    Returns:
+        list or dict: 処理後のJSONデータ。
+    """
+    if not levels_to_exclude or not isinstance(json_data, list):
+        return json_data
+    excluded = set(levels_to_exclude)
+    return [song for song in json_data
+            if not (isinstance(song, dict) and song.get("level") in excluded)]
 
 
 def add_site_url_to_json(json_data, prefix, key):
