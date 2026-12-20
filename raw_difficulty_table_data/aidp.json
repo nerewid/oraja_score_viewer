@@ -8298,14 +8298,6 @@
             "site_url": "https://ir.stellabms.xyz/charts/561ef20455a1a4683a9169d8cef576ef"
         },
         {
-            "md5": "05f729f844def3bfcc5db5a9842c3544",
-            "level": "Neon4",
-            "title": "A c i - L [AI DP st1 v8]",
-            "artist": "裏 吉 川",
-            "url": "http://malie.noor.jp/",
-            "site_url": "https://ir.stellabms.xyz/charts/05f729f844def3bfcc5db5a9842c3544"
-        },
-        {
             "md5": "e8987405dc635c49bc453ca7984cc888",
             "level": "Neon4",
             "title": "兎は舞い降りた/AI",
@@ -8704,6 +8696,43 @@
             "artist": "w_tre",
             "url": "https://onedrive.live.com/?id=8C929E3095157692%21105&cid=8C929E3095157692",
             "site_url": "https://ir.stellabms.xyz/charts/a7a5146187435207c9652cff3cb4be8f"
+        },
+        {
+            "md5": "4952e866ab2f49ad6b8e7405b298c078",
+            "level": "DPsl8",
+            "title": "Drop Down [DP Another]",
+            "artist": "LunaticSounds / ShiginoEicar",
+            "site_url": "https://ir.stellabms.xyz/charts/4952e866ab2f49ad6b8e7405b298c078"
+        },
+        {
+            "md5": "7c1a5ff17a7ba8b43702b5a0e76c7976",
+            "level": "Neon1",
+            "title": "Drop Down/AI [DP INSANE]",
+            "artist": "LunaticSounds / ShiginoEicar",
+            "site_url": "https://ir.stellabms.xyz/charts/7c1a5ff17a7ba8b43702b5a0e76c7976"
+        },
+        {
+            "md5": "defd84e65ad9cd97145ca54df06c3137",
+            "level": "DPsl10",
+            "title": "A c i - L/AI [DP ANOTHER]",
+            "artist": "裏 吉 川",
+            "url": "http://malie.noor.jp/",
+            "site_url": "https://ir.stellabms.xyz/charts/defd84e65ad9cd97145ca54df06c3137"
+        },
+        {
+            "md5": "8de1b3339412c4b22593167fde1228cb",
+            "level": "Neon7",
+            "title": "A c i - L/AI [DP INSANE]",
+            "artist": "裏 吉 川",
+            "url": "http://malie.noor.jp/",
+            "site_url": "https://ir.stellabms.xyz/charts/8de1b3339412c4b22593167fde1228cb"
+        },
+        {
+            "md5": "f71c5920dcc32e14bf5c74e11b3e6de2",
+            "level": "Neon5",
+            "title": "Drop Down/AI [DP EXTREME]",
+            "artist": "LunaticSounds / ShiginoEicar",
+            "site_url": "https://ir.stellabms.xyz/charts/f71c5920dcc32e14bf5c74e11b3e6de2"
         }
     ]
 }

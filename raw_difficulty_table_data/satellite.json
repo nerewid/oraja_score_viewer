@@ -585,6 +585,17 @@
             "site_url": "https://stellabms.xyz/song/3841"
         },
         {
+            "id": 10543,
+            "md5": "5ccef25664f6bc14a5f7eb2896b37462",
+            "sha256": "8275a4fecf5b10ef65aba901e851231421cea29d3fff5149fb7c239657938380",
+            "title": "DANCING IN MY MIND [SP Another]",
+            "artist": "GM_Shadows mov&obj: GM_Shadows",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=84&event=151",
+            "url_diff": "",
+            "level": "0",
+            "site_url": "https://stellabms.xyz/song/10543"
+        },
+        {
             "id": 8013,
             "md5": "031a08514d26511c2ccb714331bbdd2a",
             "sha256": "3dfa5d66493d53645972a83aac8b3febd11907ffaf37d8b4804bb5dd0c3eb764",
@@ -935,6 +946,17 @@
             "url_diff": "",
             "level": "0",
             "site_url": "https://stellabms.xyz/song/3751"
+        },
+        {
+            "id": 6037,
+            "md5": "b494aae56ef6112bcd69eb529cef023e",
+            "sha256": "79fce90c8e0a399e27914e82ee845f1cab4933de8b5c21e478ccd409b1d96a12",
+            "title": "glacier's poetry",
+            "artist": "VeetaCrush & ProjectG bga: linglvz obj: iPhonon",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=425&event=137",
+            "url_diff": "",
+            "level": "0",
+            "site_url": "https://stellabms.xyz/song/6037"
         },
         {
             "id": 8192,
@@ -2092,6 +2114,17 @@
             "site_url": "https://stellabms.xyz/song/4409"
         },
         {
+            "id": 3339,
+            "md5": "8df01a1e34ccb91163ed19ac6b54d9bf",
+            "sha256": "ced70b0a1b2827b04440b3aafa7142e17db39ec6204e679e3734211da0090ccf",
+            "title": "Take Me Away",
+            "artist": "U-hey　BGA:ユウノ",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=150&event=104",
+            "url_diff": "",
+            "level": "0",
+            "site_url": "https://stellabms.xyz/song/3339"
+        },
+        {
             "id": 4734,
             "md5": "939030fb362e981e99fff29c886fe01b",
             "sha256": "264b6bbcdc37e8aea1f3f1fa1605a926e767eb03249b6f76c4b6ea3d305252ea",
@@ -2565,6 +2598,17 @@
             "site_url": "https://stellabms.xyz/song/5555"
         },
         {
+            "id": 10544,
+            "md5": "8a1d0fea69ca690488c3e2291338acef",
+            "sha256": "07779662d4ca7a0528dff19394b5ceddf5400e9af4f3ee9b2612226da4ed6b93",
+            "title": "ピアノ練習曲第13番 \"幻惑\" [HARD]",
+            "artist": "CYLTIE.",
+            "url": "https://venue.bmssearch.net/bmstukuru2026/39",
+            "url_diff": "",
+            "level": "0",
+            "site_url": "https://stellabms.xyz/song/10544"
+        },
+        {
             "id": 777,
             "md5": "522ce11990d09b94e515b653705be4fd",
             "sha256": "532a76cb5a42dfccb2fdabc06624c432dc930f1aa26a067e496818ae9d79dc36",
@@ -2651,6 +2695,17 @@
             "url_diff": "",
             "level": "0",
             "site_url": "https://stellabms.xyz/song/3890"
+        },
+        {
+            "id": 10567,
+            "md5": "fc186479f1b94b4366f226778e8a85be",
+            "sha256": "1f6afe2ff9ea125b9ab71220a18417c9dbe1ec097bab4125f79d41d3d5097688",
+            "title": "恋 [Dream Painter]",
+            "artist": "Yu^ta",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=421&event=152",
+            "url_diff": "",
+            "level": "0",
+            "site_url": "https://stellabms.xyz/song/10567"
         },
         {
             "id": 6347,
@@ -3322,6 +3377,17 @@
             "url_diff": "",
             "level": "1",
             "site_url": "https://stellabms.xyz/song/5774"
+        },
+        {
+            "id": 10606,
+            "md5": "605e2c5ce2ac8a51e264e7adc9774aa0",
+            "sha256": "a558a6b9ac12ea6c24cdcfc26106e5cc090b4759e40c9d79fd13249c7afd5a91",
+            "title": "CG901B -7EX-[Short Ver.]BGA+",
+            "artist": "美里 with Na+",
+            "url": "https://web.archive.org/web/20070214191037/http://www.naotyu-studio7.com/music/data/cg901b.zip",
+            "url_diff": "http://nekokan.dyndns.info/~lobsak/bms/repair_pack.zip",
+            "level": "1",
+            "site_url": "https://stellabms.xyz/song/10606"
         },
         {
             "id": 1248,
@@ -4952,6 +5018,17 @@
             "site_url": "https://stellabms.xyz/song/3386"
         },
         {
+            "id": 10510,
+            "md5": "ec152d7220b541764ca98ecb65a84680",
+            "sha256": "db5d80d4d625b7b5cfa9e2eddf1dce6f97315a4aca22a4554400fb6a9e008895",
+            "title": "Swingroove Rhyzm [allegria]",
+            "artist": "taqumi obj:fleurette",
+            "url": "https://files.catbox.moe/gvkoph.rar",
+            "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/00025.zip",
+            "level": "1",
+            "site_url": "https://stellabms.xyz/song/10510"
+        },
+        {
             "id": 2246,
             "md5": "c2097acb3be7e946ee849e431d6e4380",
             "sha256": "64a89c3e260b9738f8c36c0156e3826f6429e7d4d8fc14ab26c3588a2403a2ea",
@@ -6391,6 +6468,17 @@
             "url_diff": "",
             "level": "2",
             "site_url": "https://stellabms.xyz/song/6066"
+        },
+        {
+            "id": 10551,
+            "md5": "4fa27cf04f48d259b131db2c02f2b4fe",
+            "sha256": "3a551fc09d15a38f9acabcb12c723ff89e3a9a6896330329f5b0e94e5b7aa396",
+            "title": "Crimson Pure, the Star [SP INSANE]",
+            "artist": "おみー feat.Eleanor Forte",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=17&event=152",
+            "url_diff": "",
+            "level": "2",
+            "site_url": "https://stellabms.xyz/song/10551"
         },
         {
             "id": 6132,
@@ -8360,17 +8448,6 @@
             "url_diff": "",
             "level": "2",
             "site_url": "https://stellabms.xyz/song/6017"
-        },
-        {
-            "id": 3987,
-            "md5": "2acacfadcf84b192df6daf4cb9a22ec7",
-            "sha256": "2f03ee953f6f1af82c0873b7e7426621ad675683c37f5a6d2f6337abd81d619f",
-            "title": "「ほしのおうじさま」 (Hat or snake?)",
-            "artist": "梅干茶漬け (obj:ReiOW)",
-            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=465&event=133",
-            "url_diff": "https://drive.google.com/file/d/1bD0fEsp98AIqNZeP7qh39PQNtRWTgw2p/view?usp=sharing",
-            "level": "2",
-            "site_url": "https://stellabms.xyz/song/3987"
         },
         {
             "id": 8287,
@@ -12432,6 +12509,17 @@
             "site_url": "https://stellabms.xyz/song/6441"
         },
         {
+            "id": 10547,
+            "md5": "52a92d9ca5f5450b4d1f5007045abb1b",
+            "sha256": "98b822d803ae6ca8af28ad04de8fae7c614c60561b107948e5237c98ff27ec27",
+            "title": "From Megalopolis with Love [MegaCity]",
+            "artist": "牧野 obj:でっていう99",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=9&event=124",
+            "url_diff": "https://stellabms.xyz/upload/7997",
+            "level": "4",
+            "site_url": "https://stellabms.xyz/song/10547"
+        },
+        {
             "id": 1541,
             "md5": "b0581c515b0e0e6d8cd51a17b251b67a",
             "sha256": "60a41f84316c404f2a5a9a3e82dc24b6fab961cf451a1a7d3f123fbddf95fe21",
@@ -13323,17 +13411,6 @@
             "site_url": "https://stellabms.xyz/song/2474"
         },
         {
-            "id": 7702,
-            "md5": "9576b01f2d3987f6d6c7f9282fe10271",
-            "sha256": "d89a2e3988bec3c3cb69c0487c2b67f6bd85570cefd0bbc76763fea62dd5d574",
-            "title": "VEZZELiX [tami's creation]",
-            "artist": "Reku Mochizuki obj : tami",
-            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=98&event=133",
-            "url_diff": "https://darksabun.club/event/bofxvi/sabun/20201130_vezzelix.zip",
-            "level": "4",
-            "site_url": "https://stellabms.xyz/song/7702"
-        },
-        {
             "id": 1782,
             "md5": "6113094f09e3d6f563c0c33a96519b2e",
             "sha256": "08bd4b1387cd861ab6f82b827e0faba0523942f134ac1763337c7be69bee5d18",
@@ -13354,6 +13431,17 @@
             "url_diff": "https://ux.getuploader.com/monaka_sabun_2/download/178",
             "level": "4",
             "site_url": "https://stellabms.xyz/song/1330"
+        },
+        {
+            "id": 10588,
+            "md5": "0e369b13b99fbfbc12e1fdfc33a1dcf5",
+            "sha256": "3cb80fc932ebf7ce3520b7d020e26fcffa5a6492f5de95ad317491a0433cad2b",
+            "title": "Winger… [希望のツバサ]",
+            "artist": "MiKaDo feat. 鈴咲のの BGA:ムッシュ竹崎 Illust:たっくす",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=152&num=45",
+            "url_diff": "",
+            "level": "4",
+            "site_url": "https://stellabms.xyz/song/10588"
         },
         {
             "id": 6786,
@@ -13838,6 +13926,17 @@
             "url_diff": "",
             "level": "4",
             "site_url": "https://stellabms.xyz/song/10023"
+        },
+        {
+            "id": 10563,
+            "md5": "1a32634c80f5c1254acfff9affa973c5",
+            "sha256": "a5de44f3e404e9b1391cf5d5a2932b5ae1442684caaac27a5c7c2b4830b128a8",
+            "title": "永遠の夢 [INSANE]",
+            "artist": "Nima feat.Yi Xi",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=76&event=152",
+            "url_diff": "",
+            "level": "4",
+            "site_url": "https://stellabms.xyz/song/10563"
         },
         {
             "id": 1040,
@@ -14467,6 +14566,17 @@
             "site_url": "https://stellabms.xyz/song/2212"
         },
         {
+            "id": 10556,
+            "md5": "3151767175b31a4a91e1846b03cc2568",
+            "sha256": "531d20e3ebbcc7b452901dbf2007fd7ee971dac91644c94091b88e070803c3fc",
+            "title": "Dreamcrafter [SP INSANE]",
+            "artist": "Terasu obj: 萬田 BGA: Terasu&ゆめおばけ",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=50&event=152",
+            "url_diff": "",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/10556"
+        },
+        {
             "id": 6043,
             "md5": "5535963f58fef814d0663cc61432c822",
             "sha256": "512a945ccd0b95d7752a50f30698d6d7be10b78dd84e1bb9fefb13b7920bf618",
@@ -14665,6 +14775,17 @@
             "site_url": "https://stellabms.xyz/song/3322"
         },
         {
+            "id": 10565,
+            "md5": "e9831c70a4c59b2b3dcd29d119bf47ff",
+            "sha256": "2dcfc85330371902cab323e712bf72e6ba5499f10e445c0404f23120b8fb28f1",
+            "title": "Haphazard Trip [7k INSANE]",
+            "artist": "ribons obj. underjoy",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=338&event=152",
+            "url_diff": "",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/10565"
+        },
+        {
             "id": 5893,
             "md5": "d6189186dfd1a1e9029fa5a9e7e16441",
             "sha256": "608a606e29883ef98e61200f0e8117cd2625eac6aea8aac6509ae5fc108548ba",
@@ -14740,6 +14861,17 @@
             "url_diff": "https://muy4.github.io/muyacharts/index.html",
             "level": "5",
             "site_url": "https://stellabms.xyz/song/5297"
+        },
+        {
+            "id": 5119,
+            "md5": "375fe6459b4d8c902512ffc13c577f8d",
+            "sha256": "08d28019326fd3c050b17c7f7ebcd3aa698442eba57dea20af926f9ee138d0cc",
+            "title": "jumpingdown [パンダかわいい]",
+            "artist": "パンダ18号 obj.hex",
+            "url": "http://uploader.bms.ms/data/bof2011/panda18_jumpingdown.zip",
+            "url_diff": "https://venue.bmssearch.net/bcel_pre/36",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/5119"
         },
         {
             "id": 852,
@@ -15413,6 +15545,17 @@
             "site_url": "https://stellabms.xyz/song/8035"
         },
         {
+            "id": 7702,
+            "md5": "9576b01f2d3987f6d6c7f9282fe10271",
+            "sha256": "d89a2e3988bec3c3cb69c0487c2b67f6bd85570cefd0bbc76763fea62dd5d574",
+            "title": "VEZZELiX [tami's creation]",
+            "artist": "Reku Mochizuki obj : tami",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=98&event=133",
+            "url_diff": "https://darksabun.club/event/bofxvi/sabun/20201130_vezzelix.zip",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/7702"
+        },
+        {
             "id": 1084,
             "md5": "c07d08f3140366b0951b8528cee97e8d",
             "sha256": "510e311ae43ad3ca1d6687378dccc747af795146199096f94a08e5ead62cd73a",
@@ -15851,6 +15994,17 @@
             "url_diff": "http://hakkanbms.web.fc2.com/sabun/shirikezuri.zip",
             "level": "5",
             "site_url": "https://stellabms.xyz/song/8512"
+        },
+        {
+            "id": 10580,
+            "md5": "d6a376f56472312248f47a834418890f",
+            "sha256": "3ce9f574b18112e15a4b1e1c7f4c9e16d613ce25e2c846d873c6cd002a8982fb",
+            "title": "恋 [Dream Weaver]",
+            "artist": "Yu^ta",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&event=152&num=421",
+            "url_diff": "",
+            "level": "5",
+            "site_url": "https://stellabms.xyz/song/10580"
         },
         {
             "id": 1985,
@@ -16425,6 +16579,17 @@
             "site_url": "https://stellabms.xyz/song/7070"
         },
         {
+            "id": 5753,
+            "md5": "9242321e4ac02f19f897ea88c1f93eeb",
+            "sha256": "7fc7e2bb8159df066b0df0749d8e34ff9286019ee46960c5f35620dcc780ad34",
+            "title": "CUTE-Mythology (ふわふわ)",
+            "artist": "7mai 差分　BMSをしていないミーティ",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=468&event=133",
+            "url_diff": "https://venue.bmssearch.net/sd_black/6",
+            "level": "6",
+            "site_url": "https://stellabms.xyz/song/5753"
+        },
+        {
             "id": 7193,
             "md5": "482eb6d3475697ef5027c78df52c0095",
             "sha256": "8f503b322a44daa16a9f4471f66d21c5b2e3e71c89538c6a4406d48bc684ecc2",
@@ -16599,17 +16764,6 @@
             "url_diff": "",
             "level": "6",
             "site_url": "https://stellabms.xyz/song/7505"
-        },
-        {
-            "id": 9819,
-            "md5": "84787abf5657061b312d002d1bdc72e7",
-            "sha256": "3f21af0644b4156f012cb1d895f2bee4de4b81a866a41d7f2188e7450bd7bcb7",
-            "title": "GOODDRILL [削]",
-            "artist": "EBIMAYO obj:Lian",
-            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=274&event=137",
-            "url_diff": "",
-            "level": "6",
-            "site_url": "https://stellabms.xyz/song/9819"
         },
         {
             "id": 1813,
@@ -17965,6 +18119,17 @@
             "site_url": "https://stellabms.xyz/song/8135"
         },
         {
+            "id": 10475,
+            "md5": "a48798b01daf2f86a0f89f3c52ccaf80",
+            "sha256": "400d5629b7dbf41c10b307f6bc1f47d3e713557018edc1c7b6e7163efe0adb5f",
+            "title": "Black Wings [Rise]",
+            "artist": "Abel & litmus* feat. nayuta / extra",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=448&event=140",
+            "url_diff": "https://stellabms.xyz/upload/2145",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/10475"
+        },
+        {
             "id": 1170,
             "md5": "f8dd029100b14f226a482480903efa48",
             "sha256": "4f3440d1399887ad95d5f00c9ec4f77c12d2d427ae796843bb42833f6525d191",
@@ -17996,6 +18161,17 @@
             "url_diff": "http://kspinbms.web.fc2.com/insane.html",
             "level": "7",
             "site_url": "https://stellabms.xyz/song/1002"
+        },
+        {
+            "id": 6672,
+            "md5": "bc5771c4f3b7cbd4e0a8f55c2c3e73b3",
+            "sha256": "6ddf9850d47ac884655ce650b4648c69d5a7db7606d7d036176babff2e4f91f1",
+            "title": "Conviction [Assault]",
+            "artist": "SHALE vs A4paper / obj : dfsty",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=32&event=88",
+            "url_diff": "https://stellabms.xyz/upload/1008",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/6672"
         },
         {
             "id": 8427,
@@ -18284,6 +18460,17 @@
             "site_url": "https://stellabms.xyz/song/785"
         },
         {
+            "id": 9819,
+            "md5": "84787abf5657061b312d002d1bdc72e7",
+            "sha256": "3f21af0644b4156f012cb1d895f2bee4de4b81a866a41d7f2188e7450bd7bcb7",
+            "title": "GOODDRILL [削]",
+            "artist": "EBIMAYO obj:Lian",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=274&event=137",
+            "url_diff": "",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/9819"
+        },
+        {
             "id": 1274,
             "md5": "139a001df176d2ceb8e24ed2661501f4",
             "sha256": "39cf74607cba0336f5f9294b68a04cf62e96184fdaa08d9600dac572492c343f",
@@ -18315,6 +18502,17 @@
             "url_diff": "https://trfce.github.io/sabun/(136)honeybutterbass_Triforce+.zip",
             "level": "7",
             "site_url": "https://stellabms.xyz/song/4022"
+        },
+        {
+            "id": 10517,
+            "md5": "b0d75e425f64fb7fd848a9e8fc5a95b8",
+            "sha256": "fbf179e1d10b3cd7da0e5bf631e1ac9dafc580843535bcf00accb09fdce4a539",
+            "title": "Hopexis [EX]",
+            "artist": "NanaSaku / obj:ky",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=40&event=149",
+            "url_diff": "https://stellabms.xyz/upload/6838",
+            "level": "7",
+            "site_url": "https://stellabms.xyz/song/10517"
         },
         {
             "id": 6142,
@@ -19390,7 +19588,7 @@
             "title": "村 [村 of a Bitch]",
             "artist": "カラフル・サウンズ・ポート / obj:Lennon",
             "url": "https://web.archive.org/web/20180316032550/http://csport.me/bms/csp_mura_bms.zip",
-            "url_diff": "http://absolute.pv.land.to/uploader/src/up7155.zip",
+            "url_diff": "https://darksabun.github.io/mirror/absolute/uploader/up7155.rar",
             "level": "7",
             "site_url": "https://stellabms.xyz/song/1342"
         },
@@ -19701,17 +19899,6 @@
             "url_diff": "",
             "level": "8",
             "site_url": "https://stellabms.xyz/song/7132"
-        },
-        {
-            "id": 10093,
-            "md5": "9303ab48b391d324c2d12bab8aba7bb2",
-            "sha256": "536cad5b54d673d82852bf1bf9e769a7d123a7b06649dc3d63b5c796efd1ee06",
-            "title": "Disordered Moon [逆月]",
-            "artist": "raii obj. meta vs IBARAGI_YOSHIMI",
-            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=45&event=118",
-            "url_diff": "https://stellabms.xyz/upload/8174",
-            "level": "8",
-            "site_url": "https://stellabms.xyz/song/10093"
         },
         {
             "id": 8523,
@@ -20110,6 +20297,17 @@
             "site_url": "https://stellabms.xyz/song/5552"
         },
         {
+            "id": 10479,
+            "md5": "bbb0ef120a7a4c9e04006d3e542bef37",
+            "sha256": "6df8e1cb757ab6840488bc734608708d8808fcb0cd12a25040db10d6e28e94ff",
+            "title": "Lethal Strike [INSANE]",
+            "artist": "Lian",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=16&event=137",
+            "url_diff": "",
+            "level": "8",
+            "site_url": "https://stellabms.xyz/song/10479"
+        },
+        {
             "id": 1573,
             "md5": "a6f15937962bb5df6577869e60ca2fe6",
             "sha256": "6133f359df7da46f448dd43812c33a13982301b1d66a1969b76e5c9c38a0cd26",
@@ -20462,6 +20660,17 @@
             "site_url": "https://stellabms.xyz/song/1135"
         },
         {
+            "id": 10464,
+            "md5": "72f86f80a711bf222df1cd16bbb48825",
+            "sha256": "71a9e0f4b86e0cdd03643d60367967acc142ce7e1ba1b2c1396f0fe0484175d7",
+            "title": "SkyDrive -SP AMETHER-",
+            "artist": "enxel / obj:AMERIA",
+            "url": "https://web.archive.org/web/20200312162026/http://black-funeral.kill.jp/SkyDrive.zip",
+            "url_diff": "https://web.archive.org/web/20200307055915/http://ameria3141.web.fc2.com/bmssabun/skydrivespamether.zip",
+            "level": "8",
+            "site_url": "https://stellabms.xyz/song/10464"
+        },
+        {
             "id": 2668,
             "md5": "6abc6a1fab2751a28f76f398820b04b3",
             "sha256": "72faf6f573c3a2ff4326525931752dbe5cdea5140d06a37c4f88533c77666734",
@@ -20550,6 +20759,17 @@
             "site_url": "https://stellabms.xyz/song/4825"
         },
         {
+            "id": 6130,
+            "md5": "cf717aef6c56099521ddb2d3335ae625",
+            "sha256": "a23929cfc505be34233fcd3ef1b95a22b4aabbc6b520c6585ada898ab115d333",
+            "title": "the lost delaycated (grieving days)",
+            "artist": "哀愁マニア obj: qtp13",
+            "url": "https://onedrive.live.com/?cid=EDC72D529484CBCB&id=EDC72D529484CBCB%21212",
+            "url_diff": "https://stellabms.xyz/upload/3778",
+            "level": "8",
+            "site_url": "https://stellabms.xyz/song/6130"
+        },
+        {
             "id": 3504,
             "md5": "eaf24464a5adb518463c83f953cd5300",
             "sha256": "7f6f8bdb9b880610d1b5c2b66959a53e7a0ddccba977239a0de75d6f734f917d",
@@ -20592,6 +20812,17 @@
             "url_diff": "",
             "level": "8",
             "site_url": "https://stellabms.xyz/song/1272"
+        },
+        {
+            "id": 10548,
+            "md5": "a4ca07f17d7c7e0b52825dba42142041",
+            "sha256": "0d60d5ead7ed8bf75367abf6ddbe0665f3a095e2cf60e8951701b5827cf52386",
+            "title": "TwoPhace [MANIAC2]",
+            "artist": "litmus* + Sound Souler mov : Khronetic obj.quad",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=47&event=116",
+            "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/03605.zip",
+            "level": "8",
+            "site_url": "https://stellabms.xyz/song/10548"
         },
         {
             "id": 1072,
@@ -22431,17 +22662,6 @@
             "site_url": "https://stellabms.xyz/song/6634"
         },
         {
-            "id": 6130,
-            "md5": "cf717aef6c56099521ddb2d3335ae625",
-            "sha256": "a23929cfc505be34233fcd3ef1b95a22b4aabbc6b520c6585ada898ab115d333",
-            "title": "the lost delaycated (grieving days)",
-            "artist": "哀愁マニア obj: qtp13",
-            "url": "https://onedrive.live.com/?cid=EDC72D529484CBCB&id=EDC72D529484CBCB%21212",
-            "url_diff": "https://stellabms.xyz/upload/3778",
-            "level": "9",
-            "site_url": "https://stellabms.xyz/song/6130"
-        },
-        {
             "id": 7096,
             "md5": "786d0d1cfafd6b45551aaa4e75b404a7",
             "sha256": "72f27bfcc957d3145c8156f6477f5f43a5bee43c2aadfcac1befeedcbb470a5c",
@@ -24147,6 +24367,17 @@
             "site_url": "https://stellabms.xyz/song/2688"
         },
         {
+            "id": 10557,
+            "md5": "5b876a0fc9a7792efbe615a32fb0ff68",
+            "sha256": "b8d7017dbefe213dd7e2789197f404a070bd944791248c0b009f84ffd42a4c42",
+            "title": "いただきっ！聖夜の一番星！ [SP INSANE2]",
+            "artist": "MiKaDo feat. GUMI BGA:LLRK",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=15&event=152",
+            "url_diff": "",
+            "level": "10",
+            "site_url": "https://stellabms.xyz/song/10557"
+        },
+        {
             "id": 10145,
             "md5": "6f238b795e94632f6efcc6e83c8a1380",
             "sha256": "bad870d1e591a4aae773b7c78b123dc3b7c5e0f582d4e565da71989093078c34",
@@ -24277,6 +24508,17 @@
             "url_diff": "https://darksabun.club/bceg/event/ondan9/",
             "level": "10",
             "site_url": "https://stellabms.xyz/song/3391"
+        },
+        {
+            "id": 10552,
+            "md5": "eee414d4940507fcff251d2cad606adc",
+            "sha256": "87e7b9bf5a8d4a977ce91ca629c82bec31a5899e1da30830dda4e24e3680be54",
+            "title": "兎は舞い降りた[HARD]",
+            "artist": "ZUN bms:乙UИ obj:yuyuko",
+            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=41&event=102",
+            "url_diff": "",
+            "level": "10",
+            "site_url": "https://stellabms.xyz/song/10552"
         },
         {
             "id": 1751,
@@ -25542,6 +25784,17 @@
             "url_diff": "https://1drv.ms/u/s!ApwaJAUHJdpyl0W2d0SZZneXbLx5?e=zDaIOF",
             "level": "11",
             "site_url": "https://stellabms.xyz/song/3420"
+        },
+        {
+            "id": 10474,
+            "md5": "00eb28ff2ca8920b7695f86e3c5ac649",
+            "sha256": "2610990892dba90644de5292b917c2e428d423111f9d0cc23de1fe1802c4dcfb",
+            "title": "Palette Lab [INSANE]",
+            "artist": "かんざきしおん",
+            "url": "https://horieyuuka.github.io/Songs",
+            "url_diff": "",
+            "level": "11",
+            "site_url": "https://stellabms.xyz/song/10474"
         },
         {
             "id": 4459,
@@ -27577,6 +27830,17 @@
             "url_diff": "https://drive.google.com/uc?export=download&id=1cH2B29xOnPxx1LIiTo8LEv0t9FwRKJG-",
             "level": "12",
             "site_url": "https://stellabms.xyz/song/6596"
+        },
+        {
+            "id": 10553,
+            "md5": "055fc60216469dd91ab1b40097b8022f",
+            "sha256": "c59ccba7c4f649063e734c5a2fc39d38195e178ced173db7e5ccbc3fa707b19c",
+            "title": "RE_EXECUTiON [F]",
+            "artist": "VXΛ mov:140/fth / obj:Fender",
+            "url": "https://manbow.nothing.sh/event/event.cgi?action=More_def&num=20&event=152",
+            "url_diff": "",
+            "level": "12",
+            "site_url": "https://stellabms.xyz/song/10553"
         },
         {
             "id": 10042,
