@@ -624,7 +624,7 @@
             "title": "ラケシスと永遠の祈祷者 [Coeli]",
             "artist": "しーけー obj:mute",
             "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=280&event=110",
-            "url_diff": "http://gnqg.rosx.net/upload/",
+            "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/00382.zip",
             "level": "3",
             "site_url": "https://stellabms.xyz/song/779"
         },
@@ -745,7 +745,7 @@
             "title": "Red -reduction division- [EXTRA+]",
             "artist": "nmk feat.かなえゆめ obj:monaka",
             "url": "http://www1.axfc.net/uploader/H/so/117222.zip",
-            "url_diff": "http://gnqg.rosx.net/upload/upload.cgi?get=03332",
+            "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/03332.zip",
             "level": "4",
             "site_url": "https://stellabms.xyz/song/7133"
         },
@@ -1251,7 +1251,7 @@
             "title": "あなた [Delay24]",
             "artist": "mitssi feat. SeeU obj:goe Movie: Sabhwa",
             "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=382&event=83",
-            "url_diff": "http://gnqg.rosx.net/upload/upload.cgi",
+            "url_diff": "https://bms.hexlataia.xyz/mirror/gnqg-upload/00727.zip",
             "level": "7",
             "site_url": "https://stellabms.xyz/song/4073"
         },
@@ -1463,17 +1463,6 @@
             "url_diff": "https://stellabms.xyz/upload/4172",
             "level": "9",
             "site_url": "https://stellabms.xyz/song/6361"
-        },
-        {
-            "id": 6829,
-            "md5": "c0ddfa9b0d26eb38c614ff65bc0cc326",
-            "sha256": "9d40b53e01be27fa83e2ad09538ae34286ba571583be71b7dafbd89a39f76c36",
-            "title": "black opal [ugdther]",
-            "artist": "TAK vs General / Jeff obj:ugd",
-            "url": "http://manbow.nothing.sh/event/event.cgi?action=More_def&num=14&event=49",
-            "url_diff": "https://stellabms.xyz/upload/3684",
-            "level": "9",
-            "site_url": "https://stellabms.xyz/song/6829"
         },
         {
             "id": 958,

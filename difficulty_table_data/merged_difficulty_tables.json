@@ -1,5 +1,5 @@
 {
-    "Last Update": "2026-12-20 17:36:46",
+    "Last Update": "2026-12-27 18:20:41",
     "tables": [
         "satellite",
         "stella",
@@ -224,29 +224,6 @@
                     "level": "7",
                     "table": "dystopia",
                     "shortName": "dy"
-                }
-            ]
-        },
-        {
-            "md5": "8b897814a7ef1e25d5d49f57833d17df",
-            "sha256": "02b632d52c313f3380aafd73a85944b588d781c446448e5d7e6d3f1bd76b631c",
-            "title": "\"Fishpot\" [Maiden]",
-            "artist": "Lemi. obj:ugd",
-            "levels": [
-                {
-                    "level": "3",
-                    "table": "stella",
-                    "shortName": "st"
-                },
-                {
-                    "level": "重発狂3",
-                    "table": "16thranda",
-                    "shortName": ""
-                },
-                {
-                    "level": "3",
-                    "table": "like_st",
-                    "shortName": "集"
                 }
             ]
         },
@@ -1992,7 +1969,7 @@
             ]
         },
         {
-            "md5": "7a15ce8cfc7befbc4c83b95fc59c8e71",
+            "md5": "39f93c18ecd31e6b7f36c569cf3073c1",
             "sha256": null,
             "title": ".workstation [14MAD]/AI",
             "artist": "Kamisys",
@@ -4901,7 +4878,7 @@
             ]
         },
         {
-            "md5": "defd84e65ad9cd97145ca54df06c3137",
+            "md5": "b5cf64619ae3c718758df69c194fbb20",
             "sha256": null,
             "title": "A c i - L/AI [DP ANOTHER]",
             "artist": "裏 吉 川",
@@ -4914,7 +4891,7 @@
             ]
         },
         {
-            "md5": "8de1b3339412c4b22593167fde1228cb",
+            "md5": "b884f4de206adcc9dcef1d61efa4dd98",
             "sha256": null,
             "title": "A c i - L/AI [DP INSANE]",
             "artist": "裏 吉 川",
@@ -10505,7 +10482,7 @@
             ]
         },
         {
-            "md5": "85592bce4d13364e0eabfd18dfa4f0ca",
+            "md5": "5a24205fb19cd0792d7db4ee956c15fb",
             "sha256": null,
             "title": "Altersist/AI",
             "artist": "void",
@@ -23446,11 +23423,6 @@
             "artist": "卯月 obj:ugd",
             "levels": [
                 {
-                    "level": "11",
-                    "table": "satellite",
-                    "shortName": "sl"
-                },
-                {
                     "level": "17",
                     "table": "solomon",
                     "shortName": "✡"
@@ -30096,15 +30068,10 @@
         },
         {
             "md5": "ad397111d7fa265915d483b7a6210f18",
-            "sha256": "3ecb0a639d645c4b1e33b610b913f83cf934f61f61b8892ef8653e1dce6d5ee1",
+            "sha256": null,
             "title": "Celestial Axes [Equinox]",
             "artist": "nmk / mov:わっふゑ obj:ugd",
             "levels": [
-                {
-                    "level": "3",
-                    "table": "stella",
-                    "shortName": "st"
-                },
                 {
                     "level": "重発狂3",
                     "table": "16thranda",
@@ -42660,19 +42627,6 @@
             ]
         },
         {
-            "md5": "4952e866ab2f49ad6b8e7405b298c078",
-            "sha256": null,
-            "title": "Drop Down [DP Another]",
-            "artist": "LunaticSounds / ShiginoEicar",
-            "levels": [
-                {
-                    "level": "DPsl8",
-                    "table": "aidp",
-                    "shortName": "AI"
-                }
-            ]
-        },
-        {
             "md5": "2f4fa3c21247114da50d24a4ebeffb0e",
             "sha256": "d13a07d7115ac6d65e75081809996703e7265a0fab3bfc0dd9aa55470aa0cce7",
             "title": "Drop Down [Dimension↓Dominator]",
@@ -42750,7 +42704,7 @@
             ]
         },
         {
-            "md5": "f71c5920dcc32e14bf5c74e11b3e6de2",
+            "md5": "ff291cc3ea7cfbc492ddfc5a1d43ef40",
             "sha256": null,
             "title": "Drop Down/AI [DP EXTREME]",
             "artist": "LunaticSounds / ShiginoEicar",
@@ -42763,7 +42717,7 @@
             ]
         },
         {
-            "md5": "7c1a5ff17a7ba8b43702b5a0e76c7976",
+            "md5": "fd177bf3be507d9714744edc08343de6",
             "sha256": null,
             "title": "Drop Down/AI [DP INSANE]",
             "artist": "LunaticSounds / ShiginoEicar",
@@ -42924,6 +42878,11 @@
                     "level": "4",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -46477,7 +46436,7 @@
             ]
         },
         {
-            "md5": "fbbf3caaf8dde0ec304d0904f5261aa2",
+            "md5": "2bc7d2ab306aa67b0817ff1e1a988e88",
             "sha256": null,
             "title": "Eisenschweif/AI",
             "artist": "STASTA",
@@ -55291,6 +55250,24 @@
                     "level": "乱打4",
                     "table": "16thranda",
                     "shortName": ""
+                }
+            ]
+        },
+        {
+            "md5": "8b897814a7ef1e25d5d49f57833d17df",
+            "sha256": "02b632d52c313f3380aafd73a85944b588d781c446448e5d7e6d3f1bd76b631c",
+            "title": "Fishpot [Maiden]",
+            "artist": "Lemi. obj:ugd",
+            "levels": [
+                {
+                    "level": "重発狂3",
+                    "table": "16thranda",
+                    "shortName": ""
+                },
+                {
+                    "level": "3",
+                    "table": "like_st",
+                    "shortName": "集"
                 }
             ]
         },
@@ -71228,15 +71205,10 @@
         },
         {
             "md5": "0b71bdb3fc8ca0450efba080c40c69cc",
-            "sha256": "f5cfc53bd1ec66d9ada8a30ff1476d86eeca7a8c08c0fea73247e52f88d037d6",
+            "sha256": null,
             "title": "In a dream [ugdther]",
             "artist": "Team Shanghai Alice (Remixed by Est) obj:ugd",
             "levels": [
-                {
-                    "level": "10",
-                    "table": "satellite",
-                    "shortName": "sl"
-                },
                 {
                     "level": "乱打11",
                     "table": "16thranda",
@@ -72636,6 +72608,11 @@
                     "level": "18",
                     "table": "new_generation",
                     "shortName": "▼"
+                },
+                {
+                    "level": "乱打11",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -73848,6 +73825,11 @@
                     "level": "2",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "乱打2",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -85203,6 +85185,11 @@
                     "level": "9",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "乱打6",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -100396,7 +100383,7 @@
             ]
         },
         {
-            "md5": "fa4a6b29e807d2c80ce1f4b8f9a72b47",
+            "md5": "4331d404f9d5d1e49512c8ec22fdda50",
             "sha256": null,
             "title": "Orfevre -H[AuCl4]-/AI",
             "artist": "SHIKI",
@@ -104388,15 +104375,10 @@
         },
         {
             "md5": "2df5e780244fd869c091ec9c68594204",
-            "sha256": "1317bb7443d0252cd5d39ee0c4bb289bed2ea0c33b53ca855680912366882490",
+            "sha256": null,
             "title": "Phynalvent [Physical]",
             "artist": "Reku Mochizuki obj:ugd",
             "levels": [
-                {
-                    "level": "1",
-                    "table": "stella",
-                    "shortName": "st"
-                },
                 {
                     "level": "重発狂1",
                     "table": "16thranda",
@@ -110196,7 +110178,7 @@
                     "shortName": "sl"
                 },
                 {
-                    "level": "乱打12",
+                    "level": "sub乱打12",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -111050,6 +111032,11 @@
                     "level": "10",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "乱打5",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -116638,14 +116625,9 @@
         {
             "md5": "8e5d3a8fe5b5b61462973db1dc63d5b2",
             "sha256": "ce92243ee52da2ebd59df0b21c37ef22525ee66734438931c02c668376498034",
-            "title": "SCARLET NIGHT RESIDENT [Nightmare]",
+            "title": "SCARLET NIGHT RESIDENT [Nightmare] ",
             "artist": "lixound mov:AiLANE / obj:ugd",
             "levels": [
-                {
-                    "level": "2",
-                    "table": "stella",
-                    "shortName": "st"
-                },
                 {
                     "level": "21",
                     "table": "solomon",
@@ -123189,7 +123171,7 @@
                     "shortName": "★"
                 },
                 {
-                    "level": "乱打4",
+                    "level": "乱打6",
                     "table": "16thranda",
                     "shortName": ""
                 }
@@ -133481,6 +133463,11 @@
                     "level": "6",
                     "table": "insane",
                     "shortName": "★"
+                },
+                {
+                    "level": "乱打3",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -136624,7 +136611,7 @@
             ]
         },
         {
-            "md5": "f1fd4270b43110ea69c21a22594550b7",
+            "md5": "6a874e04e3507d7070acc733c0d02e32",
             "sha256": null,
             "title": "Twilight Observer/AI",
             "artist": "void",
@@ -149461,15 +149448,10 @@
         },
         {
             "md5": "c0ddfa9b0d26eb38c614ff65bc0cc326",
-            "sha256": "9d40b53e01be27fa83e2ad09538ae34286ba571583be71b7dafbd89a39f76c36",
+            "sha256": null,
             "title": "black opal [ugdther]",
             "artist": "TAK vs General / Jeff obj:ugd",
             "levels": [
-                {
-                    "level": "9",
-                    "table": "satellite",
-                    "shortName": "sl"
-                },
                 {
                     "level": "乱打9",
                     "table": "16thranda",
@@ -155540,6 +155522,11 @@
                     "level": "1",
                     "table": "satellite",
                     "shortName": "sl"
+                },
+                {
+                    "level": "乱打1",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -157617,7 +157604,7 @@
             ]
         },
         {
-            "md5": "68dc35ce6268f263e539c7e0ab011f5b",
+            "md5": "8f1059683451d038e9803b5204e47b32",
             "sha256": null,
             "title": "introspect/AI [DP INSANE]",
             "artist": "Lokan",
@@ -192239,15 +192226,10 @@
         },
         {
             "md5": "b1d1736a1ff85c8cf4d338cd35906909",
-            "sha256": "384ae525a8c6812bbdbce496af0110deb74f38f5722372bca2c374eb28054099",
+            "sha256": null,
             "title": "プラズマ・プラス・プラチナ！ [Precious]",
             "artist": "かんざきしおんスペシャル obj:ゆぐどらしるスペシャル",
             "levels": [
-                {
-                    "level": "12",
-                    "table": "satellite",
-                    "shortName": "sl"
-                },
                 {
                     "level": "乱打12",
                     "table": "16thranda",
@@ -194221,11 +194203,6 @@
             "title": "モリオンの姫 [ugdther_fix]",
             "artist": "wa. / obj:ugd",
             "levels": [
-                {
-                    "level": "0",
-                    "table": "stella",
-                    "shortName": "st"
-                },
                 {
                     "level": "重発狂0",
                     "table": "16thranda",
@@ -200686,15 +200663,10 @@
         },
         {
             "md5": "ff35319a4b4dd772c450186a14159875",
-            "sha256": "41b9c1a4e8dca05835860d6a088b774e3d85e100ffb4a4f3bcfdaa1b34e8c5e2",
+            "sha256": null,
             "title": "壊廊 [ugdther]",
             "artist": "Ice Plumes obj:ugd",
             "levels": [
-                {
-                    "level": "12",
-                    "table": "satellite",
-                    "shortName": "sl"
-                },
                 {
                     "level": "乱打12",
                     "table": "16thranda",
@@ -202176,6 +202148,11 @@
                     "level": "2",
                     "table": "new_generation",
                     "shortName": "▼"
+                },
+                {
+                    "level": "乱打1",
+                    "table": "16thranda",
+                    "shortName": ""
                 }
             ]
         },
@@ -204815,14 +204792,9 @@
         {
             "md5": "97c934c57b4c8295b9b257cf40f4c964",
             "sha256": "24868a49c66472ec9302b874412bbfb2e72dcf8ef9aa74a45af45d008c260553",
-            "title": "幸せの在り方 -fall into the Morion- [Mademoiselle]",
+            "title": "幸せの在り方 [Mademoiselle]",
             "artist": "wa. obj:ugd",
             "levels": [
-                {
-                    "level": "0",
-                    "table": "stella",
-                    "shortName": "st"
-                },
                 {
                     "level": "重発狂0",
                     "table": "16thranda",
@@ -211536,11 +211508,6 @@
             "title": "水晶世界 ～Fracture～ [appreciation]",
             "artist": "秋山 澪 / obj:ugd quoted: obj:夢瑠 / obj:BAECON",
             "levels": [
-                {
-                    "level": "3",
-                    "table": "stella",
-                    "shortName": "st"
-                },
                 {
                     "level": "重発狂3",
                     "table": "16thranda",
@@ -219572,7 +219539,7 @@
             ]
         },
         {
-            "md5": "c7902f23851d8428e9434d651aec1aea",
+            "md5": "50f1b63aabf93e4a09815d70446237c9",
             "sha256": null,
             "title": "自強號/AI [換骨奪胎]",
             "artist": "痛男次郎",
