@@ -3,7 +3,7 @@ import { readStorage, writeStorage } from './utils/storage.js';
 const translations = {
     ja: {
         // index.html
-        'app.description': 'beatorajaのプレイ履歴を日別に分かりやすく表示します。',
+        'app.description': 'beatorajaのプレイ履歴を日別に表示します。',
         'app.table_update_date': '難易度表情報更新日：',
         'upload.howto': '利用方法',
         'upload.instruction': 'beatorajaフォルダの中にあるdbファイルを選択してください。',
@@ -13,16 +13,16 @@ const translations = {
         'button.load_scorelog': 'scorelog.db を読み込む',
         'button.load_songdata': 'songdata.db を読み込む',
         'button.process': 'データ処理開始',
-        'day_boundary.label': '日付の切り替え時刻:',
-        'day_boundary.hint': '深夜プレイをまとめたい場合に設定します（例: 4時 → 午前3:59のプレイは前日扱い）',
-        'day_boundary.hour_option': '{h}時',
+        'day_boundary.label': '日付の切り替え時刻',
+        'day_boundary.hint': '深夜プレイをまとめたい場合に設定します（例: 4:00 → 3:59のプレイは前日扱い）',
+        'day_boundary.hour_option': '{h}:00',
         // folder_picker.js
         'folder.section_desc': 'beatorajaフォルダを選ぶと score.db / scorelog.db / songdata.db を自動で読み込みます。',
         'folder.pick_button': 'beatorajaフォルダから読み込む',
         'folder.restore_button': '前回のフォルダ（{name}）から読み込む',
         'folder.error_restore': '前回のフォルダを読み込めませんでした。フォルダを選び直してください。',
         'folder.manual_summary': '手動でファイルを個別に選択する',
-        'folder.player_label': 'プレイヤー:',
+        'folder.player_label': 'プレイヤー',
         'folder.player_hint': '選択すると自動で読み込みます',
         'folder.loading': '読み込み中...',
         'folder.success': '「{player}」のデータを読み込みました。',
@@ -58,7 +58,7 @@ const translations = {
         'loading.json_create': 'JSONデータを作成中...',
         'loading.html_gen': 'HTMLを生成中...',
         'loading.display': '画面を表示中...',
-        'loading.complete': '完了しました！',
+        'loading.complete': '完了しました',
         'error.title': 'エラーが発生しました',
         'error.details': '詳細情報を表示',
         'button.close': '閉じる',
@@ -96,6 +96,7 @@ const translations = {
         'lamp.sql_not_ready': 'データベースライブラリが初期化されていません。',
         'lamp.invalid_song_data': "読み込んだJSONに 'songs' 配列が含まれていません ({file}.json)",
         'lamp.process_error': 'データの処理中にエラーが発生しました: ',
+        'lamp.song_count': '{count}曲',
         'lamp.table.title': '譜面名',
         'lamp.table.bp': 'BP',
         'lamp.table.notes': 'Notes',
@@ -104,7 +105,6 @@ const translations = {
         // heatmap_generator.js
         'heatmap.notes': '打鍵数',
         'heatmap.progress': '更新数',
-        'heatmap.updates': '回更新',
         'heatmap.unit_notes': 'notes',
         'heatmap.unit_updates': 'updates',
         'heatmap.range': '直近{months}ヶ月',
@@ -115,7 +115,7 @@ const translations = {
         // table_viewer.html
         'table_viewer.title': '各BMS難易度表を閲覧する',
         'table_viewer.back': 'メインページに戻る',
-        'table_viewer.select_label': '難易度表を選択:',
+        'table_viewer.select_label': '難易度表を選択',
         'table_viewer.select_placeholder': '-- 難易度表を選択してください --',
         'table_viewer.loading': '難易度表を読み込み中...',
         'table_viewer.stats': '総曲数: {count}曲 / レベル数: {levels}',
@@ -141,6 +141,7 @@ const translations = {
         'history.col_lamp': 'ランプ',
         'history.col_bp': 'BP',
         'history.col_score': 'スコア',
+        'history.col_rate': 'スコアレート',
     },
     en: {
         // index.html
@@ -154,8 +155,8 @@ const translations = {
         'button.load_scorelog': 'Load scorelog.db',
         'button.load_songdata': 'Load songdata.db',
         'button.process': 'Start Processing',
-        'day_boundary.label': 'Day boundary time:',
-        'day_boundary.hint': 'Use this to group late-night play sessions (e.g. 4:00 → a play at 3:59 AM counts as the previous day).',
+        'day_boundary.label': 'Day boundary time',
+        'day_boundary.hint': 'Use this to group late-night play sessions (e.g. 4:00 → a play at 3:59 counts as the previous day).',
         'day_boundary.hour_option': '{h}:00',
         // folder_picker.js
         'folder.section_desc': 'Select your beatoraja folder to automatically load score.db / scorelog.db / songdata.db.',
@@ -163,7 +164,7 @@ const translations = {
         'folder.restore_button': 'Load from previous folder ({name})',
         'folder.error_restore': 'Could not load the previous folder. Please select it again.',
         'folder.manual_summary': 'Select files manually instead',
-        'folder.player_label': 'Player:',
+        'folder.player_label': 'Player',
         'folder.player_hint': 'Selecting a player loads it automatically',
         'folder.loading': 'Loading...',
         'folder.success': 'Loaded data for "{player}".',
@@ -199,7 +200,7 @@ const translations = {
         'loading.json_create': 'Creating JSON data...',
         'loading.html_gen': 'Generating HTML...',
         'loading.display': 'Displaying results...',
-        'loading.complete': 'Complete!',
+        'loading.complete': 'Complete',
         'error.title': 'An error occurred',
         'error.details': 'Show details',
         'button.close': 'Close',
@@ -237,6 +238,7 @@ const translations = {
         'lamp.sql_not_ready': 'The database library is not initialized.',
         'lamp.invalid_song_data': "The loaded JSON does not contain a 'songs' array ({file}.json)",
         'lamp.process_error': 'An error occurred while processing data: ',
+        'lamp.song_count': '{count} songs',
         'lamp.table.title': 'Title',
         'lamp.table.bp': 'BP',
         'lamp.table.notes': 'Notes',
@@ -245,7 +247,6 @@ const translations = {
         // heatmap_generator.js
         'heatmap.notes': 'Notes',
         'heatmap.progress': 'Progress',
-        'heatmap.updates': ' updates',
         'heatmap.unit_notes': 'notes',
         'heatmap.unit_updates': 'updates',
         'heatmap.range': 'Last {months} months',
@@ -256,7 +257,7 @@ const translations = {
         // table_viewer.html
         'table_viewer.title': 'Browse BMS Difficulty Tables',
         'table_viewer.back': 'Back to main page',
-        'table_viewer.select_label': 'Select table:',
+        'table_viewer.select_label': 'Select table',
         'table_viewer.select_placeholder': '-- Select a difficulty table --',
         'table_viewer.loading': 'Loading difficulty table...',
         'table_viewer.stats': 'Total songs: {count} / Levels: {levels}',
@@ -282,6 +283,7 @@ const translations = {
         'history.col_lamp': 'Lamp',
         'history.col_bp': 'BP',
         'history.col_score': 'Score',
+        'history.col_rate': 'Score Rate',
     }
 };
 

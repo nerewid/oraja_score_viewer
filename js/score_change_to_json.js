@@ -41,6 +41,8 @@ document.getElementById("processData").addEventListener("click", async () => {
         updateLoading(t('loading.display'), 95);
         document.getElementById("results-area").innerHTML = html;
         document.getElementById('tabA').style.display = 'block'; // タブ切り替え機能のため維持
+        // ヒートマップが横スクロールになる狭い画面では、最新の月が見える位置から始める（表示後でないと効かない）
+        document.querySelectorAll('.heatmap-scroll').forEach((el) => { el.scrollLeft = el.scrollWidth; });
 
         const pagination = initializePagination();
         initializeSongHistory(days, pagination);
@@ -227,7 +229,7 @@ function toDownloadData(data) {
 function showTabButtons() {
     const tabButtons = document.getElementById('tab-buttons');
     if (tabButtons) {
-        tabButtons.style.display = 'block';
+        tabButtons.style.display = 'flex';
     }
 }
 

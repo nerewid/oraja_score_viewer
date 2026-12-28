@@ -75,6 +75,8 @@ const SCORELOG = [
     { sha256: UNLISTED_SHA256, at: '2026-06-12T23:00:00', clear: 2, oldclear: 1, score: 300, oldscore: 100, minbp: 80, oldminbp: 90 },
     // 2026/05/20: Beta Hard を Failed → ExHard
     { sha256: sha256Of(5), at: '2026-05-20T10:00:00', clear: 7, oldclear: 1, score: 900, oldscore: 500, minbp: 5, oldminbp: 60 },
+    // 2025/06/20: 難易度表に無い譜面（ヒートマップには表示されるが、見出しの集計「直近12ヶ月」には入らない月）
+    { sha256: UNLISTED_SHA256, at: '2025-06-20T12:00:00', clear: 1, oldclear: 0, score: 100, oldscore: 0, minbp: 90, oldminbp: BP_NOT_PLAYED },
     // 2025/02/20: Beta First を初プレイ（ヒートマップの表示範囲より前）
     { sha256: sha256Of(7), at: '2025-02-20T10:00:00', clear: 1, oldclear: 0, score: 100, oldscore: 0, minbp: 300, oldminbp: BP_NOT_PLAYED },
     // 2025/03/01〜03/12: Beta First の BP を毎日1ずつ更新
@@ -91,21 +93,22 @@ const SCORELOG = [
 const PLAYER_TOTALS = [
     ['2025-02-19', 1000],   // 先頭行は差分なし
     ['2025-02-20', 1500],   // +500（表示範囲より前）
-    ['2026-05-20', 2700],   // +1200
-    ['2026-06-10', 5700],   // +3000
-    ['2026-06-11', 6100],   // +400
-    ['2026-06-12', 8100],   // +2000
-    ['2026-06-15', 8100],   // +0（プレー日数には数えない）
+    ['2025-06-20', 2200],   // +700（ヒートマップには表示されるが、直近12ヶ月の集計には入らない）
+    ['2026-05-20', 3400],   // +1200
+    ['2026-06-10', 6400],   // +3000
+    ['2026-06-11', 6800],   // +400
+    ['2026-06-12', 8800],   // +2000
+    ['2026-06-15', 8800],   // +0（プレー日数には数えない）
 ];
 
-// 上のデータから導かれる期待値（直近13ヶ月 = 2025/06〜2026/06）
+// 上のデータから導かれる期待値。ヒートマップの表示は13ヶ月（2025/06〜2026/06）、見出しの集計は直近12ヶ月（2025/07〜2026/06）
 const EXPECTED = {
     historyDays: 5 + FILLER_DAYS,                 // 06/12, 06/11, 06/10, 05/20, 03/12〜03/01, 02/20
-    notesTotal: '6,600',                          // 1200 + 3000 + 400 + 2000
+    notesTotal: '6,600',                          // 1200 + 3000 + 400 + 2000（2025/06 の 700 は含めない）
     playDays: 4,
     progressTotal: '7',                           // 2026年5〜6月の scorelog 行数（難易度表に無い譜面も含む）
-    monthlyNotes: { may: '1,200', june: '5,400' },
-    monthlyDays: { may: 1, june: 3 },
+    monthlyNotes: { first: '700', may: '1,200', june: '5,400' },   // first = 2025/06
+    monthlyDays: { first: 1, may: 1, june: 3 },
 };
 
 module.exports = { NOW, BP_NOT_PLAYED, SONGS, TABLES, SCORELOG, PLAYER_TOTALS, UNLISTED_SHA256, FILLER_DAYS, EXPECTED, jst };

@@ -3,6 +3,7 @@ import { scoreDbData, sqlPromise } from './db_uploader.js';
 import { t } from './i18n.js';
 import { CLEAR_STATUS, INITIAL_CLEAR, BP_NOT_PLAYED } from './constants.js';
 import { splitIntoChunks, createPlaceholders } from './utils/sql-chunker.js';
+import { formatNumber, formatPercent } from './utils/number_format.js';
 
 // 事前コンパイル済みテンプレートの名前（js/template.precompiled.js が window.nunjucksPrecompiled に登録する）
 const TEMPLATE_NAME = 'template.njk';
@@ -60,7 +61,7 @@ export async function generateScoreLogView(jsonOutput) {
         }));
 
         const html = template.render({
-            days: days.map(day => ({ date: day.date, notes: notesByDate[day.date], groups: buildGroups(day.entries) })),
+            days: days.map(day => ({ date: day.date, notes: formatDayNotes(notesByDate[day.date]), groups: buildGroups(day.entries) })),
             i18n: {
                 history: t('template.history'),
                 downloadJson: t('template.download_json'),
@@ -73,20 +74,26 @@ export async function generateScoreLogView(jsonOutput) {
                 colLamp: t('history.col_lamp'),
                 colBp: t('history.col_bp'),
                 colScore: t('history.col_score'),
+                colRate: t('history.col_rate'),
             }
         });
         return { html, days };
     } catch (nunjucksError) {
         // テンプレートの描画エラーをコンソールに出力し、エラーメッセージを含むHTMLを返す
         console.error("Nunjucks template error:", nunjucksError);
-        return { html: `<div style="color: red;">Nunjucks template error: ${nunjucksError.message}</div>`, days: [] };
+        return { html: `<div class="message-error">Nunjucks template error: ${nunjucksError.message}</div>`, days: [] };
     }
+}
+
+// 日付の見出しに出す打鍵数。player テーブルに記録が無い日は出さない
+function formatDayNotes(notes) {
+    return notes === undefined ? null : `${formatNumber(notes)} ${t('heatmap.unit_notes')}`;
 }
 
 /**
  * 1日ぶんの更新を、表示する見出し（新規ランプごと → BP更新のみ → スコア更新）のグループに分ける
  * @param {Array<object>} entries - その日に更新があった曲
- * @returns {Array<{ label: string, color: string|null, items: Array<{ title: string, detail: string }> }>}
+ * @returns {Array<{ label: string, color: string|null, items: Array<{ title: string, label: string, oldValue: string, newValue: string, rate?: string|null }> }>}
  */
 function buildGroups(entries) {
     const groups = [];
@@ -103,8 +110,12 @@ function buildGroups(entries) {
                 ? { label: t('template.bp_only'), color: null, items: [] }
                 : { label: t('template.new_clear') + CLEAR_STATUS[entry.clear].name, color: CLEAR_STATUS[entry.clear].color, items: [] });
         }
-        const oldBp = entry.old_bp !== BP_NOT_PLAYED ? entry.old_bp : 'Not Played';
-        groups[groups.length - 1].items.push({ title: entry.title, detail: `BP: ${oldBp} -> ${entry.new_bp}` });
+        groups[groups.length - 1].items.push({
+            title: entry.title,
+            label: 'BP',
+            oldValue: entry.old_bp !== BP_NOT_PLAYED ? formatNumber(entry.old_bp) : 'Not Played',
+            newValue: formatNumber(entry.new_bp)
+        });
     }
 
     // スコアが伸びた曲を、スコアレートの高い順に
@@ -117,7 +128,10 @@ function buildGroups(entries) {
             color: null,
             items: scoreUpdates.map(entry => ({
                 title: entry.title,
-                detail: `Score: ${entry.old_score} → ${entry.new_score}` + (entry.score_rate ? ` (${entry.score_rate}%)` : '')
+                label: 'Score',
+                oldValue: formatNumber(entry.old_score),
+                newValue: formatNumber(entry.new_score),
+                rate: entry.score_rate && formatPercent(entry.score_rate)
             }))
         });
     }

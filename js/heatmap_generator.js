@@ -4,6 +4,7 @@ import { t } from './i18n.js';
 import { HEATMAP_CONFIG } from './constants.js';
 import { generateHeatmapData, summarizeMonths } from './heatmap_data.js';
 import { readStorage, writeStorage } from './utils/storage.js';
+import { formatNumber } from './utils/number_format.js';
 
 // 描画済みヒートマップの設定。言語切り替え時の再描画に使う
 const heatmapSections = new Map();
@@ -23,7 +24,7 @@ function readColumnLayout(elementId) {
 
 // 見出し行（ラベル・合計・トグル）と月別グラフを描画する
 function renderSummary(config) {
-    const { sectionKey, elementId, labelKey, unitKey, data, showPlayDays } = config;
+    const { sectionKey, elementId, labelKey, unitKey, data, colors, showPlayDays } = config;
     const header = document.getElementById(`${elementId}-pre`);
     const panel = document.getElementById(`${elementId}-monthly`);
     if (!header || !panel) {
@@ -31,23 +32,25 @@ function renderSummary(config) {
     }
 
     const rows = summarizeMonths(data);
-    const total = rows.reduce((sum, row) => sum + row.total, 0);
-    const playDays = rows.reduce((sum, row) => sum + row.days, 0);
+    // 合計は直近12ヶ月ぶん。ヒートマップと月別グラフには、その前の月も表示する
+    const summaryRows = rows.slice(-HEATMAP_CONFIG.SUMMARY_MONTHS);
+    const total = summaryRows.reduce((sum, row) => sum + row.total, 0);
+    const playDays = summaryRows.reduce((sum, row) => sum + row.days, 0);
     // 月別グラフの開閉状態（未保存時は非表示）
     const storageKey = MONTHLY_STORAGE_PREFIX + sectionKey;
     const visible = readStorage(storageKey) === '1';
 
-    const subParts = [t('heatmap.range', { months: HEATMAP_CONFIG.RANGE_MONTHS })];
+    const subParts = [t('heatmap.range', { months: HEATMAP_CONFIG.SUMMARY_MONTHS })];
     if (showPlayDays) {
-        subParts.push(t('heatmap.play_days', { days: playDays }));
+        subParts.push(t('heatmap.play_days', { days: formatNumber(playDays) }));
     }
 
     header.className = 'heatmap-head';
     header.innerHTML = `
-        <span class="heatmap-head-label">${t(labelKey)}</span>
-        <span class="heatmap-head-total">${total.toLocaleString('en-US')}<span class="heatmap-head-unit">${t(unitKey)}</span></span>
+        <h2 class="heatmap-head-label">${t(labelKey)}</h2>
+        <span class="heatmap-head-total">${formatNumber(total)} ${t(unitKey)}</span>
         <span class="heatmap-head-sub">${subParts.join(' · ')}</span>
-        <button type="button" class="heatmap-monthly-toggle" aria-expanded="${visible}" aria-controls="${elementId}-monthly">${t(visible ? 'heatmap.hide_monthly' : 'heatmap.show_monthly')}</button>
+        <button type="button" class="btn heatmap-monthly-toggle" aria-expanded="${visible}" aria-controls="${elementId}-monthly">${t(visible ? 'heatmap.hide_monthly' : 'heatmap.show_monthly')}</button>
     `;
 
     const layout = readColumnLayout(elementId);
@@ -56,14 +59,13 @@ function renderSummary(config) {
     const maxTotal = Math.max(...rows.map((row) => row.total), 0);
     const bars = rows.map((row) => {
         const height = maxTotal > 0 ? Math.round((row.total / maxTotal) * 72) : 0;
-        return `<div class="heatmap-bar"><b>${row.total.toLocaleString('en-US')}</b><i style="height:${height}%"></i></div>`;
+        return `<div class="heatmap-bar"><b>${formatNumber(row.total)}</b><i style="height:${height}%;background:${colors[1]}"></i></div>`;
     }).join('');
     const days = showPlayDays
         ? `<div class="heatmap-days" style="${gridStyle}">${rows.map((row) => `<span>${row.days > 0 ? row.days + t('heatmap.day_suffix') : ''}</span>`).join('')}</div>`
         : '';
 
-    panel.className = `heatmap-monthly heatmap-monthly-${sectionKey}`;
-    panel.innerHTML = `<div class="heatmap-chart"><div class="heatmap-bars" style="${gridStyle}">${bars}</div></div>${days}`;
+    panel.innerHTML = `<div class="heatmap-bars" style="${gridStyle}">${bars}</div>${days}`;
     panel.hidden = !visible;
 
     const toggle = header.querySelector('.heatmap-monthly-toggle');
@@ -78,7 +80,7 @@ function renderSummary(config) {
 
 // Cal-Heatmap表示関数
 async function displayCalHeatmap(config) {
-    const { data, elementId, limit, colorScheme, tooltipUnit } = config;
+    const { data, elementId, limit, colors, unitKey } = config;
     try {
         // エラー後の再実行で二重に描画されないよう、前回の描画を消してから描く
         document.getElementById(elementId).innerHTML = '';
@@ -93,8 +95,7 @@ async function displayCalHeatmap(config) {
                 {
                     enabled: true,
                     text: function (timestamp, value, dayjsDate) {
-                        const displayValue = value !== null ? value.toLocaleString() : 0;
-                        return `${dayjsDate.format('YYYY/MM/DD')}: ${displayValue} ${tooltipUnit}`;
+                        return `${dayjsDate.format('YYYY/MM/DD')}: ${formatNumber(value ?? 0)} ${t(unitKey)}`;
                     },
                 },
             ],
@@ -118,15 +119,17 @@ async function displayCalHeatmap(config) {
                 highlight: [new Date()]
             },
             data: {
-                source: data,
+                // 0 の日は「記録なし」と同じ無彩色にする
+                source: data.filter((datum) => Number(datum.value) !== 0),
                 x: "date",
                 y: (datum) => +datum['value']
             },
             scale: {
                 color: {
-                    scheme: colorScheme,
                     type: 'linear',
+                    range: colors,
                     domain: [0, limit],
+                    clamp: true,
                 },
             }
         }, plugins);
@@ -158,8 +161,7 @@ export async function renderHeatmaps() {
         labelKey: 'heatmap.notes',
         unitKey: 'heatmap.unit_notes',
         limit: HEATMAP_CONFIG.NOTES_LIMIT,
-        colorScheme: HEATMAP_CONFIG.NOTES_COLOR_SCHEME,
-        tooltipUnit: 'Notes',
+        colors: HEATMAP_CONFIG.NOTES_COLORS,
         showPlayDays: true
     });
     await displayCalHeatmap({
@@ -169,8 +171,7 @@ export async function renderHeatmaps() {
         labelKey: 'heatmap.progress',
         unitKey: 'heatmap.unit_updates',
         limit: HEATMAP_CONFIG.PROGRESS_LIMIT,
-        colorScheme: HEATMAP_CONFIG.PROGRESS_COLOR_SCHEME,
-        tooltipUnit: t('heatmap.updates'),
+        colors: HEATMAP_CONFIG.PROGRESS_COLORS,
         showPlayDays: false
     });
 }

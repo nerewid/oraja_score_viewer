@@ -40,7 +40,7 @@ test('該当する曲が無い見出しは隠し、同じ日でも該当する�
     await expect(visibleDays(page)).toHaveCount(1);
     const june10 = daySection(page, '2026/06/10');
     expect(await texts(june10.locator('h3:visible'))).toEqual(['BP更新のみ']);
-    expect(await texts(june10.locator('li.title-item:visible'))).toEqual(['α2 Alpha Two BP: 50 -> 40']);
+    expect(await texts(june10.locator('li.title-item:visible'))).toEqual(['α2 Alpha Two BP 50 → 40']);
 
     // 部分一致。「alpha」は Alpha One と Alpha Two に該当する（Shared Song のレベル表記 α は別の文字）
     await page.fill('#song-search', 'alpha');
@@ -89,13 +89,13 @@ test('曲名をクリックすると、その曲の更新が新しい順に一�
 
     await expect(dialog).toBeVisible();
     await expect(page.locator('#song-history-title')).toHaveText('β1 Beta First');
-    expect(await texts(dialog.locator('thead th'))).toEqual(['日付', 'ランプ', 'BP', 'スコア']);
+    expect(await texts(dialog.locator('thead th'))).toEqual(['日付', 'ランプ', 'BP', 'スコア', 'スコアレート']);
     const betaFirst = await rows();
     expect(betaFirst).toHaveLength(13);
-    // BP のみ更新した日は、ランプとスコアは「-」
-    expect(betaFirst[0]).toEqual(['2025/03/12', '-', '289 → 288', '-']);
+    // BP のみ更新した日は、ランプ・スコア・スコアレートは「-」
+    expect(betaFirst[0]).toEqual(['2025/03/12', '-', '289 → 288', '-', '-']);
     // 初プレイの日はランプ・BP・スコアすべて
-    expect(betaFirst[12]).toEqual(['2025/02/20', 'Failed', 'Not Played → 300', '0 → 100 (10.00%)']);
+    expect(betaFirst[12]).toEqual(['2025/02/20', 'Failed', 'Not Played → 300', '0 → 100', '10.00%']);
 
     // 「閉じる」ボタンで閉じる
     await page.click('#song-history-close');
@@ -104,7 +104,7 @@ test('曲名をクリックすると、その曲の更新が新しい順に一�
     // スコアのみ更新した曲は、BP は変化なしの値をそのまま表示する
     await daySection(page, '2026/06/12').locator('.song-title-link').click();
     await expect(page.locator('#song-history-title')).toHaveText('α1/β10 Shared Song');
-    expect(await rows()).toEqual([['2026/06/12', '-', '10', '2000 → 2100 (70.00%)']]);
+    expect(await rows()).toEqual([['2026/06/12', '-', '10', '2,000 → 2,100', '70.00%']]);
 
     // Esc キーでも閉じる
     await page.keyboard.press('Escape');
@@ -112,7 +112,7 @@ test('曲名をクリックすると、その曲の更新が新しい順に一�
 
     // 同じ日に複数回プレイした曲は、その日の結果が1行にまとまる
     await daySection(page, '2026/06/10').locator('.song-title-link').first().click();
-    expect(await rows()).toEqual([['2026/06/10', 'Hard', 'Not Played → 20', '0 → 1600 (80.00%)']]);
+    expect(await rows()).toEqual([['2026/06/10', 'Hard', 'Not Played → 20', '0 → 1,600', '80.00%']]);
 
     // ダイアログの外側をクリックしても閉じる
     await page.mouse.click(5, 5);
@@ -128,6 +128,6 @@ test('英語表示では、検索と履歴ダイアログの文言も英語に�
     await expect(page.locator('#results-page-info')).toHaveText('1-1 / 1 days');
 
     await page.locator('.song-title-link:visible').first().click();
-    expect(await texts(page.locator('#song-history-dialog thead th'))).toEqual(['Date', 'Lamp', 'BP', 'Score']);
+    expect(await texts(page.locator('#song-history-dialog thead th'))).toEqual(['Date', 'Lamp', 'BP', 'Score', 'Score Rate']);
     await expect(page.locator('#song-history-close')).toHaveText('Close');
 });

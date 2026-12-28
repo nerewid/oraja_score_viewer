@@ -54,11 +54,11 @@ test('セグメントをクリックすると曲リストが出て、各列で�
     await openLampViewer(page, 'alpha');
 
     await page.click('#lamp-graph-area .lamp-graph-bar[data-level="1"] .lamp-graph-segment[data-clear-status="6"]');
-    await expect(page.locator('#song-list-area h3')).toHaveText('α1 - Hard (2 songs)');
+    await expect(page.locator('#song-list-area h3')).toHaveText('α1 - Hard (2曲)');
     expect(await texts(page.locator('#song-list-area thead th'))).toEqual(['譜面名 ▲', 'BP', 'Notes', 'EXスコア', 'スコアレート']);
     expect(await songRows(page)).toEqual([
-        ['Alpha One', '20', '1000', '1600', '80.00%'],
-        ['Alpha Zero', '35', '1200', '1500', '62.50%'],
+        ['Alpha One', '20', '1,000', '1,600', '80.00%'],
+        ['Alpha Zero', '35', '1,200', '1,500', '62.50%'],
     ]);
     // 譜面名は site_url があればリンクになる
     await expect(page.locator('#song-list-area tbody a')).toHaveAttribute('href', 'https://example.test/song/1');
@@ -84,7 +84,7 @@ test('No Chart の曲リストはスコア列の代わりに入手先URLを表�
     const alphaThree = SONGS.find((song) => song.title === 'Alpha Three');
 
     await page.click('#lamp-graph-area .lamp-graph-bar[data-level="3"] .lamp-graph-segment[data-clear-status="-1"]');
-    await expect(page.locator('#song-list-area h3')).toHaveText('α3 - No Chart (1 songs)');
+    await expect(page.locator('#song-list-area h3')).toHaveText('α3 - No Chart (1曲)');
     expect(await texts(page.locator('#song-list-area thead th'))).toEqual(['譜面名 ▲', 'BMS URL', 'Chart URL']);
     expect(await songRows(page)).toEqual([['Alpha Three', '🔗', '🔗']]);
     const links = page.locator('#song-list-area tbody td.url-cell a');

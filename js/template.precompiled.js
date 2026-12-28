@@ -7,15 +7,15 @@ var colno = 0;
 var output = "";
 try {
 var parentTemplate = null;
-output += "\n<div class=\"score-log-header\">\n    <div style=\"display: inline-flex; justify-content: space-between;\">\n        <span style=\"font-size: 1.5em; font-weight: bold;\">";
+output += "\n<div class=\"score-log-header\">\n    <h2>";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"history"), env.opts.autoescape);
-output += "    </span>\n        <button id=\"downloadJson\" style=\"margin-left: 10px;\">";
-output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"downloadJson"), env.opts.autoescape);
-output += "</button>\n    </div>\n    <div class=\"song-search-box\">\n        <span id=\"song-search-count\" class=\"song-search-count\" role=\"status\"></span>\n        <input type=\"search\" id=\"song-search\" class=\"song-search\" placeholder=\"";
+output += "</h2>\n    <div class=\"score-log-tools\">\n        <span id=\"song-search-count\" class=\"song-search-count\" role=\"status\"></span>\n        <input type=\"search\" id=\"song-search\" class=\"song-search\" placeholder=\"";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"searchPlaceholder"), env.opts.autoescape);
 output += "\" aria-label=\"";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"searchPlaceholder"), env.opts.autoescape);
-output += "\" autocomplete=\"off\">\n    </div>\n</div>\n\n<div id=\"paginated-content\">\n";
+output += "\" autocomplete=\"off\">\n        <button id=\"downloadJson\" class=\"btn\">";
+output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"downloadJson"), env.opts.autoescape);
+output += "</button>\n    </div>\n</div>\n\n<div id=\"paginated-content\">\n";
 frame = frame.push();
 var t_3 = runtime.contextOrFrameLookup(context, frame, "days");
 if(t_3) {t_3 = runtime.fromIterator(t_3);
@@ -30,11 +30,16 @@ frame.set("loop.revindex0", t_2 - t_1 - 1);
 frame.set("loop.first", t_1 === 0);
 frame.set("loop.last", t_1 === t_2 - 1);
 frame.set("loop.length", t_2);
-output += "\n    <div class=\"date-section\" data-page-item>\n        <h2 class=\"date-title\">";
+output += "\n    <div class=\"date-section\" data-page-item>\n        <h2 class=\"date-title\">\n            <span>";
 output += runtime.suppressValue(runtime.memberLookup((t_4),"date"), env.opts.autoescape);
-output += " ";
+output += "</span>\n            ";
+if(runtime.memberLookup((t_4),"notes")) {
+output += "<span class=\"date-title-notes\">";
 output += runtime.suppressValue(runtime.memberLookup((t_4),"notes"), env.opts.autoescape);
-output += "Notes</h2>\n        ";
+output += "</span>";
+;
+}
+output += "\n        </h2>\n        ";
 frame = frame.push();
 var t_7 = runtime.memberLookup((t_4),"groups");
 if(t_7) {t_7 = runtime.fromIterator(t_7);
@@ -51,7 +56,7 @@ frame.set("loop.last", t_5 === t_6 - 1);
 frame.set("loop.length", t_6);
 output += "\n        <div class=\"update-group\">\n            <h3 class=\"update-group-title\"";
 if(runtime.memberLookup((t_8),"color")) {
-output += " style=\"color: ";
+output += " style=\"border-color: ";
 output += runtime.suppressValue(runtime.memberLookup((t_8),"color"), env.opts.autoescape);
 output += ";\"";
 ;
@@ -79,9 +84,20 @@ output += "\"><button type=\"button\" class=\"song-title-link\" title=\"";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"showSongHistory"), env.opts.autoescape);
 output += "\">";
 output += runtime.suppressValue(runtime.memberLookup((t_12),"title"), env.opts.autoescape);
-output += "</button>\n                    <ul class=\"bp-list\">\n                    <li>";
-output += runtime.suppressValue(runtime.memberLookup((t_12),"detail"), env.opts.autoescape);
-output += "</li>\n                    </ul>\n                </li>\n            ";
+output += "</button>\n                    <span class=\"diff-label\">";
+output += runtime.suppressValue(runtime.memberLookup((t_12),"label"), env.opts.autoescape);
+output += "</span>\n                    <span class=\"diff-old\">";
+output += runtime.suppressValue(runtime.memberLookup((t_12),"oldValue"), env.opts.autoescape);
+output += " →</span>\n                    <span class=\"diff-new\">";
+output += runtime.suppressValue(runtime.memberLookup((t_12),"newValue"), env.opts.autoescape);
+output += "</span>\n                    ";
+if(runtime.memberLookup((t_12),"rate")) {
+output += "<span class=\"diff-rate\">";
+output += runtime.suppressValue(runtime.memberLookup((t_12),"rate"), env.opts.autoescape);
+output += "</span>";
+;
+}
+output += "\n                </li>\n            ";
 ;
 }
 }
@@ -100,14 +116,16 @@ output += "\n</div>\n<p id=\"song-search-empty\" class=\"song-search-empty\" hid
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"searchNoMatch"), env.opts.autoescape);
 output += "</p>\n\n<!-- 曲ごとの更新履歴（曲名をクリックすると開く） -->\n<dialog id=\"song-history-dialog\" class=\"song-history-dialog\" aria-labelledby=\"song-history-title\">\n    <div class=\"song-history-head\">\n        <h3 id=\"song-history-title\"></h3>\n        <button type=\"button\" id=\"song-history-close\" class=\"btn\">";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"close"), env.opts.autoescape);
-output += "</button>\n    </div>\n    <div class=\"song-history-body\">\n        <table class=\"song-history-table\">\n            <thead>\n                <tr>\n                    <th>";
+output += "</button>\n    </div>\n    <div class=\"song-history-body\">\n        <table class=\"data-table\">\n            <thead>\n                <tr>\n                    <th>";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"colDate"), env.opts.autoescape);
 output += "</th>\n                    <th>";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"colLamp"), env.opts.autoescape);
-output += "</th>\n                    <th>";
+output += "</th>\n                    <th class=\"numeric-cell\">";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"colBp"), env.opts.autoescape);
-output += "</th>\n                    <th>";
+output += "</th>\n                    <th class=\"numeric-cell\">";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"colScore"), env.opts.autoescape);
+output += "</th>\n                    <th class=\"numeric-cell\">";
+output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"colRate"), env.opts.autoescape);
 output += "</th>\n                </tr>\n            </thead>\n            <tbody id=\"song-history-rows\"></tbody>\n        </table>\n    </div>\n</dialog>\n\n<!-- ページネーション（下部のみ） -->\n<div class=\"pagination-container\" id=\"results-pagination\">\n    <div class=\"pagination-controls\">\n        <button id=\"results-first-page\">&lt;&lt;</button>\n        <button id=\"results-prev-page\">&lt;</button>\n        <span id=\"results-page-numbers\"></span>\n        <button id=\"results-next-page\">&gt;</button>\n        <button id=\"results-last-page\">&gt;&gt;</button>\n    </div>\n    <div class=\"pagination-info\">\n        <select id=\"results-items-per-page\">\n            <option value=\"10\">10";
 output += runtime.suppressValue(runtime.memberLookup((runtime.contextOrFrameLookup(context, frame, "i18n")),"daysPerPage"), env.opts.autoescape);
 output += "</option>\n            <option value=\"20\">20";

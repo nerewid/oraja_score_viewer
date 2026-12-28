@@ -1,29 +1,31 @@
 {# Score Log Viewer（更新履歴）のテンプレート。
    編集したら `npm run build:template` で js/template.precompiled.js を再生成すること。 #}
 <div class="score-log-header">
-    <div style="display: inline-flex; justify-content: space-between;">
-        <span style="font-size: 1.5em; font-weight: bold;">{{ i18n.history }}    </span>
-        <button id="downloadJson" style="margin-left: 10px;">{{ i18n.downloadJson }}</button>
-    </div>
-    <div class="song-search-box">
+    <h2>{{ i18n.history }}</h2>
+    <div class="score-log-tools">
         <span id="song-search-count" class="song-search-count" role="status"></span>
         <input type="search" id="song-search" class="song-search" placeholder="{{ i18n.searchPlaceholder }}" aria-label="{{ i18n.searchPlaceholder }}" autocomplete="off">
+        <button id="downloadJson" class="btn">{{ i18n.downloadJson }}</button>
     </div>
 </div>
 
 <div id="paginated-content">
 {% for day in days %}
     <div class="date-section" data-page-item>
-        <h2 class="date-title">{{ day.date }} {{ day.notes }}Notes</h2>
+        <h2 class="date-title">
+            <span>{{ day.date }}</span>
+            {% if day.notes %}<span class="date-title-notes">{{ day.notes }}</span>{% endif %}
+        </h2>
         {% for group in day.groups %}
         <div class="update-group">
-            <h3 class="update-group-title"{% if group.color %} style="color: {{ group.color }};"{% endif %}>{{ group.label }}</h3>
+            <h3 class="update-group-title"{% if group.color %} style="border-color: {{ group.color }};"{% endif %}>{{ group.label }}</h3>
             <ul class="title-list">
             {% for item in group.items %}
                 <li class="title-item" data-song-title="{{ item.title }}"><button type="button" class="song-title-link" title="{{ i18n.showSongHistory }}">{{ item.title }}</button>
-                    <ul class="bp-list">
-                    <li>{{ item.detail }}</li>
-                    </ul>
+                    <span class="diff-label">{{ item.label }}</span>
+                    <span class="diff-old">{{ item.oldValue }} →</span>
+                    <span class="diff-new">{{ item.newValue }}</span>
+                    {% if item.rate %}<span class="diff-rate">{{ item.rate }}</span>{% endif %}
                 </li>
             {% endfor %}
             </ul>
@@ -41,13 +43,14 @@
         <button type="button" id="song-history-close" class="btn">{{ i18n.close }}</button>
     </div>
     <div class="song-history-body">
-        <table class="song-history-table">
+        <table class="data-table">
             <thead>
                 <tr>
                     <th>{{ i18n.colDate }}</th>
                     <th>{{ i18n.colLamp }}</th>
-                    <th>{{ i18n.colBp }}</th>
-                    <th>{{ i18n.colScore }}</th>
+                    <th class="numeric-cell">{{ i18n.colBp }}</th>
+                    <th class="numeric-cell">{{ i18n.colScore }}</th>
+                    <th class="numeric-cell">{{ i18n.colRate }}</th>
                 </tr>
             </thead>
             <tbody id="song-history-rows"></tbody>

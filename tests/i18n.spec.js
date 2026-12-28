@@ -15,7 +15,7 @@ test('英語表示では、画面の文言と aria-label に日本語が残ら�
 
     // ヒートマップの見出し
     await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-label')).toHaveText('Notes');
-    await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-sub')).toHaveText('Last 13 months · 4 days played');
+    await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-sub')).toHaveText('Last 12 months · 4 days played');
     await expect(page.locator('#cal-heatmap-notes-pre .heatmap-monthly-toggle')).toHaveText('Show monthly');
 
     // 画面全体（非表示のアップロード領域を含む）と aria-label
@@ -33,13 +33,13 @@ test('表示後に言語を切り替えると、ヒートマップの見出し�
     await expect(head.locator('.heatmap-head-label')).toHaveText('打鍵数');
     await page.click('#lang-en');
     await expect(head.locator('.heatmap-head-label')).toHaveText('Notes');
-    await expect(head.locator('.heatmap-head-sub')).toHaveText('Last 13 months · 4 days played');
+    await expect(head.locator('.heatmap-head-sub')).toHaveText('Last 12 months · 4 days played');
     expect(await page.evaluate(() => localStorage.getItem('lang'))).toBe('en');
     await expect(page.locator('#day-boundary-select option').nth(4)).toHaveText('4:00');
 
     await page.click('#lang-ja');
     await expect(head.locator('.heatmap-head-label')).toHaveText('打鍵数');
-    await expect(page.locator('#day-boundary-select option').nth(4)).toHaveText('4時');
+    await expect(page.locator('#day-boundary-select option').nth(4)).toHaveText('4:00');
 });
 
 test('難易度表ビューアも英語表示に切り替わる', async ({ page }) => {
