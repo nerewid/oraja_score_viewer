@@ -7,7 +7,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B9%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         // github.ioのルートディレクトリがリポジトリのトップにならない問題を解消する
         const pathSegments = window.location.pathname.split('/').filter(segment => segment !== '');
@@ -22,18 +22,20 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="lang-switcher">
-        <button id="lang-ja" class="lang-btn active">JP</button>
-        <button id="lang-en" class="lang-btn">EN</button>
-    </div>
-    <h1 data-i18n="table_viewer.title">各BMS難易度表を閲覧する</h1>
-    <nav style="margin-bottom: 20px;">
-        <a href="index.html" style="color: #4db5ff; font-size: 1.1em;">← <span data-i18n="table_viewer.back">メインページに戻る</span></a>
+    <header class="page-header">
+        <h1 data-i18n="table_viewer.title">各BMS難易度表を閲覧する</h1>
+        <div class="lang-switcher">
+            <button id="lang-ja" class="lang-btn active">JP</button>
+            <button id="lang-en" class="lang-btn">EN</button>
+        </div>
+    </header>
+    <nav class="page-nav">
+        <a href="index.html">← <span data-i18n="table_viewer.back">メインページに戻る</span></a>
     </nav>
 
     <div id="table-viewer-container">
-        <div class="controls">
-            <label for="table-select" data-i18n="table_viewer.select_label">難易度表を選択:</label>
+        <div class="control-row">
+            <label for="table-select" data-i18n="table_viewer.select_label">難易度表を選択</label>
             <select id="table-select">
                 <option value="" data-i18n="table_viewer.select_placeholder">-- 難易度表を選択してください --</option>
             </select>

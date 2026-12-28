@@ -9,12 +9,12 @@ test('日付の新しい順に並び、見出しにその日の打鍵数が出�
     await loadAndProcess(page);
 
     expect(await texts(page.locator('#results-area h2.date-title'))).toEqual([
-        '2026/06/12 2000Notes',
-        '2026/06/11 400Notes',
-        '2026/06/10 3000Notes',
-        '2026/05/20 1200Notes',
-        ...fillerDates.map((date) => `${date} Notes`),   // player に記録が無い日は打鍵数なし
-        '2025/02/20 500Notes',
+        '2026/06/12 2,000 notes',
+        '2026/06/11 400 notes',
+        '2026/06/10 3,000 notes',
+        '2026/05/20 1,200 notes',
+        ...fillerDates,   // player に記録が無い日は打鍵数を出さない
+        '2025/02/20 500 notes',
     ]);
     await expect(page.locator('#upload-area')).toBeHidden();
     await expect(page.locator('#tab-buttons')).toBeVisible();
@@ -27,15 +27,15 @@ test('同じ日の複数プレイは1件に集約され、ランプ・BP・ス�
     const june10 = daySection(page, '2026/06/10');
     expect(await texts(june10.locator('h3'))).toEqual(['新規Hard', 'スコア更新']);
     expect(await texts(june10.locator('li.title-item'))).toEqual([
-        'α1 Alpha One BP: Not Played -> 20',
-        'α1 Alpha One Score: 0 → 1600 (80.00%)',
+        'α1 Alpha One BP Not Played → 20',
+        'α1 Alpha One Score 0 → 1,600 80.00%',
     ]);
 
     const may20 = daySection(page, '2026/05/20');
     expect(await texts(may20.locator('h3'))).toEqual(['新規ExHard', 'スコア更新']);
     expect(await texts(may20.locator('li.title-item'))).toEqual([
-        'β2 Beta Hard BP: 60 -> 5',
-        'β2 Beta Hard Score: 500 → 900 (75.00%)',
+        'β2 Beta Hard BP 60 → 5',
+        'β2 Beta Hard Score 500 → 900 75.00%',
     ]);
 });
 
@@ -44,12 +44,12 @@ test('BPのみ・スコアのみの更新はそれぞれの見出しに分かれ
 
     const june11 = daySection(page, '2026/06/11');
     expect(await texts(june11.locator('h3'))).toEqual(['BP更新のみ']);
-    expect(await texts(june11.locator('li.title-item'))).toEqual(['α2 Alpha Two BP: 50 -> 40']);
+    expect(await texts(june11.locator('li.title-item'))).toEqual(['α2 Alpha Two BP 50 → 40']);
 
     // 複数の難易度表に載っている曲は、レベル表記が「/」で連結される
     const june12 = daySection(page, '2026/06/12');
     expect(await texts(june12.locator('h3'))).toEqual(['スコア更新']);
-    expect(await texts(june12.locator('li.title-item'))).toEqual(['α1/β10 Shared Song Score: 2000 → 2100 (70.00%)']);
+    expect(await texts(june12.locator('li.title-item'))).toEqual(['α1/β10 Shared Song Score 2,000 → 2,100 70.00%']);
 });
 
 test('変化のない記録と、難易度表に無い譜面は表示されない', async ({ page }) => {
@@ -68,9 +68,9 @@ test('日付切り替え時刻を4時にすると、深夜のプレイが前日�
     const june10 = daySection(page, '2026/06/10');
     expect(await texts(june10.locator('h3'))).toEqual(['新規Hard', 'BP更新のみ', 'スコア更新']);
     expect(await texts(june10.locator('li.title-item'))).toEqual([
-        'α1 Alpha One BP: Not Played -> 20',
-        'α2 Alpha Two BP: 50 -> 40',
-        'α1 Alpha One Score: 0 → 1600 (80.00%)',
+        'α1 Alpha One BP Not Played → 20',
+        'α2 Alpha Two BP 50 → 40',
+        'α1 Alpha One Score 0 → 1,600 80.00%',
     ]);
     await expect(page.locator('#results-area .date-section')).toHaveCount(EXPECTED.historyDays - 1);
 });

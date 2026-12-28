@@ -1,7 +1,9 @@
 // --- 更新履歴の曲名検索と、曲ごとの履歴表示 ---
 
 import { t } from './i18n.js';
-import { CLEAR_STATUS, INITIAL_CLEAR, BP_NOT_PLAYED } from './constants.js';
+import { INITIAL_CLEAR, BP_NOT_PLAYED } from './constants.js';
+import { formatNumber, formatPercent } from './utils/number_format.js';
+import { createLampLabel } from './utils/lamp_label.js';
 
 // 入力のたびに絞り込むと重いので、入力が止まってから反映するまでの待ち時間（ミリ秒）
 const SEARCH_DEBOUNCE_MS = 150;
@@ -68,7 +70,7 @@ function initializeSearch(content, pagination) {
         }
 
         pagination.setItems(matchedSections);
-        countLabel.textContent = query ? t('search.matches', { count: matchedTitles.size }) : '';
+        countLabel.textContent = query ? t('search.matches', { count: formatNumber(matchedTitles.size) }) : '';
         emptyMessage.hidden = matchedSections.length > 0;
     }
 
@@ -117,35 +119,33 @@ function renderHistoryRows(history) {
 
     for (const entry of history) {
         const tr = document.createElement('tr');
-        tr.appendChild(createCell(entry.date));
+        tr.appendChild(createCell(entry.date, 'date-cell'));
 
         // ランプ: その日に更新した場合のみ表示
         const lampCell = createCell(entry.clear === INITIAL_CLEAR ? '-' : '');
         if (entry.clear !== INITIAL_CLEAR) {
-            const chip = document.createElement('span');
-            chip.className = 'lamp-chip';
-            chip.textContent = CLEAR_STATUS[entry.clear]?.name || entry.clear;
-            chip.style.backgroundColor = CLEAR_STATUS[entry.clear]?.color || '';
-            lampCell.appendChild(chip);
+            lampCell.appendChild(createLampLabel(entry.clear));
         }
         tr.appendChild(lampCell);
 
         // BP: 変化があれば「前 → 後」、なければその時点の値
-        const oldBp = entry.old_bp === BP_NOT_PLAYED ? 'Not Played' : entry.old_bp;
-        tr.appendChild(createCell(entry.old_bp === entry.new_bp ? String(entry.new_bp) : `${oldBp} → ${entry.new_bp}`));
+        const oldBp = entry.old_bp === BP_NOT_PLAYED ? 'Not Played' : formatNumber(entry.old_bp);
+        const newBp = formatNumber(entry.new_bp);
+        tr.appendChild(createCell(entry.old_bp === entry.new_bp ? newBp : `${oldBp} → ${newBp}`, 'numeric-cell'));
 
-        // スコア: 伸びた場合のみ「前 → 後 (レート)」
-        const scoreText = entry.new_score > entry.old_score
-            ? `${entry.old_score} → ${entry.new_score}` + (entry.score_rate ? ` (${entry.score_rate}%)` : '')
-            : '-';
-        tr.appendChild(createCell(scoreText));
+        // スコア・スコアレート: 伸びた場合のみ
+        tr.appendChild(createCell(entry.new_score > entry.old_score
+            ? `${formatNumber(entry.old_score)} → ${formatNumber(entry.new_score)}`
+            : '-', 'numeric-cell'));
+        tr.appendChild(createCell(entry.score_rate ? formatPercent(entry.score_rate) : '-', 'numeric-cell'));
 
         tbody.appendChild(tr);
     }
 }
 
-function createCell(text) {
+function createCell(text, className = '') {
     const td = document.createElement('td');
+    td.className = className;
     td.textContent = text;
     return td;
 }

@@ -1,6 +1,7 @@
 // ページネーション機能
 import { logger } from './utils/logger.js';
 import { t } from './i18n.js';
+import { formatNumber } from './utils/number_format.js';
 
 /**
  * 更新履歴（[data-page-item] の要素）のページネーションを初期化する
@@ -32,7 +33,11 @@ export function initializePagination() {
         });
 
         // ページ情報更新
-        const pageInfo = t('pagination.info', { start: totalItems === 0 ? 0 : startIndex + 1, end: Math.min(endIndex, totalItems), total: totalItems });
+        const pageInfo = t('pagination.info', {
+            start: formatNumber(totalItems === 0 ? 0 : startIndex + 1),
+            end: formatNumber(Math.min(endIndex, totalItems)),
+            total: formatNumber(totalItems),
+        });
         const pageInfoElement = document.getElementById('results-page-info');
         if (pageInfoElement) {
             pageInfoElement.textContent = pageInfo;

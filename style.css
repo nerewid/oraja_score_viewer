@@ -1,342 +1,728 @@
 /* ============================================
-   CSS Variables - Design System
+   デザインの決まり
+   - 色は意味があるときだけ使う: 青 = 操作できるもの・選択中 / 緑・赤 = 成功・失敗 /
+     ランプの色 = クリア状態（js/constants.js）/ ヒートマップの濃淡 = 量。それ以外は無彩色
+   - 塗りつぶしのボタン（.btn-primary）は1画面に1つだけ
+   - 枠線は入れ子にしない。区切りは横線1本か余白で示す
+   - 全ページ・全要素の幅は --page-width に揃える
+   - 書体は1つだけ使う。M PLUS 1 は数字の幅が等しいので、等幅フォントに変えなくても桁が揃う
    ============================================ */
 :root {
-    /* Color Palette - Cyber/Neon Theme */
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-tertiary: #1a1a24;
-    --bg-card: #16161f;
+    /* スクロールバーやラジオボタンなど、ブラウザ標準の部品も暗い配色にする */
+    color-scheme: dark;
 
-    /* Text Colors */
-    --text-primary: #e8e8ed;
-    --text-secondary: #a0a0b0;
-    --text-muted: #6a6a7a;
+    /* 無彩色 */
+    --bg: #101114;
+    --surface: #1b1d22;
+    --surface-hover: #262930;
+    --line: #30333b;
+    --line-strong: #565b66;
+    --text: #e8e8ec;
+    --text-sub: #a5a8b2;
 
-    /* Accent Colors - Neon Cyan/Blue */
-    --accent-primary: #00d4ff;
-    --accent-secondary: #0099cc;
-    --accent-glow: rgba(0, 212, 255, 0.3);
+    /* 意味を持つ色 */
+    --accent: #6ea8fe;
+    --success: #4cc38a;
+    --error: #ff7a7a;
 
-    /* Status Colors - Game-inspired */
-    --color-success: #00ff88;
-    --color-warning: #ffaa00;
-    --color-error: #ff3366;
+    /* 行のハイライト（一覧・表で共通） */
+    --row-hover: #20232a;
 
-    /* Typography */
     --font-main: 'M PLUS 1', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
-    --font-mono: 'JetBrains Mono', 'Source Code Pro', monospace;
 
-    /* Spacing */
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
     --space-md: 1rem;
     --space-lg: 1.5rem;
     --space-xl: 2rem;
-    --space-2xl: 3rem;
 
-    /* Border Radius */
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius: 4px;
 
-    /* Transitions */
-    --transition-fast: 150ms ease;
-    --transition-base: 250ms ease;
-    --transition-slow: 400ms ease;
+    /* ヒートマップ13ヶ月ぶんの実寸（74px × 13 − 4px）。全要素をこの幅に揃える */
+    --page-width: 958px;
+    --page-padding: 2rem;
+    /* アップロード画面のボタン・選択欄の幅 */
+    --control-width: 22rem;
+    --control-height: 2.5rem;
+    /* 難易度表の見出し行の高さ。レベル行を固定する位置に使う */
+    --table-head-height: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --page-padding: 1rem;
+        --control-width: 100%;
+    }
 }
 
 /* ============================================
-   Base Styles
+   Base
    ============================================ */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
+/* display を指定した要素でも hidden 属性を効かせる */
+[hidden],
+.hidden {
+    display: none !important;
+}
+
 body {
-    font-family: var(--font-main);
-    font-weight: 400;
-    line-height: 1.7;
-    margin: 0;
-    padding: var(--space-xl);
-    background-color: var(--bg-primary);
-    /* グリッドパターン + グラデーションで深みを追加 */
-    background-image:
-        radial-gradient(ellipse at 20% 0%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 100%, rgba(0, 153, 204, 0.06) 0%, transparent 50%),
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 60px,
-            rgba(0, 212, 255, 0.02) 60px,
-            rgba(0, 212, 255, 0.02) 61px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 60px,
-            rgba(0, 212, 255, 0.02) 60px,
-            rgba(0, 212, 255, 0.02) 61px
-        );
-    background-attachment: fixed;
-    color: var(--text-primary);
+    max-width: calc(var(--page-width) + 2 * var(--page-padding));
     min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    margin: 0 auto;
+    padding: var(--page-padding);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    /* 代替フォントで表示されたときも数字の幅を揃える */
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
 }
 
-/* メインコンテンツの最大幅とセンタリング */
-body > h1,
-body > #upload-area,
-body > .tab,
-body > .tabcontent {
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
+h1, h2, h3, h4, p {
+    margin: 0;
 }
 
-/* ============================================
-   Upload Area - カード化
-   ============================================ */
-#upload-area {
-    background: linear-gradient(
-        135deg,
-        rgba(22, 22, 31, 0.95) 0%,
-        rgba(18, 18, 26, 0.98) 100%
-    );
-    border: 1px solid rgba(0, 212, 255, 0.15);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    margin-bottom: var(--space-xl);
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.4),
-        0 0 60px rgba(0, 212, 255, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    position: relative;
-    overflow: hidden;
-}
-
-/* カード上部のアクセントライン */
-#upload-area::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--accent-primary) 20%,
-        var(--accent-primary) 80%,
-        transparent
-    );
-    opacity: 0.7;
-}
-
-#upload-area h3 {
-    color: var(--text-primary);
-    font-weight: 500;
-}
-
-#upload-area hr {
-    border: none;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0, 212, 255, 0.3) 50%,
-        transparent
-    );
-    margin: var(--space-lg) 0;
-}
-
-/* ============================================
-   Typography
-   ============================================ */
 h1, h2, h3, h4 {
     font-weight: 700;
-    line-height: 1.3;
-    margin-top: 0;
-    letter-spacing: -0.02em;
+    line-height: 1.4;
 }
 
 h1 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-lg);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    /* グラデーションテキスト */
-    background: linear-gradient(
-        135deg,
-        var(--accent-primary) 0%,
-        #00ff88 50%,
-        var(--accent-primary) 100%
-    );
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    /* グロー効果 */
-    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.4));
-    /* アニメーション */
-    animation: titleGlow 8s ease-in-out infinite;
-}
-
-@keyframes titleGlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    font-size: 1.5rem;
 }
 
 h2 {
-    font-size: 1.5rem;
-    margin-bottom: var(--space-md);
-    color: var(--text-primary);
+    font-size: 1.25rem;
 }
 
-h3 {
-    font-size: 1.125rem;
-    margin-bottom: var(--space-sm);
-    color: var(--text-secondary);
-    font-weight: 500;
+h3, h4 {
+    font-size: 1rem;
 }
 
-/* Monospace for numbers and codes */
-code, pre {
-    font-family: var(--font-mono);
-}
-
-/* Links */
 a {
-    color: var(--accent-primary);
+    color: var(--accent);
     text-decoration: none;
-    transition: color var(--transition-fast), text-shadow var(--transition-fast);
 }
 
 a:hover {
-    color: var(--text-primary);
-    text-shadow: 0 0 10px var(--accent-glow);
-}
-
-/* ============================================
-   Score Log Sections
-   ============================================ */
-.date-section {
-    margin-bottom: var(--space-lg);
-    border-bottom: 1px solid var(--bg-tertiary);
-    padding-bottom: var(--space-md);
-}
-
-.title-list {
-    list-style: none;
-    padding-left: 0;
-    margin: 0;
-}
-
-.title-item {
-    margin-bottom: var(--space-xs);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-xs) 0;
-}
-
-.bp-list {
-    list-style: none;
-    padding-left: var(--space-lg);
-    font-size: 0.9em;
-    color: var(--text-muted);
-    margin-left: auto;
-}
-
-/* 見出しグループ（新規ランプ / BP更新のみ / スコア更新） */
-.update-group-title {
-    background-color: rgba(240, 240, 240, 0.15);
-    padding: 5px 10px;
-    border-radius: 4px;
-}
-
-/* 検索で該当しない曲・グループは隠す（display 指定が hidden 属性より優先されるため明示する） */
-.title-item[hidden],
-.update-group[hidden] {
-    display: none;
-}
-
-/* 曲名: クリックするとその曲の更新履歴を開く。見た目は通常のテキストのまま */
-.song-title-link {
-    background: none;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.song-title-link:hover,
-.song-title-link:focus-visible {
-    color: var(--accent-primary);
     text-decoration: underline;
 }
 
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 /* ============================================
-   Score Log: Search & Song History
+   Header（タイトルと言語切り替え）
    ============================================ */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.lang-switcher {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.page-nav {
+    margin-bottom: var(--space-lg);
+}
+
+/* 選択中を示す切り替えボタン（言語・タブ・ページ番号）。選択中は青文字と下線 */
+.lang-btn,
+.tab button,
+.pagination-controls button {
+    min-width: var(--control-height);
+    height: var(--control-height);
+    padding: 0 var(--space-sm);
+    font-family: var(--font-main);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-sub);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+.lang-btn:hover,
+.tab button:hover,
+.pagination-controls button:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--surface-hover);
+}
+
+.lang-btn.active,
+.tab button.active,
+.pagination-controls button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.pagination-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-height);
+    padding: var(--space-xs) var(--space-md);
+    font-family: var(--font-main);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* その画面でいちばん重要な操作。1画面に1つだけ使う */
+.btn-primary {
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #8dbbff;
+    border-color: #8dbbff;
+}
+
+/* ============================================
+   Form Elements
+   ============================================ */
+select,
+.song-search {
+    height: var(--control-height);
+    padding: 0 var(--space-md);
+    font-family: var(--font-main);
+    font-size: 0.875rem;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+}
+
+select {
+    max-width: 100%;
+    padding-right: 2rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    /* カスタム矢印 */
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a5a8b2' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+select:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+}
+
+select:disabled {
+    color: var(--text-sub);
+    cursor: default;
+}
+
+.song-search::placeholder {
+    color: var(--text-sub);
+}
+
+input[type="radio"] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.radio-group {
+    display: flex;
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.875rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ============================================
+   Upload Area
+   ============================================ */
+#upload-area,
+#folder-picker-section,
+#manual-upload-bmz {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+#upload-area {
+    gap: var(--space-lg);
+}
+
+.description {
+    color: var(--text-sub);
+}
+
+/* ボタン・選択欄を左端と幅で揃え、結果や補足はその右に並べる */
+.control-row {
+    display: grid;
+    grid-template-columns: var(--control-width) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-xs) var(--space-md);
+}
+
+.control-row > label {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: 0.875rem;
+}
+
+.control-row > .btn,
+.control-row > select {
+    width: 100%;
+}
+
+#folder-restore-btn {
+    width: var(--control-width);
+}
+
+.message,
+.hint {
+    font-size: 0.875rem;
+    color: var(--text-sub);
+}
+
+/* 空のときは前の要素との間隔を詰める */
+#message-bmz:empty {
+    margin-top: calc(-1 * var(--space-md));
+}
+
+.message-success {
+    color: var(--success);
+}
+
+.message-error {
+    color: var(--error);
+}
+
+/* ホバーで説明（title）が出ることを点線で示す */
+.day-boundary-label {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+#manual-upload > summary {
+    width: fit-content;
+    color: var(--accent);
+    cursor: pointer;
+    user-select: none;
+}
+
+.manual-upload-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+#manual-upload-bmz {
+    margin-top: var(--space-sm);
+}
+
+.page-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-lg);
+    font-size: 0.875rem;
+    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+    .control-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================
+   Loading / Error
+   ============================================ */
+.loading-container {
+    padding: var(--space-lg) 0;
+    text-align: center;
+    color: var(--text-sub);
+}
+
+.loading-spinner {
+    width: 2rem;
+    height: 2rem;
+    margin: 0 auto var(--space-md);
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-progress-bar {
+    height: 4px;
+    margin-top: var(--space-md);
+    background: var(--line);
+}
+
+.loading-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--accent);
+    transition: width 250ms ease;
+}
+
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-left: var(--space-md);
+    border-left: 3px solid var(--error);
+}
+
+.error-container h3 {
+    color: var(--error);
+}
+
+.error-container details {
+    width: 100%;
+}
+
+.error-container summary {
+    cursor: pointer;
+}
+
+.error-container pre {
+    margin: var(--space-sm) 0 0;
+    font-size: 0.8125rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-sub);
+}
+
+/* ============================================
+   Tabs
+   ============================================ */
+.tab {
+    display: none; /* データ処理が終わるまで非表示 */
+    border-bottom: 1px solid var(--line);
+}
+
+.tab button {
+    flex: 1;
+    margin-bottom: -1px;
+    font-size: 1rem;
+}
+
+.tabcontent {
+    display: none;
+    padding-top: var(--space-lg);
+}
+
+/* ============================================
+   Heatmap
+   ============================================ */
+.heatmap-section {
+    margin-bottom: var(--space-xl);
+}
+
+/* 見出し行: ラベル / 合計値 / 期間 / 月別トグル */
+.heatmap-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+.heatmap-head-sub {
+    font-size: 0.875rem;
+    color: var(--text-sub);
+}
+
+.heatmap-monthly-toggle {
+    margin-left: auto;
+}
+
+/* 画面が狭いときはページではなくヒートマップだけを横スクロールさせる。
+   padding はホバー時の枠が切れないための余白（負の margin で位置は変えない） */
+.heatmap-scroll {
+    margin: 0 -2px;
+    padding: 2px;
+    overflow-x: auto;
+}
+
+/* 記録の無い日は無彩色、ある日は量が多いほど明るい（色は js/constants.js の HEATMAP_CONFIG） */
+.ch-subdomain-bg {
+    fill: var(--surface-hover);
+    rx: 2px;
+    ry: 2px;
+}
+
+.ch-subdomain-bg.highlight {
+    stroke: var(--text-sub);
+}
+
+.ch-subdomain-bg:hover {
+    stroke: var(--text);
+}
+
+.ch-domain-text {
+    fill: var(--text-sub);
+    font-size: 11px;
+}
+
+#ch-tooltip {
+    font-family: var(--font-main);
+    color: var(--text);
+    background: var(--surface-hover);
+    border-radius: var(--radius);
+}
+
+/* 月別グラフ（列幅は JS がヒートマップの月カラムに合わせて指定する） */
+.heatmap-monthly {
+    width: var(--page-width);
+    margin-top: var(--space-sm);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--text-sub);
+}
+
+.heatmap-bars,
+.heatmap-days {
+    display: grid;
+}
+
+.heatmap-bars {
+    height: 72px;
+    border-bottom: 1px solid var(--line);
+}
+
+.heatmap-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.heatmap-bar b {
+    font-weight: 400;
+    color: var(--text);
+}
+
+.heatmap-bar i {
+    display: block;
+    opacity: 0.7;
+}
+
+.heatmap-days {
+    margin-top: var(--space-xs);
+}
+
+/* ============================================
+   Score Log Viewer
+   ============================================ */
+#results-area {
+    contain: layout style;
+}
+
 .score-log-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-lg);
 }
 
-.song-search-box {
+.score-log-tools {
     display: flex;
     align-items: center;
     gap: var(--space-md);
 }
 
 .song-search {
-    font-family: var(--font-main);
-    font-size: 0.95rem;
     width: 16rem;
-    max-width: 100%;
-    padding: var(--space-sm) var(--space-md);
-    color: var(--text-primary);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--text-muted);
-    border-radius: var(--radius-md);
-}
-
-.song-search::placeholder {
-    color: var(--text-muted);
-}
-
-.song-search:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px var(--accent-glow);
+    min-width: 0;
 }
 
 .song-search-count,
 .song-search-empty {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    font-size: 0.875rem;
+    color: var(--text-sub);
+}
+
+/* 検索していないときは、空の件数欄ぶんの間隔を詰める */
+.song-search-count:empty {
+    margin-right: calc(-1 * var(--space-md));
 }
 
 .song-search-empty {
     padding: var(--space-lg) 0;
 }
 
+/* 行のハイライトを左右に 8px はみ出させるため、描画範囲（content-visibility で切り取られる）を広げておく */
+.date-section {
+    margin: 0 calc(-1 * var(--space-sm)) var(--space-xl);
+    padding: 0 var(--space-sm);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+}
+
+.date-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 1.125rem;
+}
+
+.date-title-notes {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-sub);
+}
+
+/* 見出しグループ（新規ランプ / BP更新のみ / スコア更新）。新規ランプは下線がそのランプの色になる */
+.update-group-title {
+    margin-top: var(--space-md);
+    padding-bottom: var(--space-xs);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-bottom: 2px solid var(--line);
+}
+
+.title-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 列: 曲名 / 種別 / 前の値 → / 後の値 / スコアレート。列幅を固定し、行をまたいで数値を揃える */
+.title-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3rem 7rem 4rem 5rem;
+    align-items: baseline;
+    column-gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+    font-size: 0.875rem;
+}
+
+.title-item:hover {
+    background: var(--row-hover);
+    box-shadow: calc(-1 * var(--space-sm)) 0 0 var(--row-hover), var(--space-sm) 0 0 var(--row-hover);
+}
+
+.title-item > span {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.title-item > .diff-label,
+.title-item > .diff-old {
+    color: var(--text-sub);
+}
+
+.title-item > .diff-label {
+    text-align: left;
+}
+
+/* 曲名: クリックするとその曲の更新履歴を開く。見た目は通常のテキストのまま */
+.song-title-link {
+    justify-self: start;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.song-title-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .score-log-tools {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .song-search {
+        flex: 1;
+    }
+
+    /* 曲名を1行目、数値を2行目に置く */
+    .title-item {
+        grid-template-columns: minmax(0, 1fr) 7rem 4rem 5rem;
+    }
+
+    .title-item > .song-title-link {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================
+   曲ごとの更新履歴（ダイアログ）
+   ============================================ */
 .song-history-dialog {
-    width: min(42rem, calc(100vw - 2rem));
+    width: min(var(--page-width), calc(100vw - 2 * var(--page-padding)));
     max-height: min(80vh, 40rem);
     padding: 0;
-    color: var(--text-primary);
-    background: var(--bg-card);
-    border: 1px solid var(--accent-secondary);
-    border-radius: var(--radius-md);
+    color: var(--text);
+    background: var(--surface);
+    border: none;
+    border-radius: var(--radius);
 }
 
 /* 開いているときだけ縦並びのレイアウトにする（閉じている dialog を display で表示してしまわないため） */
@@ -346,7 +732,7 @@ a:hover {
 }
 
 .song-history-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.7);
 }
 
 .song-history-head {
@@ -355,613 +741,235 @@ a:hover {
     justify-content: space-between;
     gap: var(--space-md);
     padding: var(--space-md) var(--space-lg);
-    border-bottom: 1px solid var(--bg-tertiary);
 }
 
 .song-history-head h3 {
-    margin: 0;
     overflow-wrap: anywhere;
 }
 
 .song-history-head .btn {
-    margin: 0;
     flex-shrink: 0;
 }
 
 .song-history-body {
-    overflow-y: auto;
-    padding: var(--space-sm) var(--space-lg) var(--space-lg);
+    padding: 0 var(--space-lg) var(--space-lg);
+    overflow: auto;
 }
 
-.song-history-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-}
-
-.song-history-table th,
-.song-history-table td {
-    padding: var(--space-sm);
-    text-align: left;
-    border-bottom: 1px solid var(--bg-tertiary);
-    white-space: nowrap;
-}
-
-.song-history-table th {
-    position: sticky;
-    top: 0;
-    color: var(--text-secondary);
-    background: var(--bg-card);
-    font-weight: 500;
-}
-
-.song-history-table td {
-    font-family: var(--font-mono);
-}
-
-.lamp-chip {
-    display: inline-block;
-    padding: 1px var(--space-sm);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-main);
-    color: var(--text-primary);
+.song-history-dialog .data-table {
+    --table-bg: var(--surface);
+    --row-hover: var(--surface-hover);
 }
 
 /* ============================================
-   Heatmap Enhancements
+   Lamp Viewer
    ============================================ */
-.ch-container {
-    margin: var(--space-md) 0;
-}
-
-/* ヒートマップセルのホバー効果強化 */
-.ch-subdomain-bg {
-    transition: all var(--transition-fast);
-    rx: 2;
-    ry: 2;
-}
-
-.ch-subdomain-bg:hover {
-    stroke: var(--accent-primary) !important;
-    stroke-width: 2px !important;
-    filter: brightness(1.2);
-}
-
-/* ツールチップのスタイル */
-#ch-tooltip {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--accent-primary) !important;
-    border-radius: var(--radius-md) !important;
-    color: var(--text-primary) !important;
-    font-family: var(--font-main) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
-}
-
-/* 月ラベルのスタイル */
-.ch-domain-text {
-    fill: var(--text-secondary) !important;
-    font-family: var(--font-mono) !important;
-    font-size: 11px !important;
-}
-
-/* ============================================
-   Heatmap Summary & Monthly Chart
-   ============================================ */
-/* 見出し行: ラベル / 合計値 / 期間 / 月別トグル */
-.heatmap-head {
+.lamp-controls {
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: var(--space-sm) 0.7rem;
-    position: relative;
-    padding-left: 0.7rem;
-    margin: var(--space-lg) 0 var(--space-sm);
-    line-height: 1.4;
-}
-
-/* 左端のアクセントバーでセクションの始まりを示す */
-.heatmap-head::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.18em;
-    bottom: 0.18em;
-    width: 3px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent-primary), var(--color-success));
-}
-
-.heatmap-head-label {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.heatmap-head-total {
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--accent-primary);
-}
-
-.heatmap-head-unit {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    margin-left: 0.2em;
-}
-
-.heatmap-head-sub {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-/* 月別グラフの開閉ボタン */
-.heatmap-monthly-toggle {
-    margin-left: auto;
-    padding: 0.22rem 0.85rem;
-    font-family: var(--font-main);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--text-secondary);
-    background: transparent;
-    border: 1px solid rgba(0, 212, 255, 0.22);
-    border-radius: 999px;
-    box-shadow: none;
-    cursor: pointer;
-    transition: color var(--transition-base), border-color var(--transition-base),
-                background var(--transition-base), box-shadow var(--transition-base);
-}
-
-.heatmap-monthly-toggle:hover {
-    color: var(--accent-primary);
-    border-color: rgba(0, 212, 255, 0.55);
-    background: transparent;
-    box-shadow: 0 0 12px rgba(0, 212, 255, 0.18);
-    transform: none;
-}
-
-.heatmap-monthly-toggle[aria-expanded="true"] {
-    color: var(--accent-primary);
-    border-color: rgba(0, 212, 255, 0.45);
-    background: rgba(0, 212, 255, 0.06);
-}
-
-/* 月別グラフ本体（列幅はJSがヒートマップの月カラムに合わせて指定する） */
-.heatmap-monthly {
-    animation: heatmapMonthlyIn var(--transition-base) ease;
-}
-
-.heatmap-chart {
-    position: relative;
-    margin-top: var(--space-sm);
-    padding-bottom: 0.3rem;
-}
-
-/* 棒の足元をつなぐベースライン */
-.heatmap-chart::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.3rem;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.07);
-}
-
-.heatmap-bars {
-    display: grid;
-    align-items: end;
-    height: 64px;
-    position: relative;
-    z-index: 1;
-}
-
-.heatmap-bar {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
     align-items: center;
-    gap: 0.2rem;
-    height: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-md);
 }
 
-.heatmap-bar b {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+.lamp-controls select {
+    width: var(--control-width);
+}
+
+/* ランプ名と色見本（凡例・曲ごとの履歴で共通） */
+.lamp-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
     white-space: nowrap;
-    color: var(--text-secondary);
 }
 
-.heatmap-bar i {
-    display: block;
-    width: 76%;
-    border-radius: 1px;
-    border-top: 1px solid;
+.lamp-swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+    /* 黒に近い色（NoPlay / No Chart）が背景に溶けないようにする */
+    box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
-/* 月別のプレー日数 */
-.heatmap-days {
-    display: grid;
-    margin-top: 0.25rem;
-}
-
-.heatmap-days span {
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 0.63rem;
-    color: var(--text-muted);
-}
-
-/* 打鍵数は緑、更新数は紫でヒートマップの配色に揃える */
-.heatmap-monthly-notes .heatmap-bar i {
-    background: linear-gradient(180deg, rgba(0, 255, 136, 0.5), rgba(0, 153, 204, 0.08));
-    border-top-color: rgba(0, 255, 136, 0.85);
-}
-
-.heatmap-monthly-progress .heatmap-bar i {
-    background: linear-gradient(180deg, rgba(167, 120, 255, 0.5), rgba(120, 80, 220, 0.08));
-    border-top-color: rgba(185, 140, 255, 0.85);
-}
-
-@keyframes heatmapMonthlyIn {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .heatmap-monthly {
-        animation: none;
-    }
-}
-
-/* ============================================
-   Lamp Legend
-   ============================================ */
 .lamp-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm) var(--space-md);
-    padding: var(--space-md);
-    background: var(--bg-secondary);
-    border-radius: var(--radius-md);
-    margin-bottom: var(--space-md);
-    border: 1px solid var(--border-color);
+    gap: var(--space-xs) 0.75rem;
+    margin-bottom: var(--space-lg);
+    font-size: 0.8125rem;
+    color: var(--text-sub);
 }
 
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+/* ラベル列の幅は、全レベルのうち最も長いものに揃える */
+#lamp-graph-area {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin-bottom: var(--space-xl);
 }
 
-.legend-color {
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+#lamp-graph-area > p {
+    grid-column: 1 / -1;
 }
 
-/* ============================================
-   Lamp Graph
-   ============================================ */
 .level-item {
-    display: flex;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: center;
-    margin-bottom: var(--space-xs);
+    column-gap: var(--space-md);
+    padding: 2px 0;
 }
 
-.level-item > div:first-child {
-    min-width: 100px;
-    font-weight: 600;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    margin-right: var(--space-sm);
-    text-align: left;
-    color: var(--text-secondary);
+.level-item:hover {
+    background: var(--row-hover);
+    box-shadow: calc(-1 * var(--space-sm)) 0 0 var(--row-hover), var(--space-sm) 0 0 var(--row-hover);
+}
+
+.level-label {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: 0.875rem;
     white-space: nowrap;
 }
 
-.level-item > div.lamp-graph-bar {
-    flex-grow: 1;
-    height: 24px;
-    border: 1px solid var(--bg-tertiary);
-    border-radius: var(--radius-sm);
-    position: relative;
-    cursor: pointer;
-    display: flex;
-    overflow: hidden;
-    background: var(--bg-secondary);
+.level-count {
+    color: var(--text-sub);
 }
 
+.lamp-graph-bar {
+    position: relative;
+    height: 1.5rem;
+    background: var(--surface);
+}
+
+/* 曲数は中央に置く。幅が足りないときは、桁が欠けて別の数に見えないよう折り返して隠す */
 .lamp-graph-segment {
     position: absolute;
-    height: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    font-size: 0.7em;
-    font-weight: 600;
-    color: white;
-    transition:
-        filter var(--transition-fast),
-        transform var(--transition-fast),
-        box-shadow var(--transition-fast);
+    height: 100%;
+    overflow: hidden;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+.lamp-graph-segment::before {
+    content: '';
+    height: 100%;
 }
 
 .lamp-graph-segment:hover {
-    filter: brightness(1.3);
-    transform: scaleY(1.15);
-    z-index: 10;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    filter: brightness(1.25);
 }
 
-.lamp-graph-segment span {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 0.7em;
-    font-weight: 600;
-    font-family: var(--font-mono);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+#song-list-area h3 {
+    margin-bottom: var(--space-sm);
 }
 
 /* ============================================
-   Horizontal Container
+   Data Table（曲リスト / 曲ごとの履歴 / 難易度表で共通）
    ============================================ */
-.horizontal-container {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
-}
-
-.horizontal-container > * {
-    margin-right: 0;
-}
-
-/* ============================================
-   Tabs
-   ============================================ */
-.tab {
-    display: none; /* 初期状態で非表示 */
-    overflow: hidden;
-    background: var(--bg-secondary);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    border: 1px solid var(--bg-tertiary);
-    border-bottom: none;
-}
-
-.tab button {
-    background: transparent;
-    float: left;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    padding: var(--space-md) var(--space-lg);
-    font-family: var(--font-main);
-    font-weight: 500;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    transition:
-        color var(--transition-fast),
-        background var(--transition-base),
-        box-shadow var(--transition-base);
-    width: 50%;
-    position: relative;
-}
-
-.tab button::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background: var(--accent-primary);
-    transition: width var(--transition-base);
-    box-shadow: 0 0 10px var(--accent-primary);
-}
-
-.tab button:hover {
-    color: var(--text-primary);
-    background: rgba(0, 212, 255, 0.05);
-}
-
-.tab button.active {
-    color: var(--accent-primary);
-    /* 上部から下へのグラデーション背景 */
-    background: linear-gradient(
-        180deg,
-        rgba(0, 212, 255, 0.12) 0%,
-        rgba(0, 212, 255, 0.03) 50%,
-        transparent 100%
-    );
-    /* 上部にグロー効果 */
-    box-shadow:
-        inset 0 1px 0 rgba(0, 212, 255, 0.3),
-        0 -4px 20px rgba(0, 212, 255, 0.15);
-}
-
-.tab button.active::after {
-    width: 80%;
-}
-
-.tabcontent {
-    display: none;
-    padding: var(--space-lg);
-    background: var(--bg-card);
-    border: 1px solid var(--bg-tertiary);
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-}
-
-/* ユーティリティクラス */
-.hidden {
-    display: none !important;
-}
-
-.default-cursor {
-    cursor: default;
-}
-
-/* ============================================
-   Messages
-   ============================================ */
-.message-success {
-    color: var(--color-success);
-}
-
-.message-error {
-    color: var(--color-error);
-}
-
-/* ============================================
-   Level Label & Song List
-   ============================================ */
-.level-label {
-    font-weight: 600;
-    width: 90px;
-    margin-right: var(--space-sm);
-    font-size: 0.85rem;
-    font-family: var(--font-mono);
-    color: var(--text-secondary);
-}
-
-.song-list {
-    list-style-type: none;
-    padding-left: 0;
-    margin: 0;
-}
-
-.song-list li {
-    padding: var(--space-xs) 0;
-    border-bottom: 1px solid var(--bg-tertiary);
-}
-
-.song-list li:last-child {
-    border-bottom: none;
-}
-
-.song-list a {
-    color: var(--text-primary);
-    transition: color var(--transition-fast);
-}
-
-.song-list a:hover {
-    color: var(--accent-primary);
-}
-
-/* ============================================
-   Song List Table (Lamp Viewer)
-   ============================================ */
-.song-list-table {
+.data-table {
+    --table-bg: var(--bg);
     width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9em;
-    margin-top: var(--space-sm);
+    font-size: 0.875rem;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
-.song-list-table thead th {
-    background: linear-gradient(180deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 212, 255, 0.05) 100%);
-    color: var(--text-secondary);
-    font-weight: 600;
-    padding: var(--space-sm) var(--space-md);
-    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
-    cursor: pointer;
-    user-select: none;
-    white-space: nowrap;
-    transition: color var(--transition-fast), background var(--transition-fast);
+.data-table th,
+.data-table td {
+    padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    text-align: left;
+    vertical-align: baseline;
+}
+
+/* 右端の列は幅の端にぴったり揃える */
+.data-table tr > :last-child {
+    padding-right: 0;
+}
+
+.data-table thead th {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 2;
+    height: var(--table-head-height);
+    padding-top: 0;
+    padding-bottom: 0;
+    vertical-align: middle;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text-sub);
+    background: var(--table-bg);
+    border-bottom: 1px solid var(--line);
 }
 
-.song-list-table thead th:hover {
-    background: rgba(0, 212, 255, 0.15);
-    color: var(--text-primary);
+/* 行のハイライト。文字の位置を変えずに左右へ 8px はみ出させる */
+.data-table tbody tr:not(.level-header):hover > td {
+    background: var(--row-hover);
 }
 
-.song-list-table thead th.sort-active {
-    color: var(--accent-primary);
+.data-table tbody tr:not(.level-header):hover > td:first-child {
+    box-shadow: calc(-1 * var(--space-sm)) 0 0 var(--row-hover);
 }
 
-.song-list-table thead th .sort-indicator {
-    font-size: 0.75em;
-    margin-left: var(--space-xs);
+.data-table tbody tr:not(.level-header):hover > td:last-child {
+    box-shadow: var(--space-sm) 0 0 var(--row-hover);
 }
 
-.song-list-table tbody td {
-    padding: var(--space-xs) var(--space-md);
-    border-bottom: 1px solid var(--bg-tertiary);
-    color: var(--text-primary);
+.data-table .title-cell,
+.data-table .artist-cell {
+    overflow-wrap: anywhere;
 }
 
-.song-list-table tbody tr:hover td {
-    background: rgba(0, 212, 255, 0.05);
-}
-
-.song-list-table .numeric-cell {
+.data-table .numeric-cell {
     text-align: right;
-    font-family: var(--font-mono);
     white-space: nowrap;
 }
 
-.song-list-table .title-cell {
-    word-break: break-word;
+.data-table .date-cell {
+    white-space: nowrap;
 }
 
-.song-list-table .url-cell {
+.data-table .url-cell {
+    width: 6rem;
     text-align: center;
-    width: 80px;
 }
 
-.song-list-table a {
-    color: var(--text-primary);
-    transition: color var(--transition-fast);
+/* 並べ替えできる見出し。数値列は印を左に置き、見出しの右端を数値に揃える */
+.data-table th[data-sort] {
+    cursor: pointer;
+    user-select: none;
 }
 
-.song-list-table a:hover {
-    color: var(--accent-primary);
+.data-table th[data-sort]:hover {
+    color: var(--text);
 }
 
-@media screen and (max-width: 768px) {
-    .song-list-table {
-        font-size: 0.8em;
-    }
-
-    .song-list-table thead th,
-    .song-list-table tbody td {
-        padding: var(--space-xs) var(--space-sm);
-    }
+.data-table th.sort-active {
+    color: var(--accent);
 }
 
-/* ============================================
-   Results Area
-   ============================================ */
-#results-area {
-    contain: layout style;
+.th-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
 }
 
-.date-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 300px;
+.numeric-cell .th-label {
+    flex-direction: row-reverse;
+}
+
+.sort-indicator {
+    font-size: 0.75em;
+}
+
+.sort-indicator:empty {
+    display: none;
 }
 
 /* ============================================
@@ -969,811 +977,82 @@ a:hover {
    ============================================ */
 .pagination-container {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--space-md);
-    margin: var(--space-lg) 0;
-    padding: var(--space-md);
+}
+
+.pagination-controls,
+.pagination-info {
+    display: flex;
+    align-items: center;
 }
 
 .pagination-info {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-}
-
-.pagination-controls {
-    display: flex;
-    gap: var(--space-xs);
-    align-items: center;
-}
-
-.pagination-controls button {
-    padding: var(--space-sm) var(--space-md);
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    border: 1px solid var(--bg-tertiary);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-family: var(--font-main);
-    transition: background var(--transition-fast), border-color var(--transition-fast);
-}
-
-.pagination-controls button:hover:not(:disabled) {
-    background: var(--bg-secondary);
-    border-color: var(--accent-primary);
-}
-
-.pagination-controls button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.pagination-controls button.active {
-    background: var(--accent-primary);
-    color: var(--bg-primary);
-    border-color: var(--accent-primary);
-}
-
-.pagination-controls select {
-    padding: var(--space-sm) var(--space-md);
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    border: 1px solid var(--bg-tertiary);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-family: var(--font-main);
-}
-
-/* ============================================
-   Form Elements (Select, Radio)
-   ============================================ */
-select,
-#difficulty-table-select {
-    padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    border: 1px solid rgba(0, 212, 255, 0.2);
-    border-radius: var(--radius-md);
-    font-family: var(--font-main);
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition:
-        border-color var(--transition-fast),
-        box-shadow var(--transition-base),
-        background var(--transition-fast);
-    /* カスタム矢印 */
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300d4ff' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    padding-right: 32px;
-}
-
-select:hover,
-#difficulty-table-select:hover {
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
-    background-color: rgba(0, 212, 255, 0.05);
-}
-
-select:focus,
-#difficulty-table-select:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow:
-        0 0 0 2px var(--accent-glow),
-        0 0 20px rgba(0, 212, 255, 0.2);
-}
-
-/* ドロップダウンオプションのスタイル */
-select option,
-#difficulty-table-select option {
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    padding: var(--space-sm);
-}
-
-select option:checked,
-#difficulty-table-select option:checked {
-    background: var(--accent-primary);
-    color: var(--bg-primary);
-}
-
-select option:hover,
-#difficulty-table-select option:hover {
-    background: var(--bg-tertiary);
-}
-
-/* Radio buttons */
-input[type="radio"] {
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border: 2px solid var(--text-muted);
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    transition:
-        border-color var(--transition-fast),
-        background var(--transition-fast),
-        box-shadow var(--transition-base);
-    position: relative;
-}
-
-input[type="radio"]:checked {
-    border-color: var(--accent-primary);
-    background: var(--accent-primary);
-    box-shadow:
-        inset 0 0 0 3px var(--bg-primary),
-        0 0 12px rgba(0, 212, 255, 0.5);
-}
-
-input[type="radio"]:hover {
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
-}
-
-input[type="radio"]:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--accent-glow);
-}
-
-/* ラジオボタンのラベルスタイル */
-label:has(input[type="radio"]) {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-sm);
-    transition: background var(--transition-fast);
-}
-
-label:has(input[type="radio"]):hover {
-    background: rgba(0, 212, 255, 0.05);
-}
-
-label:has(input[type="radio"]:checked) {
-    color: var(--accent-primary);
-}
-
-/* ============================================
-   Buttons
-   ============================================ */
-#upload-area button,
-#downloadJson,
-.btn {
-    font-family: var(--font-main);
-    font-weight: 600;
-    font-size: 0.9rem;
-    background: transparent;
-    color: var(--accent-primary);
-    border: 2px solid var(--accent-primary);
-    padding: var(--space-sm) var(--space-lg);
-    margin: var(--space-sm) 0;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition:
-        background var(--transition-base),
-        color var(--transition-base),
-        border-color var(--transition-base),
-        transform var(--transition-fast),
-        box-shadow var(--transition-base);
-}
-
-#upload-area button::before,
-#downloadJson::before,
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(0, 212, 255, 0.15),
-        transparent
-    );
-    transition: left var(--transition-slow);
-}
-
-#upload-area button:hover::before,
-#downloadJson:hover::before,
-.btn:hover::before {
-    left: 100%;
-}
-
-#upload-area .upload-row button {
-    width: 220px;
-    text-align: center;
-}
-
-#upload-area button:hover,
-#downloadJson:hover,
-.btn:hover {
-    background: var(--accent-primary);
-    color: var(--bg-primary);
-    border-color: var(--accent-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px var(--accent-glow);
-}
-
-#upload-area button:active,
-#downloadJson:active,
-.btn:active {
-    transform: translateY(0);
-}
-
-#upload-area button:disabled,
-#downloadJson:disabled,
-.btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
-
-#upload-area button:disabled::before,
-#downloadJson:disabled::before,
-.btn:disabled::before {
-    display: none;
-}
-
-#processData {
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin-top: 1rem;
-}
-
-/* アップロードボタンとメッセージを横並びに */
-.upload-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-}
-
-.upload-row .message {
-    margin: 0;
-    font-size: 0.9em;
-}
-
-/* ============================================
-   Folder Picker（フォルダ選択による自動読み込み）
-   ============================================ */
-#folder-picker-section {
-    margin: var(--space-md) 0;
-    padding: var(--space-md) var(--space-lg);
-    border: 1px solid rgba(0, 212, 255, 0.2);
-    border-radius: var(--radius-md);
-    background: rgba(0, 212, 255, 0.04);
-}
-
-#folder-picker-section p {
-    margin: 0 0 var(--space-sm) 0;
-    color: var(--text-secondary);
-    line-height: 1.6;
-}
-
-/* 復元ボタンとフォルダ選択ボタンを横並びに */
-#folder-restore-btn {
-    margin-right: var(--space-md);
-}
-
-/* 前回フォルダの再読み込みは主導線なので塗りつぶしで強調 */
-#folder-restore-btn:not([hidden]) {
-    background: var(--accent-primary);
-    color: var(--bg-primary);
-}
-
-#folder-player-select-wrap {
-    display: flex;
-    align-items: center;
     gap: var(--space-md);
-    flex-wrap: wrap;
-    margin-top: var(--space-sm);
-}
-
-#folder-player-select-wrap label {
-    color: var(--text-primary);
-    font-weight: 500;
-}
-
-#folder-player-select-hint {
-    color: var(--text-secondary);
-    font-size: 0.85em;
-}
-
-#folder-player-select {
-    font-family: var(--font-main);
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    /* background ショートハンドを使うと汎用 select のカスタム矢印(background-image)が消えるため background-color で指定 */
-    background-color: var(--bg-primary);
-    border: 1px solid var(--accent-primary);
-    border-radius: var(--radius-md);
-    /* 右側はカスタム矢印ぶんの余白を確保 */
-    padding: var(--space-sm) 32px var(--space-sm) var(--space-md);
-    /* 選択肢が空でも潰れないよう最小幅を確保 */
-    min-width: 10em;
-}
-
-#folder-picker-status {
-    margin-top: var(--space-sm);
-    font-size: 0.9em;
-}
-
-/* 手動選択（フォールバック）の details */
-#manual-upload {
-    margin: var(--space-md) 0;
-}
-
-#manual-upload > summary {
-    cursor: pointer;
-    color: var(--accent-primary);
-    font-weight: 500;
-    padding: var(--space-sm) 0;
-    user-select: none;
-}
-
-#manual-upload > summary:hover {
-    color: var(--text-primary);
+    font-size: 0.875rem;
+    color: var(--text-sub);
 }
 
 /* ============================================
-   Error Display
+   難易度表の閲覧ページ
    ============================================ */
-.error-container {
-    background: linear-gradient(135deg, rgba(255, 51, 102, 0.15), rgba(255, 51, 102, 0.05));
-    border: 1px solid var(--color-error);
-    color: var(--text-primary);
-    padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    margin: var(--space-lg) 0;
-    border-left: 4px solid var(--color-error);
-}
-
-.error-container h3 {
-    margin-top: 0;
-    font-size: 1.2rem;
-    color: var(--color-error);
-}
-
-.error-container p {
-    margin: var(--space-sm) 0;
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.error-container details {
-    margin-top: var(--space-md);
-    background: rgba(0, 0, 0, 0.3);
-    padding: var(--space-sm);
-    border-radius: var(--radius-sm);
-}
-
-.error-container summary {
-    cursor: pointer;
-    font-weight: 600;
-    padding: var(--space-xs);
-    color: var(--text-primary);
-    transition: color var(--transition-fast);
-}
-
-.error-container summary:hover {
-    color: var(--color-error);
-}
-
-.error-container pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    font-size: 0.8rem;
-    margin: var(--space-sm) 0 0 0;
-    font-family: var(--font-mono);
-    overflow-x: auto;
-    color: var(--text-muted);
-}
-
-.error-close-btn {
-    margin-top: var(--space-md);
-    background: transparent;
-    color: var(--color-error);
-    border: 1px solid var(--color-error);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-weight: 600;
-    font-family: var(--font-main);
-    transition: background var(--transition-fast), color var(--transition-fast);
-}
-
-.error-close-btn:hover {
-    background: var(--color-error);
-    color: var(--bg-primary);
-}
-
-/* ============================================
-   Loading Display
-   ============================================ */
-.loading-container {
-    background: var(--bg-card);
-    border: 1px solid var(--accent-primary);
-    box-shadow: 0 0 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    color: var(--text-primary);
-    padding: var(--space-xl);
-    border-radius: var(--radius-lg);
-    margin: var(--space-lg) 0;
-    text-align: center;
-}
-
-.loading-spinner {
-    width: 50px;
-    height: 50px;
-    border: 3px solid var(--bg-tertiary);
-    border-top-color: var(--accent-primary);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto var(--space-lg);
-    box-shadow: 0 0 15px var(--accent-glow);
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.loading-container h3 {
-    margin: var(--space-sm) 0;
-    font-size: 1.25rem;
-    color: var(--accent-primary);
-}
-
-.loading-container p {
-    margin: var(--space-sm) 0;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-}
-
-.loading-progress-bar {
-    width: 100%;
-    height: 6px;
-    background: var(--bg-tertiary);
-    border-radius: var(--radius-sm);
-    margin-top: var(--space-lg);
-    overflow: hidden;
-}
-
-.loading-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-    border-radius: var(--radius-sm);
-    width: 0%;
-    transition: width var(--transition-base);
-    box-shadow: 0 0 10px var(--accent-glow);
-}
-
-/* 難易度表閲覧ページ用スタイル */
 #table-viewer-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-#table-viewer-container .controls {
-    margin: 20px 0;
-    padding: 15px;
-    background: #444;
-    border-radius: 8px;
-}
-
-#table-viewer-container .controls label {
-    margin-right: 10px;
-    font-weight: bold;
-    color: #eee;
-}
-
-#table-viewer-container .controls select {
-    padding: 8px 12px;
-    font-size: 1em;
-    border-radius: 4px;
-    background: #555;
-    color: #eee;
-    border: 1px solid #666;
-    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
 }
 
 #table-info {
-    margin: 20px 0;
-    padding: 15px;
-    background: #3a3a3a;
-    border-radius: 8px;
-}
-
-#table-info h2 {
-    margin-top: 0;
-    color: #4db5ff;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
 }
 
 #table-stats {
-    color: #aaa;
-    font-size: 0.9em;
-    margin: 5px 0 0 0;
+    font-size: 0.875rem;
+    color: var(--text-sub);
 }
 
 .difficulty-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    font-size: 0.95em;
+    table-layout: fixed;
 }
 
-.difficulty-table th {
-    background: #555;
-    color: #eee;
-    padding: 12px 10px;
-    text-align: left;
-    border: 1px solid #666;
-    font-weight: bold;
+.difficulty-table .artist-col {
+    width: 32%;
 }
 
-.difficulty-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: var(--bg-tertiary, #555);
+.difficulty-table .url-col {
+    width: 6rem;
 }
 
-.difficulty-table .level-header {
-    background: #3a3a3a;
-}
-
+/* レベル行は、見出し行のすぐ下に固定する */
 .difficulty-table .level-header th {
-    background: var(--bg-secondary, #4a4a4a);
-    color: var(--accent-primary, #4db5ff);
-    font-size: 1.2em;
-    padding: 10px;
-    text-align: left;
-    border: 1px solid #666;
     position: sticky;
-    top: 41px;
-    z-index: 19;
+    top: var(--table-head-height);
+    z-index: 1;
+    padding-top: var(--space-md);
+    font-size: 1rem;
+    background: var(--table-bg);
+    border-bottom: 1px solid var(--line);
 }
 
-.difficulty-table td {
-    padding: 10px;
-    border: 1px solid #555;
-    vertical-align: top;
-}
-
-.difficulty-table .title-cell {
-    max-width: 400px;
-    word-wrap: break-word;
-    word-break: break-word;
-}
-
-.difficulty-table .artist-cell {
-    max-width: 250px;
-    word-wrap: break-word;
-    word-break: break-word;
-}
-
-.difficulty-table .url-cell {
-    text-align: center;
-    width: 80px;
-}
-
-.difficulty-table tbody tr:hover {
-    background: #3a3a3a;
-}
-
-.difficulty-table a {
-    color: #4db5ff;
-    text-decoration: none;
-}
-
-.difficulty-table a:hover {
-    text-decoration: underline;
-}
-
-/* テーブルのレスポンシブ対応 */
-@media screen and (max-width: 768px) {
-    .difficulty-table {
-        font-size: 0.85em;
+@media (max-width: 768px) {
+    .data-table th,
+    .data-table td {
+        padding-right: var(--space-sm);
     }
 
-    .difficulty-table th,
-    .difficulty-table td {
-        padding: 8px 5px;
+    .data-table thead th {
+        white-space: normal;
+        line-height: 1.2;
     }
 
-}
-
-/* ============================================
-   Table Viewer Page Styles
-   ============================================ */
-
-/* メインコンテナのカード化 */
-#table-viewer-container {
-    background: linear-gradient(
-        135deg,
-        rgba(22, 22, 31, 0.9) 0%,
-        rgba(18, 18, 26, 0.95) 100%
-    );
-    border: 1px solid rgba(0, 212, 255, 0.2);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    box-shadow:
-        0 4px 30px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    margin-bottom: var(--space-xl);
-}
-
-/* コントロールエリア */
-#table-viewer-container .controls {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    flex-wrap: wrap;
-}
-
-#table-viewer-container .controls label {
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-/* テーブル情報エリア */
-#table-info {
-    margin: var(--space-lg) 0;
-    padding: var(--space-md);
-    background: rgba(0, 212, 255, 0.05);
-    border-radius: var(--radius-md);
-    border-left: 3px solid var(--accent-primary);
-}
-
-#table-info h2 {
-    margin: 0 0 var(--space-xs) 0;
-    font-size: 1.3rem;
-    color: var(--accent-primary);
-}
-
-#table-info p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-/* ナビゲーションリンク */
-nav a {
-    color: var(--accent-primary);
-    text-decoration: none;
-    font-weight: 500;
-    transition: all var(--transition-base);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-}
-
-nav a:hover {
-    color: var(--accent-secondary);
-    text-shadow: 0 0 10px var(--accent-glow);
-}
-
-/* テーブルコンテナ */
-#table-container {
-    margin-top: var(--space-lg);
-}
-
-/* 難易度表テーブルの改善 */
-#table-container table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--bg-secondary);
-    border-radius: var(--radius-md);
-}
-
-#table-container th {
-    background: linear-gradient(180deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 212, 255, 0.05) 100%);
-    color: var(--accent-primary);
-    font-weight: 600;
-    padding: var(--space-md);
-    text-align: left;
-    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
-}
-
-/* メインヘッダー（Title, Artist, BMS URL, Chart URL）を固定 */
-#table-container thead th {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: linear-gradient(180deg, #1a3a4a 0%, #1a2a3e 100%);
-    border-bottom: none;
-    box-shadow: 0 1px 0 rgba(0, 212, 255, 0.3);
-}
-
-#table-container td {
-    padding: var(--space-sm) var(--space-md);
-    border-bottom: 1px solid var(--border-color);
-    color: var(--text-primary);
-}
-
-#table-container tr:hover td {
-    background: rgba(0, 212, 255, 0.05);
-}
-
-#table-container a {
-    color: var(--accent-primary);
-    text-decoration: none;
-    transition: all var(--transition-base);
-}
-
-#table-container a:hover {
-    color: var(--accent-secondary);
-    text-decoration: underline;
-}
-
-/* レベルヘッダー行（sl0, sl1など）を固定 */
-#table-container .level-header th {
-    position: sticky;
-    top: 85px; /* メインヘッダーの高さ分 */
-    z-index: 19;
-    background: linear-gradient(90deg, #0a4a5a 0%, #1a2a3e 100%);
-    color: var(--accent-primary);
-    font-size: 1.1rem;
-    padding: var(--space-sm) var(--space-md);
-    border-bottom: none;
-    box-shadow: 0 1px 0 rgba(0, 212, 255, 0.3);
-}
-
-/* ============================================
-   Language Switcher
-   ============================================ */
-.lang-switcher {
-    position: absolute;
-    top: var(--space-xl);
-    right: var(--space-xl);
-    display: flex;
-    gap: var(--space-xs);
-    z-index: 100;
-}
-
-.lang-btn {
-    padding: var(--space-xs) var(--space-sm);
-    min-width: 40px;
-    border: 1px solid var(--accent-primary);
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: var(--font-main);
-    font-weight: 600;
-    font-size: 0.85rem;
-    cursor: pointer;
-    border-radius: var(--radius-sm);
-    transition: all var(--transition-fast);
-}
-
-.lang-btn:hover {
-    background: rgba(0, 212, 255, 0.1);
-    color: var(--text-primary);
-}
-
-.lang-btn.active {
-    background: var(--accent-primary);
-    color: var(--bg-primary);
-    box-shadow: 0 0 10px var(--accent-glow);
-}
-
-/* bodyにposition: relativeを追加（絶対配置の基準） */
-body {
-    position: relative;
-}
-/* 日付切り替え時刻のラベル（ホバーでツールチップ表示） */
-.day-boundary-label {
-    cursor: help;
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
+    .data-table .url-cell,
+    .difficulty-table .url-col {
+        width: 3.25rem;
+    }
 }

@@ -2,6 +2,7 @@
 import { t } from './i18n.js';
 import { fetchJson, extractTablesArray } from './utils/table_loader.js';
 import { compareLevels } from './utils/level-sort.js';
+import { formatNumber } from './utils/number_format.js';
 
 // --- グローバル変数 ---
 let difficultyTablesConfig = [];
@@ -165,7 +166,7 @@ function showTableInfo(tableConfig, songs) {
         levelCounts.set(song.level, count + 1);
     });
 
-    tableStats.textContent = t('table_viewer.stats', { count: songs.length, levels: levelCounts.size });
+    tableStats.textContent = t('table_viewer.stats', { count: formatNumber(songs.length), levels: formatNumber(levelCounts.size) });
     tableInfo.classList.remove('hidden');
 }
 
@@ -184,12 +185,13 @@ function generateTable(songs, tableConfig) {
         groupedByLevel.get(song.level).push(song);
     });
 
-    let html = '<table class="difficulty-table">';
-    html += '<thead><tr class="main-header">';
+    let html = '<table class="data-table difficulty-table">';
+    html += '<colgroup><col><col class="artist-col"><col class="url-col"><col class="url-col"></colgroup>';
+    html += '<thead><tr>';
     html += '<th>Title</th>';
     html += '<th>Artist</th>';
-    html += '<th>BMS URL</th>';
-    html += '<th>Chart URL</th>';
+    html += '<th class="url-cell">BMS URL</th>';
+    html += '<th class="url-cell">Chart URL</th>';
     html += '</tr></thead>';
     html += '<tbody>';
 

@@ -8,7 +8,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B9%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         // github.ioのルートディレクトリがリポジトリのトップにならない問題を解消する
         const pathSegments = window.location.pathname.split('/').filter(segment => segment !== '');
@@ -24,76 +24,83 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="lang-switcher">
-        <button id="lang-ja" class="lang-btn active">JP</button>
-        <button id="lang-en" class="lang-btn">EN</button>
-    </div>
-    <h1>oraja_score_viewer</h1>
+    <header class="page-header">
+        <h1>oraja_score_viewer</h1>
+        <div class="lang-switcher">
+            <button id="lang-ja" class="lang-btn active">JP</button>
+            <button id="lang-en" class="lang-btn">EN</button>
+        </div>
+    </header>
+
     <div id="upload-area">
-        <h3><span data-i18n="app.description">beatorajaのプレイ履歴を日別に分かりやすく表示します。</span></h3>
-        <hr>
+        <p class="description" data-i18n="app.description">beatorajaのプレイ履歴を日別に表示します。</p>
 
         <section id="folder-picker-section" hidden>
-            <p data-i18n="folder.section_desc">beatorajaフォルダを選ぶと score.db / scorelog.db / songdata.db を自動で読み込みます。</p>
-            <p data-i18n="bmz.section_desc">BMZ Player の場合は data フォルダ（library.db と profiles があるフォルダ）か、BMZ Player のフォルダを選んでください。</p>
-            <button id="folder-restore-btn" aria-describedby="folder-picker-status" hidden></button>
-            <button id="folder-picker-btn" data-i18n="folder.pick_button" aria-describedby="folder-picker-status">beatorajaフォルダから読み込む</button>
-            <div id="folder-player-select-wrap" hidden>
-                <label for="folder-player-select" data-i18n="folder.player_label">プレイヤー:</label>
-                <select id="folder-player-select" aria-label="プレイヤーを選択" data-i18n-aria-label="aria.player_select"></select>
-                <span id="folder-player-select-hint" data-i18n="folder.player_hint">選択すると自動で読み込みます</span>
+            <div class="description">
+                <p data-i18n="folder.section_desc">beatorajaフォルダを選ぶと score.db / scorelog.db / songdata.db を自動で読み込みます。</p>
+                <p data-i18n="bmz.section_desc">BMZ Player の場合は data フォルダ（library.db と profiles があるフォルダ）か、BMZ Player のフォルダを選んでください。</p>
             </div>
-            <div id="folder-picker-status" class="message" role="status"></div>
+            <button id="folder-restore-btn" class="btn" aria-describedby="folder-picker-status" hidden></button>
+            <div class="control-row">
+                <button id="folder-picker-btn" class="btn" data-i18n="folder.pick_button" aria-describedby="folder-picker-status">beatorajaフォルダから読み込む</button>
+                <div id="folder-picker-status" class="message" role="status"></div>
+            </div>
+            <div id="folder-player-select-wrap" class="control-row" hidden>
+                <label for="folder-player-select" data-i18n="folder.player_label">プレイヤー</label>
+                <select id="folder-player-select" aria-label="プレイヤーを選択" data-i18n-aria-label="aria.player_select"></select>
+                <span id="folder-player-select-hint" class="hint" data-i18n="folder.player_hint">選択すると自動で読み込みます</span>
+            </div>
         </section>
 
-        <div id="day-boundary-section">
-            <label for="day-boundary-select" class="day-boundary-label" data-i18n="day_boundary.label" data-i18n-title="day_boundary.hint" title="深夜プレイをまとめたい場合に設定します（例: 4時 → 午前3:59のプレイは前日扱い）">日付の切り替え時刻:</label>
+        <div id="day-boundary-section" class="control-row">
+            <label for="day-boundary-select" class="day-boundary-label" data-i18n="day_boundary.label" data-i18n-title="day_boundary.hint" title="深夜プレイをまとめたい場合に設定します（例: 4:00 → 3:59のプレイは前日扱い）">日付の切り替え時刻</label>
             <select id="day-boundary-select" aria-label="日付の切り替え時刻" data-i18n-aria-label="aria.day_boundary"></select>
         </div>
 
         <details id="manual-upload">
             <summary data-i18n="folder.manual_summary">手動でファイルを個別に選択する</summary>
-            <span data-i18n="upload.score_location" data-i18n-html>score.db, scorelog.dbは <span style="font-weight: bold;">beatoraja0.x.x/player/(playerName)</span> フォルダに</span><br>
-            <span data-i18n="upload.songdata_location" data-i18n-html>songdata.dbは <span style="font-weight: bold;">beatoraja0.x.x/</span> フォルダにあります。</span><br>
-            <div class="upload-row">
-                <button id="uploadscoredb" data-i18n="button.load_score" aria-describedby="message-score">score.db を読み込む</button>
-                <input type="file" id="fileInputscore" accept=".db" style="display: none;" aria-label="score.dbファイルを選択" data-i18n-aria-label="aria.file_score">
-                <div id="fileinfoscore"></div>
-                <div id="message-score" class="message" role="status"></div>
-            </div>
-
-            <div class="upload-row">
-                <button id="uploadscorelogdb" data-i18n="button.load_scorelog" aria-describedby="message-scorelog">scorelog.db を読み込む</button>
-                <input type="file" id="fileInputscorelog" accept=".db" style="display: none;" aria-label="scorelog.dbファイルを選択" data-i18n-aria-label="aria.file_scorelog">
-                <div id="fileinfoscorelog"></div>
-                <div id="message-scorelog" class="message" role="status"></div>
-            </div>
-
-            <div class="upload-row">
-                <button id="uploadsongdatadb" data-i18n="button.load_songdata" aria-describedby="message-songdata">songdata.db を読み込む</button>
-                <input type="file" id="fileInputsongdata" accept=".db" style="display: none;" aria-label="songdata.dbファイルを選択" data-i18n-aria-label="aria.file_songdata">
-                <div id="fileinfosongdata"></div>
-                <div id="message-songdata" class="message" role="status"></div>
-            </div>
-
-            <section id="manual-upload-bmz">
-                <h4 data-i18n="bmz.manual_title">BMZ Player の場合</h4>
-                <span data-i18n="bmz.manual_desc" data-i18n-html>data フォルダの <span style="font-weight: bold;">library.db</span> と <span style="font-weight: bold;">profiles/(プロファイル)/score.db</span> を選んでください。同じ場所に <span style="font-weight: bold;">-wal</span> で終わるファイルがあれば、一緒に選ぶと最新のプレイまで反映されます。</span><br>
-                <div class="upload-row">
-                    <button id="uploadBmzlibrary" data-i18n="bmz.load_library" aria-describedby="message-bmz-library">library.db を読み込む</button>
-                    <input type="file" id="fileInputBmzlibrary" accept=".db,.db-wal" multiple style="display: none;" aria-label="BMZ Player の library.db を選択" data-i18n-aria-label="aria.file_bmz_library">
-                    <div id="message-bmz-library" class="message" role="status"></div>
+            <div class="manual-upload-body">
+                <div class="description">
+                    <p data-i18n="upload.score_location" data-i18n-html>score.db, scorelog.dbは <span style="font-weight: bold;">beatoraja0.x.x/player/(playerName)</span> フォルダに</p>
+                    <p data-i18n="upload.songdata_location" data-i18n-html>songdata.dbは <span style="font-weight: bold;">beatoraja0.x.x/</span> フォルダにあります。</p>
                 </div>
-                <div class="upload-row">
-                    <button id="uploadBmzscore" data-i18n="bmz.load_score" aria-describedby="message-bmz-score">score.db を読み込む</button>
-                    <input type="file" id="fileInputBmzscore" accept=".db,.db-wal" multiple style="display: none;" aria-label="BMZ Player の score.db を選択" data-i18n-aria-label="aria.file_bmz_score">
-                    <div id="message-bmz-score" class="message" role="status"></div>
+                <div class="control-row">
+                    <button id="uploadscoredb" class="btn" data-i18n="button.load_score" aria-describedby="message-score">score.db を読み込む</button>
+                    <input type="file" id="fileInputscore" accept=".db" style="display: none;" aria-label="score.dbファイルを選択" data-i18n-aria-label="aria.file_score">
+                    <div id="message-score" class="message" role="status"></div>
                 </div>
-                <div id="message-bmz" class="message" role="status"></div>
-            </section>
+                <div class="control-row">
+                    <button id="uploadscorelogdb" class="btn" data-i18n="button.load_scorelog" aria-describedby="message-scorelog">scorelog.db を読み込む</button>
+                    <input type="file" id="fileInputscorelog" accept=".db" style="display: none;" aria-label="scorelog.dbファイルを選択" data-i18n-aria-label="aria.file_scorelog">
+                    <div id="message-scorelog" class="message" role="status"></div>
+                </div>
+                <div class="control-row">
+                    <button id="uploadsongdatadb" class="btn" data-i18n="button.load_songdata" aria-describedby="message-songdata">songdata.db を読み込む</button>
+                    <input type="file" id="fileInputsongdata" accept=".db" style="display: none;" aria-label="songdata.dbファイルを選択" data-i18n-aria-label="aria.file_songdata">
+                    <div id="message-songdata" class="message" role="status"></div>
+                </div>
+
+                <section id="manual-upload-bmz">
+                    <h4 data-i18n="bmz.manual_title">BMZ Player の場合</h4>
+                    <p class="description" data-i18n="bmz.manual_desc" data-i18n-html>data フォルダの <span style="font-weight: bold;">library.db</span> と <span style="font-weight: bold;">profiles/(プロファイル)/score.db</span> を選んでください。同じ場所に <span style="font-weight: bold;">-wal</span> で終わるファイルがあれば、一緒に選ぶと最新のプレイまで反映されます。</p>
+                    <div class="control-row">
+                        <button id="uploadBmzlibrary" class="btn" data-i18n="bmz.load_library" aria-describedby="message-bmz-library">library.db を読み込む</button>
+                        <input type="file" id="fileInputBmzlibrary" accept=".db,.db-wal" multiple style="display: none;" aria-label="BMZ Player の library.db を選択" data-i18n-aria-label="aria.file_bmz_library">
+                        <div id="message-bmz-library" class="message" role="status"></div>
+                    </div>
+                    <div class="control-row">
+                        <button id="uploadBmzscore" class="btn" data-i18n="bmz.load_score" aria-describedby="message-bmz-score">score.db を読み込む</button>
+                        <input type="file" id="fileInputBmzscore" accept=".db,.db-wal" multiple style="display: none;" aria-label="BMZ Player の score.db を選択" data-i18n-aria-label="aria.file_bmz_score">
+                        <div id="message-bmz-score" class="message" role="status"></div>
+                    </div>
+                    <div id="message-bmz" class="message" role="status"></div>
+                </section>
+            </div>
         </details>
 
-        <button id="processData" disabled data-i18n="button.process">データ処理開始</button>
+        <div class="control-row">
+            <button id="processData" class="btn btn-primary" disabled data-i18n="button.process">データ処理開始</button>
+        </div>
 
         <div id="loading-display" class="loading-container hidden">
             <div class="loading-spinner"></div>
@@ -111,60 +118,51 @@
                 <summary data-i18n="error.details">詳細情報を表示</summary>
                 <pre id="error-stack"></pre>
             </details>
-            <button id="error-close" class="error-close-btn" data-i18n="button.close">閉じる</button>
+            <button id="error-close" class="btn" data-i18n="button.close">閉じる</button>
         </div>
 
-        <hr>
-        <span data-i18n="app.table_update_date">難易度表情報更新日：</span>2026/12/28<br>
-        <a href="table_viewer.html" style="color: #4db5ff; font-size: 1.1em; margin-top: 10px; display: inline-block;">
-            <span data-i18n="link.table_viewer">難易度表を閲覧する</span>
-        </a><br>
-        <span data-i18n="link.details">本ツールの詳細、対応している難易度表については</span><a href="https://github.com/nerewid/oraja_score_viewer" data-i18n="link.here">こちら。</a>
+        <footer class="page-footer">
+            <!-- 日付は run-update-tables.yaml が書き換えるため、「難易度表情報更新日」と同じ行に置く -->
+            <p><span data-i18n="app.table_update_date">難易度表情報更新日：</span>2026/12/28</p>
+            <p><a href="table_viewer.html" data-i18n="link.table_viewer">難易度表を閲覧する</a></p>
+            <p><span data-i18n="link.details">本ツールの詳細、対応している難易度表については</span><a href="https://github.com/nerewid/oraja_score_viewer" data-i18n="link.here">こちら。</a></p>
+        </footer>
     </div>
 
     <div class="tab" id="tab-buttons" role="tablist" aria-label="ビューワー切替" data-i18n-aria-label="aria.viewer_tabs">
         <button class="tablinks active" data-tab="tabA" role="tab" aria-selected="true" aria-controls="tabA" id="tab-btn-a">Score Log Viewer</button>
-        <button class="tablinks" data-tab="tabB" role="tab" aria-selected="false" aria-controls="tabB" id="tab-btn-b">Lamp viewer</button>
+        <button class="tablinks" data-tab="tabB" role="tab" aria-selected="false" aria-controls="tabB" id="tab-btn-b">Lamp Viewer</button>
     </div>
 
     <div id="tabA" class="tabcontent" role="tabpanel" aria-labelledby="tab-btn-a">
-        <div id="cal-heatmap-notes-pre"></div>
-        <div id="cal-heatmap-notes"></div>
-        <div id="cal-heatmap-notes-monthly" class="heatmap-monthly" hidden></div>
-        <div id="cal-heatmap-progress-pre"></div>
-        <div id="cal-heatmap-progress"></div>
-        <div id="cal-heatmap-progress-monthly" class="heatmap-monthly" hidden></div>
+        <!-- ヒートマップと月別グラフは列を揃えているため、同じ .heatmap-scroll に入れて一緒に横スクロールさせる -->
+        <section class="heatmap-section">
+            <div id="cal-heatmap-notes-pre"></div>
+            <div class="heatmap-scroll">
+                <div id="cal-heatmap-notes"></div>
+                <div id="cal-heatmap-notes-monthly" class="heatmap-monthly" hidden></div>
+            </div>
+        </section>
+        <section class="heatmap-section">
+            <div id="cal-heatmap-progress-pre"></div>
+            <div class="heatmap-scroll">
+                <div id="cal-heatmap-progress"></div>
+                <div id="cal-heatmap-progress-monthly" class="heatmap-monthly" hidden></div>
+            </div>
+        </section>
         <div id="results-area"></div>
     </div>
 
     <div id="tabB" class="tabcontent" role="tabpanel" aria-labelledby="tab-btn-b">
-        <div class="horizontal-container">
+        <div class="lamp-controls">
             <select id="difficulty-table-select" aria-label="難易度表を選択" data-i18n-aria-label="aria.table_select"></select>
-            <fieldset style="display: flex; gap: 15px; align-items: center; border: none; padding: 0; margin: 0;" role="radiogroup" aria-label="LNモード選択" data-i18n-aria-label="aria.ln_mode">
-                <label style="cursor: pointer; user-select: none;">
-                    <input type="radio" name="ln-mode" value="0" checked style="cursor: pointer; margin-right: 5px;"> LN
-                </label>
-                <label style="cursor: pointer; user-select: none;">
-                    <input type="radio" name="ln-mode" value="1" style="cursor: pointer; margin-right: 5px;"> CN
-                </label>
-                <label style="cursor: pointer; user-select: none;">
-                    <input type="radio" name="ln-mode" value="2" style="cursor: pointer; margin-right: 5px;"> HCN
-                </label>
+            <fieldset class="radio-group" role="radiogroup" aria-label="LNモード選択" data-i18n-aria-label="aria.ln_mode">
+                <label><input type="radio" name="ln-mode" value="0" checked> LN</label>
+                <label><input type="radio" name="ln-mode" value="1"> CN</label>
+                <label><input type="radio" name="ln-mode" value="2"> HCN</label>
             </fieldset>
         </div>
-        <div id="lamp-legend" class="lamp-legend">
-            <div class="legend-item"><span class="legend-color" style="background: rgba(255, 215, 0, 0.8);"></span>Max</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(173, 255, 47, 0.8);"></span>Perfect</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(0, 255, 255, 0.8);"></span>FullCombo</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(255, 165, 0, 0.8);"></span>ExHard</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(192, 0, 0, 0.8);"></span>Hard</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(135, 206, 235, 0.8);"></span>Normal</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(0, 128, 0, 0.8);"></span>Easy</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(255, 192, 203, 0.8);"></span>LightAssist</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(128, 0, 128, 0.8);"></span>AssistEasy</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(128, 0, 0, 0.8);"></span>Failed</div>
-            <div class="legend-item"><span class="legend-color" style="background: rgba(32, 32, 32, 0.8);"></span>NoPlay</div>
-        </div>
+        <div id="lamp-legend" class="lamp-legend"></div>
         <div id="lamp-graph-area" role="img" aria-label="ランプ分布グラフ" data-i18n-aria-label="aria.lamp_graph"></div>
         <div id="song-list-area" aria-live="polite"></div>
     </div>

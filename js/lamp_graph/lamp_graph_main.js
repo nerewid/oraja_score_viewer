@@ -11,7 +11,7 @@ import {
     getDifficultyTablesConfig,
     isSQLInitialized
 } from './lamp_graph_data.js';
-import { displayLampGraphs, displaySongList } from './lamp_graph_renderer.js';
+import { renderLampLegend, displayLampGraphs, displaySongList } from './lamp_graph_renderer.js';
 import { populateDifficultySelect, setupEventListeners, getDOMElements } from './lamp_graph_ui.js';
 import { logger } from '../utils/logger.js';
 
@@ -43,7 +43,7 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
         notReadyMessage = t('lamp.sql_not_ready');
     }
     if (notReadyMessage) {
-        lampGraphArea.innerHTML = `<p style="color: red;">${notReadyMessage}</p>`;
+        lampGraphArea.innerHTML = `<p class="message-error">${notReadyMessage}</p>`;
         if (difficultyTableSelect) {
             difficultyTableSelect.value = '';
         }
@@ -77,7 +77,7 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
 
     } catch (error) {
         console.error('難易度表データの処理中にエラーが発生しました:', error);
-        lampGraphArea.innerHTML = `<p style="color: red;">${t('lamp.process_error')}${error.message}</p>`;
+        lampGraphArea.innerHTML = `<p class="message-error">${t('lamp.process_error')}${error.message}</p>`;
         currentAggregatedData = null;
     }
 }
@@ -88,6 +88,8 @@ async function processDifficultyTableSelection(selectedInternalFileName, selecte
  */
 async function initializeApp() {
     const { difficultyTableSelect, lampGraphArea, songListArea } = getDOMElements();
+
+    renderLampLegend(document.getElementById('lamp-legend'));
 
     // 状態をリセット
     lampGraphArea.innerHTML = '';

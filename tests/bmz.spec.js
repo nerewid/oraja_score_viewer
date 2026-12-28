@@ -26,19 +26,19 @@ test('手動アップロード: library.db と score.db（-wal 付き）から b
 
     await expect(page.locator('#results-area .date-section')).toHaveCount(EXPECTED.historyDays);
     expect(await texts(page.locator('#results-area h2.date-title')).then((t) => t.slice(0, 4))).toEqual([
-        '2026/06/12 2000Notes', '2026/06/11 400Notes', '2026/06/10 3000Notes', '2026/05/20 1200Notes',
+        '2026/06/12 2,000 notes', '2026/06/11 400 notes', '2026/06/10 3,000 notes', '2026/05/20 1,200 notes',
     ]);
     // BMZ でのプレイ（WAL にだけある記録）
-    expect(await texts(daySection(page, '2026/06/12').locator('li.title-item'))).toEqual(['α1/β10 Shared Song Score: 2000 → 2100 (70.00%)']);
+    expect(await texts(daySection(page, '2026/06/12').locator('li.title-item'))).toEqual(['α1/β10 Shared Song Score 2,000 → 2,100 70.00%']);
     // beatoraja から取り込んだ記録
     expect(await texts(daySection(page, '2026/06/10').locator('li.title-item'))).toEqual([
-        'α1 Alpha One BP: Not Played -> 20',
-        'α1 Alpha One Score: 0 → 1600 (80.00%)',
+        'α1 Alpha One BP Not Played → 20',
+        'α1 Alpha One Score 0 → 1,600 80.00%',
     ]);
 
-    await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-total')).toHaveText(`${EXPECTED.notesTotal}notes`);
-    await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-sub')).toHaveText(`直近13ヶ月 · ${EXPECTED.playDays}日プレー`);
-    await expect(page.locator('#cal-heatmap-progress-pre .heatmap-head-total')).toHaveText(`${EXPECTED.progressTotal}updates`);
+    await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-total')).toHaveText(`${EXPECTED.notesTotal} notes`);
+    await expect(page.locator('#cal-heatmap-notes-pre .heatmap-head-sub')).toHaveText(`直近12ヶ月 · ${EXPECTED.playDays}日プレー`);
+    await expect(page.locator('#cal-heatmap-progress-pre .heatmap-head-total')).toHaveText(`${EXPECTED.progressTotal} updates`);
 });
 
 test('手動アップロード: -wal を選ばないと、本体に書き戻されていない最近のプレイは入らない', async ({ page }) => {

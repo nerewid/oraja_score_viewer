@@ -4,6 +4,8 @@ import { t } from '../i18n.js';
 import { CLEAR_STATUS, CLEAR_STATUS_ORDER } from '../constants.js';
 import { logger } from '../utils/logger.js';
 import { compareLevels } from '../utils/level-sort.js';
+import { formatNumber, formatPercent } from '../utils/number_format.js';
+import { createLampLabel } from '../utils/lamp_label.js';
 
 // 曲リストのソート状態
 let songListSortState = { column: 'title', ascending: true };
@@ -169,11 +171,11 @@ function createTableBody(table, songs, noChart = false) {
         // BP / Notes / EXスコア / スコアレート（値が無いものは「-」）
         const hasNotes = isNumber(song.notes) && song.notes > 0;
         const hasExscore = isNumber(song.exscore) && song.exscore > 0;
-        tr.appendChild(createNumericCell(isNumber(song.minbp) ? song.minbp : '-'));
-        tr.appendChild(createNumericCell(hasNotes ? song.notes : '-'));
-        tr.appendChild(createNumericCell(hasExscore ? song.exscore : '-'));
+        tr.appendChild(createNumericCell(isNumber(song.minbp) ? formatNumber(song.minbp) : '-'));
+        tr.appendChild(createNumericCell(hasNotes ? formatNumber(song.notes) : '-'));
+        tr.appendChild(createNumericCell(hasExscore ? formatNumber(song.exscore) : '-'));
         tr.appendChild(createNumericCell(
-            hasNotes && hasExscore ? ((song.exscore / (song.notes * 2)) * 100).toFixed(2) + '%' : '-'
+            hasNotes && hasExscore ? formatPercent((song.exscore / (song.notes * 2)) * 100) : '-'
         ));
 
         tbody.appendChild(tr);
@@ -190,7 +192,7 @@ function createTableBody(table, songs, noChart = false) {
  */
 function createSongTable(songs, noChart = false) {
     const table = document.createElement('table');
-    table.classList.add('song-list-table');
+    table.classList.add('data-table');
 
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
@@ -213,16 +215,20 @@ function createSongTable(songs, noChart = false) {
         const th = document.createElement('th');
         if (col.key !== 'title') th.classList.add(noChart ? 'url-cell' : 'numeric-cell');
 
+        // 見出しと並べ替えの印（数値列では CSS で印を左に置き、見出しの右端を数値に揃える）
+        const wrapper = document.createElement('span');
+        wrapper.classList.add('th-label');
         const labelSpan = document.createElement('span');
         labelSpan.textContent = col.label;
-        th.appendChild(labelSpan);
+        wrapper.appendChild(labelSpan);
+        th.appendChild(wrapper);
 
         if (col.sortable) {
             th.setAttribute('data-sort', col.key);
 
             const indicator = document.createElement('span');
             indicator.classList.add('sort-indicator');
-            th.appendChild(indicator);
+            wrapper.appendChild(indicator);
 
             th.addEventListener('click', () => {
                 if (songListSortState.column === col.key) {
@@ -249,6 +255,14 @@ function createSongTable(songs, noChart = false) {
 }
 
 /**
+ * グラフの色の凡例を生成する
+ * @param {HTMLElement} legendArea
+ */
+function renderLampLegend(legendArea) {
+    legendArea.replaceChildren(...CLEAR_STATUS_ORDER.map(createLampLabel));
+}
+
+/**
  * 集計データに基づいて帯グラフのHTMLを生成し表示する
  * @param {Map<string, Map<string, { count: number, songs: Array<object> }>>} aggregatedData - 集計データ
  * @param {string} shortName - 短縮名
@@ -257,7 +271,6 @@ function createSongTable(songs, noChart = false) {
  */
 function displayLampGraphs(aggregatedData, shortName, predefinedLevels, lampGraphArea) {
     lampGraphArea.innerHTML = '';
-    lampGraphArea.classList.add('default-cursor');
 
     if (aggregatedData.size === 0) {
         lampGraphArea.innerHTML = `<p>${t('lamp.no_data')}</p>`;
@@ -288,7 +301,12 @@ function displayLampGraphs(aggregatedData, shortName, predefinedLevels, lampGrap
 
         const levelLabel = document.createElement('div');
         levelLabel.classList.add('level-label');
-        levelLabel.textContent = `${shortName}${level} (${totalSongsInLevel})`;
+        const levelName = document.createElement('span');
+        levelName.textContent = `${shortName}${level}`;
+        const levelCount = document.createElement('span');
+        levelCount.classList.add('level-count');
+        levelCount.textContent = `(${formatNumber(totalSongsInLevel)})`;
+        levelLabel.append(levelName, ' ', levelCount);
 
         levelContainer.appendChild(levelLabel);
 
@@ -309,10 +327,10 @@ function displayLampGraphs(aggregatedData, shortName, predefinedLevels, lampGrap
                 segment.style.backgroundColor = CLEAR_STATUS[clearCode]?.color || '#888';
                 segment.style.left = `${currentPercentage}%`;
                 segment.dataset.clearStatus = clearCode;
-                segment.title = `${CLEAR_STATUS[clearCode]?.name || 'Unknown'}: ${clearData.count} songs (${percentage.toFixed(1)}%)`;
+                segment.title = `${CLEAR_STATUS[clearCode]?.name || 'Unknown'}: ${t('lamp.song_count', { count: formatNumber(clearData.count) })} (${formatPercent(percentage)})`;
 
                 const countSpan = document.createElement('span');
-                countSpan.textContent = clearData.count;
+                countSpan.textContent = formatNumber(clearData.count);
                 countSpan.style.color = getContrastColor(CLEAR_STATUS[clearCode]?.color || '#888');
                 segment.appendChild(countSpan);
 
@@ -351,7 +369,7 @@ function displaySongList(level, clearStatus, aggregatedData, shortName, songList
 
     const listTitle = document.createElement('h3');
     const clearName = CLEAR_STATUS[clearStatus]?.name || `Status ${clearStatus}`;
-    listTitle.textContent = `${shortName}${level} - ${clearName} (${songsToShow.length} songs)`;
+    listTitle.textContent = `${shortName}${level} - ${clearName} (${t('lamp.song_count', { count: formatNumber(songsToShow.length) })})`;
     songListArea.appendChild(listTitle);
 
     // No Chart（clear = -1）はプレー記録が存在しないため、table viewer と同様にURL2列を表示する
@@ -359,4 +377,4 @@ function displaySongList(level, clearStatus, aggregatedData, shortName, songList
     songListArea.appendChild(table);
 }
 
-export { displayLampGraphs, displaySongList };
+export { renderLampLegend, displayLampGraphs, displaySongList };
