@@ -46,6 +46,8 @@ function initDayBoundarySelector() {
     select.addEventListener('change', () => {
         const hour = parseInt(select.value, 10);
         writeStorage(DAY_BOUNDARY_STORAGE_KEY, String(Number.isInteger(hour) ? hour : 0));
+        // 集計し直すのは score_change_to_json.js（循環 import を避けるためイベントで知らせる）
+        document.dispatchEvent(new CustomEvent('day-boundary-changed'));
     });
 
     // 言語切り替え時にoptionの表記を現在の言語で再生成する

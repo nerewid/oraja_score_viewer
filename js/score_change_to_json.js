@@ -1,5 +1,5 @@
-// --- 「データ処理開始」: ヒートマップを描画し、scorelog から日別の更新履歴を作って Score Log Viewer に表示する ---
-import { scoreDbData, scorelogDbData, songdataDbData, sqlPromise, releaseScorelogData } from './db_uploader.js';
+// --- 読み込んだ DB の処理: ヒートマップを描画し、scorelog から日別の更新履歴を作って Score Log Viewer に表示する ---
+import { scoreDbData, scorelogDbData, songdataDbData, sqlPromise } from './db_uploader.js';
 import { renderHeatmaps } from './heatmap_generator.js';
 import { createJsonFromScoreLogs } from './json_creator.js';
 import { findScoresBySha256s, findMissingSha256sByMd5s } from './score_data_processor.js';
@@ -11,27 +11,34 @@ import { BP_NOT_PLAYED, INITIAL_CLEAR } from './constants.js';
 import { logger } from './utils/logger.js';
 import { formatDate } from './utils/date_format.js';
 import { fetchJson } from './utils/table_loader.js';
-import { showLoading, updateLoading, hideLoading, showProcessError } from './process_ui.js';
+import { showScreen, showLoading, updateLoading, showProcessError } from './process_ui.js';
 
 // SHA256 → MD5 の対応表。Lamp Viewer が逆引きMapを作るために参照する
 let sha256ToMd5Map = null;
 
-document.getElementById("processData").addEventListener("click", async () => {
+// 手動で選んだファイルの処理を始める。フォルダから読み込んだ場合は folder_picker.js が続けて呼ぶ
+document.getElementById("processData").addEventListener("click", () => processLoadedData());
+// 日付の切り替え時刻を変えたら、読み込み済みの DB で集計し直す
+document.addEventListener('day-boundary-changed', () => processLoadedData());
+// 前のデータと混ざらないよう、ページごと読み込み直して最初の画面に戻る
+document.getElementById("reselect-data").addEventListener("click", () => window.location.reload());
+
+/**
+ * 読み込み済みの3つの DB を集計し、結果画面を表示する。設定を変えて集計し直すときも同じ処理を使う。
+ * 完了したら document に data-processed イベントを発火する（失敗した場合は読み込み画面に戻してエラーを表示する）
+ */
+export async function processLoadedData() {
     if (!scoreDbData || !scorelogDbData || !songdataDbData) {
         alert(t('alert.missing_db'));
         return;
     }
-    document.getElementById("upload-area").classList.add("hidden");
     await showLoading(t('loading.db_init'), 10);
 
     try {
-        // ヒートマップは scorelog を使うため、データを解放する前に描画する。
         // ここで失敗した場合（score.db が壊れている等）は以降の処理に進まず、エラーを表示する
         await renderHeatmaps();
 
         const jsonOutput = await createScoreHistory();
-        // scorelogのUint8Arrayは以降使わないので解放してメモリを節約
-        releaseScorelogData();
 
         await updateLoading(t('loading.html_gen'), 85);
         const { html, days } = await generateScoreLogView(jsonOutput);
@@ -39,11 +46,8 @@ document.getElementById("processData").addEventListener("click", async () => {
         await updateLoading(t('loading.display'), 95);
         document.getElementById("results-area").innerHTML = html;
         // 結果とローディングが同時に見えないよう、結果の準備ができてから入れ替える
-        hideLoading();
-        showTabButtons();
-        document.getElementById('tabA').style.display = 'block'; // タブ切り替え機能のため維持
-        // ヒートマップが横スクロールになる狭い画面では、最新の月が見える位置から始める（表示後でないと効かない）
-        document.querySelectorAll('.heatmap-scroll').forEach((el) => { el.scrollLeft = el.scrollWidth; });
+        showScreen('results');
+        scrollHeatmapsToLatest();
 
         const pagination = initializePagination();
         initializeSongHistory(days, pagination);
@@ -53,11 +57,23 @@ document.getElementById("processData").addEventListener("click", async () => {
         if (downloadBtn) {
             downloadBtn.addEventListener("click", () => downloadJson(jsonOutput));
         }
+        document.dispatchEvent(new CustomEvent('data-processed'));
     } catch (error) {
         console.error("データ処理エラー:", error);
         showProcessError(error);
     }
-});
+}
+
+// ヒートマップが横スクロールになる狭い画面では、最新の月が見える位置から始める。
+// 表示されていないと効かないため、Lamp Viewer を開いたまま集計し直したときは、タブを切り替えた時点で行う
+function scrollHeatmapsToLatest() {
+    const scroll = () => document.querySelectorAll('.heatmap-scroll').forEach((el) => { el.scrollLeft = el.scrollWidth; });
+    if (document.getElementById('tabA').classList.contains('active')) {
+        scroll();
+    } else {
+        document.getElementById('tab-btn-a').addEventListener('click', scroll, { once: true });
+    }
+}
 
 /**
  * scorelog と難易度表を突き合わせ、日付 → 曲名 → 更新内容 の更新履歴を作成する
@@ -221,14 +237,6 @@ function toDownloadData(data) {
 
     entries.sort(([dateA], [dateB]) => new Date(dateA) - new Date(dateB));
     return Object.fromEntries(entries);
-}
-
-// タブ切り替えボタンは処理完了まで隠してあるため、ここで表示する
-function showTabButtons() {
-    const tabButtons = document.getElementById('tab-buttons');
-    if (tabButtons) {
-        tabButtons.style.display = 'flex';
-    }
 }
 
 function getSha256ToMd5Map() {

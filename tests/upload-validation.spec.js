@@ -1,5 +1,5 @@
 // DB 読み込み時の検証と、処理失敗時のエラー表示・再実行
-const { test, expect, fixturePath, openApp, uploadDbs, processData } = require('./helpers.js');
+const { test, expect, fixturePath, openApp, uploadDbs, startProcessing, processData } = require('./helpers.js');
 const { EXPECTED } = require('./fixtures/dataset.js');
 
 test.describe('読み込めないファイル', () => {
@@ -33,7 +33,7 @@ test.describe('処理中のエラー', () => {
         allowConsoleErrors(/notesデータ生成エラー/, /データベース処理エラー/, /データ処理エラー/);
         await openApp(page);
         await uploadDbs(page, { score: 'score_broken.db' });
-        await page.click('#processData');
+        await startProcessing(page);
 
         // エラーが見える状態でアップロード画面に戻る（結果画面には進まない）
         await expect(page.locator('#error-display')).toBeVisible();
@@ -59,7 +59,7 @@ test.describe('処理中のエラー', () => {
         await openApp(page);
         await uploadDbs(page);
         await page.route('**/difficulty_table_data/merged_difficulty_tables.json', (route) => route.fulfill({ status: 500, body: 'error' }));
-        await page.click('#processData');
+        await startProcessing(page);
 
         await expect(page.locator('#error-display')).toBeVisible();
         await expect(page.locator('#error-message')).toHaveText('難易度表データ（merged_difficulty_tables.json）の読み込みに失敗しました。');
@@ -86,7 +86,7 @@ test('処理中は進み具合を表示し、終わると結果に切り替わ�
         await held;
         await route.fulfill({ path: fixturePath('merged_difficulty_tables.json') });
     });
-    await page.click('#processData');
+    await startProcessing(page);
 
     await expect(page.locator('#loading-display')).toBeVisible();
     await expect(page.locator('#loading-message')).toHaveText('難易度表を読み込み中...');

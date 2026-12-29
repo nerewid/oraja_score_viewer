@@ -4,7 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { SONGS, TABLES, SCORELOG, PLAYER_TOTALS, jst } = require('./dataset.js');
+const { SONGS, TABLES, SCORELOG, PLAYER_TOTALS, SECOND_PLAYER, jst } = require('./dataset.js');
 
 const LIB_DIR = path.join(__dirname, '..', '..', 'js', 'lib');
 const OUT_DIR = path.join(__dirname, '..', '.generated');
@@ -23,13 +23,13 @@ function insertAll(db, sql, rows) {
     stmt.free();
 }
 
-function buildScoreDb(SQL) {
+function buildScoreDb(SQL, songs = SONGS) {
     const db = new SQL.Database();
     db.run(SCHEMA.score);
     db.run(SCHEMA.player);
 
     const scoreRows = [];
-    for (const song of SONGS) {
+    for (const song of songs) {
         for (const [mode, score] of [[0, song.score], [1, song.scoreCn]]) {
             if (!score) continue;
             scoreRows.push([song.sha256, mode, score.clear, score.epg, score.lpg, score.egr, score.lgr, score.notes, score.minbp]);
@@ -47,11 +47,11 @@ function buildScoreDb(SQL) {
     return db;
 }
 
-function buildScorelogDb(SQL) {
+function buildScorelogDb(SQL, logs = SCORELOG) {
     const db = new SQL.Database();
     db.run(SCHEMA.scorelog);
     insertAll(db, 'INSERT INTO scorelog (sha256, mode, clear, oldclear, score, oldscore, combo, oldcombo, minbp, oldminbp, date) VALUES (?,0,?,?,?,?,0,0,?,?,?)',
-        SCORELOG.map((log) => [log.sha256, log.clear, log.oldclear, log.score, log.oldscore, log.minbp, log.oldminbp, jst(log.at)]));
+        logs.map((log) => [log.sha256, log.clear, log.oldclear, log.score, log.oldscore, log.minbp, log.oldminbp, jst(log.at)]));
     return db;
 }
 
@@ -107,6 +107,8 @@ async function buildFixtures() {
         'scorelog.db': buildScorelogDb(SQL),
         'songdata.db': buildSongdataDb(SQL),
         'score_broken.db': buildBrokenScoreDb(SQL),
+        'score_second.db': buildScoreDb(SQL, SECOND_PLAYER.songs),
+        'scorelog_second.db': buildScorelogDb(SQL, SECOND_PLAYER.scorelog),
     };
     for (const [name, db] of Object.entries(databases)) {
         fs.writeFileSync(path.join(OUT_DIR, name), Buffer.from(db.export()));

@@ -35,6 +35,7 @@ function populateDifficultySelect(tablesData) {
  * イベントリスナーを設定する
  * @param {Function} onSelectionChange - 難易度表またはLNモード変更時のコールバック (internalFileName, lnModeValue) => Promise<void>
  * @param {Function} onGraphClick - グラフセグメントクリック時のコールバック (level, clearStatus) => void
+ * @returns {Function} 現在の選択のまま集計し直す関数 () => Promise<void>
  */
 function setupEventListeners(onSelectionChange, onGraphClick) {
     // 難易度表・LNモードのどちらが変わっても、現在の選択の組で再集計する
@@ -65,6 +66,8 @@ function setupEventListeners(onSelectionChange, onGraphClick) {
             songListArea.innerHTML = '';
         }
     });
+
+    return notifySelectionChange;
 }
 
 /**

@@ -9,6 +9,9 @@ import { formatNumber } from './utils/number_format.js';
 // 描画済みヒートマップの設定。言語切り替え時の再描画に使う
 const heatmapSections = new Map();
 
+// 描画済みの CalHeatmap（要素のID → インスタンス）。集計し直すときに片付ける
+const calendars = new Map();
+
 // 月別グラフの開閉状態を記憶するlocalStorageキーの接頭辞
 const MONTHLY_STORAGE_PREFIX = 'heatmapMonthly:';
 
@@ -82,7 +85,10 @@ function renderSummary(config) {
 async function displayCalHeatmap(config) {
     const { data, elementId, limit, colors, unitKey } = config;
     try {
-        // エラー後の再実行で二重に描画されないよう、前回の描画を消してから描く
+        // 二重に描画されないよう、前回の描画（ツールチップの要素を含む）を消してから描く。
+        // 前回が途中で失敗した場合はインスタンスが無いので、中身も空にする
+        await calendars.get(elementId)?.destroy();
+        calendars.delete(elementId);
         document.getElementById(elementId).innerHTML = '';
 
         const cal = new CalHeatmap();
@@ -103,6 +109,8 @@ async function displayCalHeatmap(config) {
 
         await cal.paint({
             itemSelector: `#${elementId}`,
+            // 処理中の画面の裏で描くため、アニメーションの終了を待つ時間が無駄になる
+            animationDuration: 0,
             range: HEATMAP_CONFIG.RANGE_MONTHS,
             domain:{
                 type: 'month',
@@ -134,6 +142,7 @@ async function displayCalHeatmap(config) {
             }
         }, plugins);
 
+        calendars.set(elementId, cal);
         heatmapSections.set(config.sectionKey, config);
         renderSummary(config);
     } catch (error) {
@@ -148,7 +157,7 @@ document.addEventListener('translations-applied', () => {
 });
 
 /**
- * 打鍵数・更新数のヒートマップを描画する（「データ処理開始」の処理から呼ばれる）。
+ * 打鍵数・更新数のヒートマップを描画する（score_change_to_json.js の processLoadedData から呼ばれる）。
  * DBの読み込みや描画に失敗した場合は例外を投げ、エラー表示は呼び出し元に任せる。
  */
 export async function renderHeatmaps() {

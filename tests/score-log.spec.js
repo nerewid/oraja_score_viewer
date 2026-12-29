@@ -1,6 +1,6 @@
 // Score Log Viewer（日別の更新履歴）
 const fs = require('fs');
-const { test, expect, loadAndProcess, daySection, texts } = require('./helpers.js');
+const { test, expect, loadAndProcess, waitForResults, daySection, texts } = require('./helpers.js');
 const { EXPECTED, FILLER_DAYS } = require('./fixtures/dataset.js');
 
 const fillerDates = Array.from({ length: FILLER_DAYS }, (_, i) => `2025/03/${String(FILLER_DAYS - i).padStart(2, '0')}`);
@@ -73,6 +73,28 @@ test('日付切り替え時刻を4時にすると、深夜のプレイが前日�
         'α1 Alpha One Score 0 → 1,600 80.00%',
     ]);
     await expect(page.locator('#results-area .date-section')).toHaveCount(EXPECTED.historyDays - 1);
+});
+
+test('結果画面で日付の切り替え時刻を変えると、その場で集計し直す', async ({ page }) => {
+    await loadAndProcess(page);
+    const select = page.locator('#day-boundary-select');
+    const tooltips = await page.locator('#ch-tooltip').count();
+    // 手動で読み込んだときは、プレイヤー欄は出ない
+    await expect(page.locator('#folder-player-select')).toBeHidden();
+
+    await select.selectOption('4');
+    await expect(daySection(page, '2026/06/11')).toHaveCount(0);
+    await waitForResults(page);
+    expect(await texts(daySection(page, '2026/06/10').locator('h3'))).toEqual(['新規Hard', 'BP更新のみ', 'スコア更新']);
+
+    await select.selectOption('0');
+    await expect(daySection(page, '2026/06/11')).toHaveCount(1);
+    await waitForResults(page);
+    await expect(page.locator('#results-area .date-section')).toHaveCount(EXPECTED.historyDays);
+
+    // 描き直しても、ヒートマップとツールチップの要素は増えない
+    await expect(page.locator('#cal-heatmap-notes > svg')).toHaveCount(1);
+    await expect(page.locator('#ch-tooltip')).toHaveCount(tooltips);
 });
 
 test('ページネーションで表示する日数とページを切り替えられる', async ({ page }) => {

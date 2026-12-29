@@ -207,12 +207,5 @@ function handleBmzFileSelect(name) {
     };
 }
 
-/**
- * DB処理完了後にUint8Arrayデータのメモリを解放する関数
- * scoreDbDataはlamp_graph_generatorで引き続き使用されるため解放しない
- */
-function releaseScorelogData() {
-    scorelogDbData = null;
-}
-
-export { scoreDbData, scorelogDbData, songdataDbData, sqlPromise, releaseScorelogData, loadDbFromArrayBuffer, loadBmzFromArrayBuffers };
+// 3つの DB のバイト列は、結果画面での集計のし直しと Lamp Viewer で使うため、処理後も保持する
+export { scoreDbData, scorelogDbData, songdataDbData, sqlPromise, loadDbFromArrayBuffer, loadBmzFromArrayBuffers };

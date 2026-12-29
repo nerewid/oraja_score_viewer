@@ -101,6 +101,14 @@ const PLAYER_TOTALS = [
     ['2026-06-15', 8800],   // +0（プレー日数には数えない）
 ];
 
+// 2人目のプレイヤー（プレイヤーの切り替えを確認するため、1人目と違う内容にする）: Alpha One の FullCombo だけ
+const SECOND_PLAYER = {
+    songs: [{ ...SONGS[0], score: SONGS[0].scoreCn, scoreCn: undefined }],
+    scorelog: [
+        { sha256: sha256Of(1), at: '2026-06-14T20:00:00', clear: 8, oldclear: 0, score: 1850, oldscore: 0, minbp: 0, oldminbp: BP_NOT_PLAYED },
+    ],
+};
+
 // 上のデータから導かれる期待値。ヒートマップの表示は13ヶ月（2025/06〜2026/06）、見出しの集計は直近12ヶ月（2025/07〜2026/06）
 const EXPECTED = {
     historyDays: 5 + FILLER_DAYS,                 // 06/12, 06/11, 06/10, 05/20, 03/12〜03/01, 02/20
@@ -111,4 +119,4 @@ const EXPECTED = {
     monthlyDays: { first: 1, may: 1, june: 3 },
 };
 
-module.exports = { NOW, BP_NOT_PLAYED, SONGS, TABLES, SCORELOG, PLAYER_TOTALS, UNLISTED_SHA256, FILLER_DAYS, EXPECTED, jst };
+module.exports = { NOW, BP_NOT_PLAYED, SONGS, TABLES, SCORELOG, PLAYER_TOTALS, SECOND_PLAYER, UNLISTED_SHA256, FILLER_DAYS, EXPECTED, jst };

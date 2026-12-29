@@ -1,4 +1,4 @@
-// --- データ処理中のローディング表示・エラー表示（index.html 用） ---
+// --- 画面の切り替えと、データ処理中のローディング表示・エラー表示（index.html 用） ---
 
 import { t } from './i18n.js';
 
@@ -22,7 +22,15 @@ function waitForPaint() {
 }
 
 /**
- * ローディング表示を開始する
+ * 表示する画面を切り替える。何を表示するかは style.css の「画面の切り替え」で決まる
+ * @param {'upload'|'loading'|'results'} screen
+ */
+export function showScreen(screen) {
+    document.body.dataset.screen = screen;
+}
+
+/**
+ * 処理中の画面に切り替え、ローディング表示を開始する
  * @param {string} message - 表示するメッセージ
  * @param {number} progress - 進捗率（0-100）
  * @returns {Promise<void>} 画面に表示されたら解決する
@@ -30,7 +38,9 @@ function waitForPaint() {
 export function showLoading(message, progress = 0) {
     document.getElementById("loading-message").textContent = message;
     document.getElementById("loading-progress").style.width = `${progress}%`;
-    document.getElementById("loading-display").classList.remove("hidden");
+    // 前回のエラーを残さない
+    document.getElementById("error-display").classList.add("hidden");
+    showScreen('loading');
     return waitForPaint();
 }
 
@@ -47,16 +57,6 @@ export function updateLoading(message, progress) {
     if (loadingMessage) loadingMessage.textContent = message;
     if (loadingProgress) loadingProgress.style.width = `${progress}%`;
     return waitForPaint();
-}
-
-/**
- * ローディング表示を非表示にする
- */
-export function hideLoading() {
-    const loadingDisplay = document.getElementById("loading-display");
-    if (loadingDisplay) {
-        loadingDisplay.classList.add("hidden");
-    }
 }
 
 /**
@@ -90,11 +90,10 @@ function showError(message, stack) {
 }
 
 /**
- * データ処理の失敗時に、ローディングを止めてアップロード領域を戻し、エラーを表示する
+ * データ処理の失敗時に、読み込み画面に戻してエラーを表示する
  * @param {Error} error
  */
 export function showProcessError(error) {
-    hideLoading();
-    document.getElementById("upload-area").classList.remove("hidden");
+    showScreen('upload');
     showError(error.message || t('alert.process_error'), error.stack);
 }
