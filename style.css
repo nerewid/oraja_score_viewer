@@ -118,6 +118,17 @@ a:hover {
 }
 
 /* ============================================
+   画面の切り替え（body の data-screen は js/process_ui.js が設定する）
+   ============================================ */
+body:not([data-screen="upload"]) #upload-area,
+body:not([data-screen="loading"]) #loading-display,
+body:not([data-screen="results"]) :is(.tab, .tabcontent, .results-only),
+body[data-screen="loading"] #data-settings,
+.tabcontent:not(.active) {
+    display: none;
+}
+
+/* ============================================
    Header（タイトルと言語切り替え）
    ============================================ */
 .page-header {
@@ -281,6 +292,38 @@ input[type="radio"] {
 }
 
 /* ============================================
+   結果画面の設定（プレイヤー / 日付の切り替え時刻 / 選び直し）
+   ============================================ */
+#data-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+/* 読み込み画面でプレイヤー欄が無いときは、余白も残さない */
+body[data-screen="upload"] #data-settings:has(#folder-player-select-wrap[hidden]) {
+    display: none;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    width: var(--control-width);
+}
+
+.field label {
+    align-self: flex-start;
+    font-size: 0.875rem;
+}
+
+#reselect-data {
+    margin-left: auto;
+}
+
+/* ============================================
    Upload Area
    ============================================ */
 #upload-area,
@@ -322,8 +365,7 @@ input[type="radio"] {
     width: var(--control-width);
 }
 
-.message,
-.hint {
+.message {
     font-size: 0.875rem;
     color: var(--text-sub);
 }
@@ -414,7 +456,6 @@ input[type="radio"] {
     width: 0%;
     height: 100%;
     background: var(--accent);
-    transition: width 250ms ease;
 }
 
 .error-container {
@@ -450,7 +491,7 @@ input[type="radio"] {
    Tabs
    ============================================ */
 .tab {
-    display: none; /* データ処理が終わるまで非表示 */
+    display: flex;
     border-bottom: 1px solid var(--line);
 }
 
@@ -461,7 +502,6 @@ input[type="radio"] {
 }
 
 .tabcontent {
-    display: none;
     padding-top: var(--space-lg);
 }
 

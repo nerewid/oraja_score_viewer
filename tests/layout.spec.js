@@ -30,7 +30,7 @@ async function openLampSongList(page) {
 test('どの画面でも、主要な要素の左右の端が揃う', async ({ page }) => {
     await loadAndProcess(page);
     await page.click('#cal-heatmap-notes-pre .heatmap-monthly-toggle');
-    await expectAligned(page, ['#tab-buttons', '#cal-heatmap-notes > svg', '#cal-heatmap-notes-monthly .heatmap-bars', '.score-log-header', '.date-title', '.title-item', '.pagination-container']);
+    await expectAligned(page, ['#data-settings', '#tab-buttons', '#cal-heatmap-notes > svg', '#cal-heatmap-notes-monthly .heatmap-bars', '.score-log-header', '.date-title', '.title-item', '.pagination-container']);
 
     await openLampSongList(page);
     await expectAligned(page, ['#tab-buttons', '#lamp-legend', '#lamp-graph-area', '#song-list-area table']);
@@ -62,11 +62,23 @@ test('狭い画面でも、ページ全体は横にはみ出さない', async ({
     expect(await horizontalOverflow(page)).toBe(0);
 });
 
-test('プライマリボタンは「データ処理開始」だけで、プレイヤー欄はフォルダを読み込むまで出ない', async ({ page }) => {
+test('目立たせるボタンは1つだけ（読み込み画面はフォルダ選択、結果画面には置かない）', async ({ page }) => {
     await openApp(page);
-    await expect(page.locator('.btn-primary')).toHaveCount(1);
+    await page.locator('#manual-upload > summary').click();
+    await expect(page.locator('.btn-primary:visible')).toHaveCount(1);
+    await expect(page.locator('#folder-picker-btn')).toHaveClass(/btn-primary/);
+
+    await loadAndProcess(page);
+    await expect(page.locator('.btn-primary:visible')).toHaveCount(0);
+});
+
+test('フォルダ選択に対応しないブラウザでは、手動選択を開いておき「データ処理開始」を目立たせる', async ({ page }) => {
+    await page.addInitScript(() => { delete window.showDirectoryPicker; });
+    await openApp(page);
+    await expect(page.locator('#folder-picker-section')).toBeHidden();
+    await expect(page.locator('#processData')).toBeVisible();
+    await expect(page.locator('.btn-primary:visible')).toHaveCount(1);
     await expect(page.locator('#processData')).toHaveClass(/btn-primary/);
-    await expect(page.locator('#folder-player-select-wrap')).toBeHidden();
 });
 
 test('一覧の行はホバーで背景が変わる', async ({ page }) => {

@@ -19,6 +19,9 @@ import { logger } from '../utils/logger.js';
 let currentAggregatedData = null;
 let currentShortName = null;
 
+// 現在の選択のまま集計し直す関数。Lamp Viewer を一度も開いていない間は null
+let refreshCurrentSelection = null;
+
 /**
  * 難易度表選択時のメイン処理
  * @param {string} selectedInternalFileName - 選択された難易度表のファイル名
@@ -124,7 +127,7 @@ async function initializeApp() {
     }
 
     // 3. イベントリスナーを設定
-    setupEventListeners(
+    refreshCurrentSelection = setupEventListeners(
         processDifficultyTableSelection,
         (level, clearStatus) => {
             if (currentAggregatedData) {
@@ -139,6 +142,13 @@ async function initializeApp() {
 
 
 // --- 実行 ---
+
+// プレイヤーを変えたときなど、DB が処理し直されたら、選択中の難易度表を新しいデータで描き直す
+document.addEventListener('data-processed', () => {
+    if (!refreshCurrentSelection) return;
+    initializeMd5Map();
+    refreshCurrentSelection();
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     const tabBButton = document.querySelector('#tab-buttons button[data-tab="tabB"]');

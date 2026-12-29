@@ -70,11 +70,24 @@ async function uploadDbs(page, overrides = {}) {
     await expect(page.locator('#processData')).toBeEnabled();
 }
 
-/** 「データ処理開始」を押し、更新履歴が表示されてローディングが消えるまで待つ */
-async function processData(page) {
+/** 手動選択の欄を開いて「データ処理開始」を押す */
+async function startProcessing(page) {
+    const manual = page.locator('#manual-upload');
+    if (await manual.getAttribute('open') === null) await manual.locator('> summary').click();
     await page.click('#processData');
-    await expect(page.locator('#results-area [data-page-item]').first()).toBeAttached();
+}
+
+/** 更新履歴が表示されてローディングが消えるまで待つ。DB の読み込みから集計までを含むため、混んだ環境に備えて上限を長めにする */
+async function waitForResults(page) {
+    await expect(page.locator('#results-area [data-page-item]').first()).toBeAttached({ timeout: 15000 });
     await expect(page.locator('#loading-display')).toBeHidden();
+    await expect(page.locator('#tab-buttons')).toBeVisible();
+}
+
+/** 手動で読み込んだデータを処理し、結果が表示されるまで待つ */
+async function processData(page) {
+    await startProcessing(page);
+    await waitForResults(page);
 }
 
 /** 読み込みから処理完了までをまとめて行う */
@@ -94,4 +107,4 @@ async function texts(locator) {
     return (await locator.allTextContents()).map((text) => text.replace(/\s+/g, ' ').trim());
 }
 
-module.exports = { test, expect, fixturePath, openApp, uploadDbs, processData, loadAndProcess, daySection, texts, JAPANESE };
+module.exports = { test, expect, fixturePath, openApp, uploadDbs, startProcessing, waitForResults, processData, loadAndProcess, daySection, texts, JAPANESE };

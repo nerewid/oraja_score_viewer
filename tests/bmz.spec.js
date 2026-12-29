@@ -1,5 +1,5 @@
 // BMZ Player のデータの読み込み。合成データは beatoraja 形式と同じ内容なので、期待値も同じ
-const { test, expect, fixturePath, openApp, processData, daySection, texts } = require('./helpers.js');
+const { test, expect, fixturePath, openApp, processData, waitForResults, daySection, texts } = require('./helpers.js');
 const { EXPECTED } = require('./fixtures/dataset.js');
 
 const BMZ = {
@@ -102,15 +102,15 @@ async function mockBmzFolder(page, { portable }) {
 }
 
 for (const portable of [false, true]) {
-    test(`フォルダ選択: ${portable ? 'BMZ Player のフォルダ（data/ を含む）' : 'data フォルダ'}を選ぶと default プロファイルを読み込む`, async ({ page }) => {
+    test(`フォルダ選択: ${portable ? 'BMZ Player のフォルダ（data/ を含む）' : 'data フォルダ'}を選ぶと default プロファイルを読み込み、結果まで進む`, async ({ page }) => {
         await mockBmzFolder(page, { portable });
         await openApp(page);
         const status = page.locator('#folder-picker-status');
         await page.click('#folder-picker-btn');
+        await waitForResults(page);
         await expect(status).toHaveText('「default」のデータを読み込みました。');
         await expect(page.locator('#folder-player-select option')).toHaveText(['default', 'other']);
         await expect(page.locator('#folder-player-select')).toHaveValue('0');
-        await processData(page);
         await expect(page.locator('#results-area .date-section')).toHaveCount(EXPECTED.historyDays);
     });
 }

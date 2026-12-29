@@ -1,5 +1,7 @@
 import { loadDbFromArrayBuffer, loadBmzFromArrayBuffers } from './db_uploader.js';
 import { t } from './i18n.js';
+import { processLoadedData } from './score_change_to_json.js';
+import { showScreen, showLoading } from './process_ui.js';
 import { saveDirectoryHandle, loadDirectoryHandle, clearDirectoryHandle } from './utils/handle_store.js';
 import { readStorage, writeStorage } from './utils/storage.js';
 
@@ -8,6 +10,7 @@ import { readStorage, writeStorage } from './utils/storage.js';
  * config_sys.json を起点に score.db / scorelog.db / songdata.db を自動特定して読み込む。
  * BMZ Player のデータフォルダ（library.db と profiles/）か、その親のフォルダ（data/ を含む）を選んだ場合は、
  * library.db と profiles/<id>/score.db（それぞれ -wal があれば一緒に）を読み込み、beatoraja 形式に変換する。
+ * 読み込めたら、続けて集計して結果画面まで進む（フォルダを選んだ時点で利用者の意思表示は済んでいるため）。
  * 非対応ブラウザ（Chromium 系以外）ではセクションを非表示にし、手動アップロードへフォールバックする。
  * 一度読み込んだフォルダのハンドルは IndexedDB に記憶し、次回は権限確認だけで再読み込みできる。
  */
@@ -16,6 +19,7 @@ let statusEl;
 let selectWrap;
 let profileSelect;
 let restoreBtn;
+let pickBtn;
 
 // 前回読み込んだプレイヤー名の記憶用キー
 const LAST_PLAYER_STORAGE_KEY = 'folder_picker.last_player';
@@ -25,7 +29,7 @@ let currentRootHandle = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     const section = document.getElementById('folder-picker-section');
-    const pickBtn = document.getElementById('folder-picker-btn');
+    pickBtn = document.getElementById('folder-picker-btn');
     const manualDetails = document.getElementById('manual-upload');
     statusEl = document.getElementById('folder-picker-status');
     selectWrap = document.getElementById('folder-player-select-wrap');
@@ -37,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 機能検出: 非対応なら手動選択を主 UI として開いておき、フォルダ選択セクションは隠したままにする
     if (typeof window.showDirectoryPicker !== 'function') {
         if (manualDetails) manualDetails.open = true;
+        document.getElementById('processData').classList.add('btn-primary');
         return;
     }
 
@@ -54,8 +59,20 @@ async function initRestoreButton() {
     if (!restoreBtn) return;
     const handle = await loadDirectoryHandle();
     if (!handle) return;
-    restoreBtn.textContent = t('folder.restore_button', { name: handle.name });
+    showRestoreButton(handle.name);
+}
+
+// 前回のフォルダがあれば、それを読み込むのが主な操作になる（目立たせるボタンは1つだけにする）
+function showRestoreButton(folderName) {
+    if (!restoreBtn) return;
+    restoreBtn.textContent = t('folder.restore_button', { name: folderName });
     restoreBtn.hidden = false;
+    pickBtn.classList.remove('btn-primary');
+}
+
+function hideRestoreButton() {
+    if (restoreBtn) restoreBtn.hidden = true;
+    pickBtn.classList.add('btn-primary');
 }
 
 // 復元ボタン: 権限を確認（必要なら要求）してから記憶済みフォルダを再処理する
@@ -89,7 +106,7 @@ async function ensureReadPermission(handle) {
 // 記憶したフォルダが使えない場合: 記憶を破棄して復元ボタンを隠し、選び直しへ誘導する
 async function failRestore() {
     await clearDirectoryHandle();
-    if (restoreBtn) restoreBtn.hidden = true;
+    hideRestoreButton();
     showError(t('folder.error_restore'));
 }
 
@@ -98,9 +115,6 @@ let pendingCandidates = null;
 let pendingLoad = null;
 
 async function handlePick() {
-    resetStatus();
-    if (selectWrap) selectWrap.hidden = true;
-
     let dirHandle;
     try {
         dirHandle = await window.showDirectoryPicker({ mode: 'read' });
@@ -110,6 +124,8 @@ async function handlePick() {
         showError(t('folder.error_generic'));
         return;
     }
+    resetStatus();
+    if (selectWrap) selectWrap.hidden = true;
 
     await processDirectory(dirHandle);
 }
@@ -218,7 +234,7 @@ async function readOptional(dir, name) {
 }
 
 async function loadBmzProfile(profileHandle, dataDir, libraryHandle) {
-    showStatus(t('folder.loading'), 'info');
+    await showLoading(t('folder.loading'), 5);
     try {
         await loadBmzFromArrayBuffers({
             library: await (await libraryHandle.getFile()).arrayBuffer(),
@@ -227,7 +243,7 @@ async function loadBmzProfile(profileHandle, dataDir, libraryHandle) {
             scoreWal: await readOptional(profileHandle, 'score.db-wal'),
         });
     } catch (e) {
-        showError(t('folder.error_load') + (e && e.message ? e.message : e));
+        failLoad(t('folder.error_load') + (e && e.message ? e.message : e));
         return;
     }
     await finishProfileLoad(profileHandle);
@@ -283,7 +299,7 @@ async function handleProfileChange() {
 }
 
 async function loadProfile(profileHandle, songdataHandle) {
-    showStatus(t('folder.loading'), 'info');
+    await showLoading(t('folder.loading'), 5);
 
     // score.db は候補判定時に存在確認済み。scorelog.db は個別に確認する。
     let scoreHandle;
@@ -291,13 +307,13 @@ async function loadProfile(profileHandle, songdataHandle) {
     try {
         scoreHandle = await profileHandle.getFileHandle('score.db');
     } catch (e) {
-        showError(t('folder.error_no_profiles'));
+        failLoad(t('folder.error_no_profiles'));
         return;
     }
     try {
         scorelogHandle = await profileHandle.getFileHandle('scorelog.db');
     } catch (e) {
-        showError(t('folder.error_no_scorelog'));
+        failLoad(t('folder.error_no_scorelog'));
         return;
     }
 
@@ -310,13 +326,13 @@ async function loadProfile(profileHandle, songdataHandle) {
         await loadDbFromArrayBuffer('scorelog.db', scorelogBuf);
         await loadDbFromArrayBuffer('songdata.db', songdataBuf);
     } catch (e) {
-        showError(t('folder.error_load') + (e && e.message ? e.message : e));
+        failLoad(t('folder.error_load') + (e && e.message ? e.message : e));
         return;
     }
     await finishProfileLoad(profileHandle);
 }
 
-// 読み込み成功後の共通処理（beatoraja / BMZ）
+// 読み込み成功後の共通処理（beatoraja / BMZ）。続けて集計し、結果画面まで進む
 async function finishProfileLoad(profileHandle) {
     // 次回フォルダ選択時の自動選択用に、最後に読み込んだプレイヤーを記憶する
     writeStorage(LAST_PLAYER_STORAGE_KEY, profileHandle.name);
@@ -325,13 +341,18 @@ async function finishProfileLoad(profileHandle) {
     // 保存失敗（モックハンドル・非対応環境等）は握りつぶし、本体フローには影響させない。
     if (currentRootHandle) {
         const saved = await saveDirectoryHandle(currentRootHandle);
-        if (saved && restoreBtn) {
-            restoreBtn.textContent = t('folder.restore_button', { name: currentRootHandle.name });
-            restoreBtn.hidden = false;
-        }
+        if (saved) showRestoreButton(currentRootHandle.name);
     }
 
     showStatus(t('folder.success', { player: profileHandle.name }), 'success');
+    await processLoadedData();
+}
+
+// 読み込みに失敗したら読み込み画面に戻す。プレイヤー欄は残るので、別のプレイヤーを選び直せる
+function failLoad(message) {
+    showScreen('upload');
+    const hasOtherPlayers = pendingCandidates !== null && pendingCandidates.length > 1;
+    showStatus(message + t(hasOtherPlayers ? 'folder.other_player_hint' : 'folder.fallback_hint'), 'error');
 }
 
 /* ============================================

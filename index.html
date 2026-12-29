@@ -23,7 +23,8 @@
     <link rel="stylesheet" href="cal-heatmap.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<!-- data-screen: 表示中の画面（upload = 読み込み / loading = 処理中 / results = 結果）。js/process_ui.js が切り替える -->
+<body data-screen="upload">
     <header class="page-header">
         <h1>oraja_score_viewer</h1>
         <div class="lang-switcher">
@@ -32,30 +33,33 @@
         </div>
     </header>
 
-    <div id="upload-area">
-        <p class="description" data-i18n="app.description">beatorajaのプレイ履歴を日別に表示します。</p>
-
-        <section id="folder-picker-section" hidden>
-            <div class="description">
-                <p data-i18n="folder.section_desc">beatorajaフォルダを選ぶと score.db / scorelog.db / songdata.db を自動で読み込みます。</p>
-                <p data-i18n="bmz.section_desc">BMZ Player の場合は data フォルダ（library.db と profiles があるフォルダ）か、BMZ Player のフォルダを選んでください。</p>
-            </div>
-            <button id="folder-restore-btn" class="btn" aria-describedby="folder-picker-status" hidden></button>
-            <div class="control-row">
-                <button id="folder-picker-btn" class="btn" data-i18n="folder.pick_button" aria-describedby="folder-picker-status">beatorajaフォルダから読み込む</button>
-                <div id="folder-picker-status" class="message" role="status"></div>
-            </div>
-            <div id="folder-player-select-wrap" class="control-row" hidden>
-                <label for="folder-player-select" data-i18n="folder.player_label">プレイヤー</label>
-                <select id="folder-player-select" aria-label="プレイヤーを選択" data-i18n-aria-label="aria.player_select"></select>
-                <span id="folder-player-select-hint" class="hint" data-i18n="folder.player_hint">選択すると自動で読み込みます</span>
-            </div>
-        </section>
-
-        <div id="day-boundary-section" class="control-row">
+    <!-- 結果画面で変えられる設定。プレイヤー欄だけは、読み込みに失敗したときに別の人を選べるよう読み込み画面にも出す -->
+    <div id="data-settings">
+        <div id="folder-player-select-wrap" class="field" hidden>
+            <label for="folder-player-select" data-i18n="folder.player_label">プレイヤー</label>
+            <select id="folder-player-select" aria-label="プレイヤーを選択" data-i18n-aria-label="aria.player_select"></select>
+        </div>
+        <div id="day-boundary-section" class="field results-only">
             <label for="day-boundary-select" class="day-boundary-label" data-i18n="day_boundary.label" data-i18n-title="day_boundary.hint" title="深夜プレイをまとめたい場合に設定します（例: 4:00 → 3:59のプレイは前日扱い）">日付の切り替え時刻</label>
             <select id="day-boundary-select" aria-label="日付の切り替え時刻" data-i18n-aria-label="aria.day_boundary"></select>
         </div>
+        <button id="reselect-data" class="btn results-only" data-i18n="button.reselect">別のデータを読み込む</button>
+    </div>
+
+    <div id="upload-area">
+        <p class="description" data-i18n="app.description">beatoraja / BMZ Player の更新履歴・打鍵数・ランプ状況を表示します。</p>
+
+        <section id="folder-picker-section" hidden>
+            <div class="description">
+                <p data-i18n="folder.section_desc">beatorajaフォルダを選ぶと score.db / scorelog.db / songdata.db を読み込み、結果を表示します。</p>
+                <p data-i18n="bmz.section_desc">BMZ Player の場合は data フォルダ（library.db と profiles があるフォルダ）か、BMZ Player のフォルダを選んでください。</p>
+            </div>
+            <button id="folder-restore-btn" class="btn btn-primary" aria-describedby="folder-picker-status" hidden></button>
+            <div class="control-row">
+                <button id="folder-picker-btn" class="btn btn-primary" data-i18n="folder.pick_button" aria-describedby="folder-picker-status">フォルダを選んで読み込む</button>
+                <div id="folder-picker-status" class="message" role="status"></div>
+            </div>
+        </section>
 
         <details id="manual-upload">
             <summary data-i18n="folder.manual_summary">手動でファイルを個別に選択する</summary>
@@ -95,21 +99,13 @@
                     </div>
                     <div id="message-bmz" class="message" role="status"></div>
                 </section>
+
+                <div class="control-row">
+                    <!-- autocomplete="off": 再読み込み後に、有効な状態をブラウザが復元しないようにする -->
+                    <button id="processData" class="btn" disabled autocomplete="off" data-i18n="button.process">データ処理開始</button>
+                </div>
             </div>
         </details>
-
-        <div class="control-row">
-            <button id="processData" class="btn btn-primary" disabled data-i18n="button.process">データ処理開始</button>
-        </div>
-
-        <div id="loading-display" class="loading-container hidden">
-            <div class="loading-spinner"></div>
-            <h3 id="loading-title" data-i18n="loading.processing">処理中...</h3>
-            <p id="loading-message" data-i18n="loading.db_loading">データベースを読み込んでいます</p>
-            <div class="loading-progress-bar">
-                <div id="loading-progress" class="loading-progress-fill"></div>
-            </div>
-        </div>
 
         <div id="error-display" class="error-container hidden">
             <h3>❌ <span data-i18n="error.title">エラーが発生しました</span></h3>
@@ -129,12 +125,21 @@
         </footer>
     </div>
 
+    <div id="loading-display" class="loading-container" role="status">
+        <div class="loading-spinner"></div>
+        <h3 id="loading-title" data-i18n="loading.processing">処理中...</h3>
+        <p id="loading-message" data-i18n="loading.db_loading">データベースを読み込んでいます</p>
+        <div class="loading-progress-bar">
+            <div id="loading-progress" class="loading-progress-fill"></div>
+        </div>
+    </div>
+
     <div class="tab" id="tab-buttons" role="tablist" aria-label="ビューワー切替" data-i18n-aria-label="aria.viewer_tabs">
         <button class="tablinks active" data-tab="tabA" role="tab" aria-selected="true" aria-controls="tabA" id="tab-btn-a">Score Log Viewer</button>
         <button class="tablinks" data-tab="tabB" role="tab" aria-selected="false" aria-controls="tabB" id="tab-btn-b">Lamp Viewer</button>
     </div>
 
-    <div id="tabA" class="tabcontent" role="tabpanel" aria-labelledby="tab-btn-a">
+    <div id="tabA" class="tabcontent active" role="tabpanel" aria-labelledby="tab-btn-a">
         <!-- ヒートマップと月別グラフは列を揃えているため、同じ .heatmap-scroll に入れて一緒に横スクロールさせる -->
         <section class="heatmap-section">
             <div id="cal-heatmap-notes-pre"></div>
@@ -195,11 +200,10 @@
                         btn.classList.remove('active');
                         btn.setAttribute('aria-selected', 'false');
                     });
-                    tabContents.forEach(content => content.style.display = 'none');
+                    tabContents.forEach(content => content.classList.toggle('active', content.id === tabId));
 
                     button.classList.add('active');
                     button.setAttribute('aria-selected', 'true');
-                    document.getElementById(tabId).style.display = 'block';
                 });
             });
         });
