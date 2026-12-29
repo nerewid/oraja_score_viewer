@@ -22,7 +22,7 @@ document.getElementById("processData").addEventListener("click", async () => {
         return;
     }
     document.getElementById("upload-area").classList.add("hidden");
-    showLoading(t('loading.db_init'), 10);
+    await showLoading(t('loading.db_init'), 10);
 
     try {
         // ヒートマップは scorelog を使うため、データを解放する前に描画する。
@@ -33,22 +33,20 @@ document.getElementById("processData").addEventListener("click", async () => {
         // scorelogのUint8Arrayは以降使わないので解放してメモリを節約
         releaseScorelogData();
 
-        showTabButtons();
-
-        updateLoading(t('loading.html_gen'), 85);
+        await updateLoading(t('loading.html_gen'), 85);
         const { html, days } = await generateScoreLogView(jsonOutput);
 
-        updateLoading(t('loading.display'), 95);
+        await updateLoading(t('loading.display'), 95);
         document.getElementById("results-area").innerHTML = html;
+        // 結果とローディングが同時に見えないよう、結果の準備ができてから入れ替える
+        hideLoading();
+        showTabButtons();
         document.getElementById('tabA').style.display = 'block'; // タブ切り替え機能のため維持
         // ヒートマップが横スクロールになる狭い画面では、最新の月が見える位置から始める（表示後でないと効かない）
         document.querySelectorAll('.heatmap-scroll').forEach((el) => { el.scrollLeft = el.scrollWidth; });
 
         const pagination = initializePagination();
         initializeSongHistory(days, pagination);
-
-        updateLoading(t('loading.complete'), 100);
-        setTimeout(hideLoading, 500);
 
         // ダウンロードボタンはテンプレートが生成するため、存在する場合のみ登録する
         const downloadBtn = document.getElementById("downloadJson");
@@ -69,7 +67,7 @@ document.getElementById("processData").addEventListener("click", async () => {
 async function createScoreHistory() {
     logger.time("prepation");
     const SQL = await sqlPromise;
-    updateLoading(t('loading.db_loading'), 20);
+    await updateLoading(t('loading.db_loading'), 20);
     const scorelogDb = new SQL.Database(scorelogDbData);
     const songdataDb = new SQL.Database(songdataDbData);
 
@@ -79,7 +77,7 @@ async function createScoreHistory() {
         createIndex(songdataDb, "CREATE INDEX IF NOT EXISTS idx_song_md5 ON song (md5)");
         createIndex(scorelogDb, "CREATE INDEX IF NOT EXISTS idx_scorelog_sha256_date ON scorelog (sha256, date)");
 
-        updateLoading(t('loading.table_loading'), 30);
+        await updateLoading(t('loading.table_loading'), 30);
         const mergedDifficultyTables = await loadJsonFile('difficulty_table_data/merged_difficulty_tables.json');
         if (!mergedDifficultyTables) {
             throw new Error(t('error.tables_load_failed'));
@@ -89,19 +87,19 @@ async function createScoreHistory() {
         }
         logger.timeEnd("prepation");
 
-        updateLoading(t('loading.song_prep'), 40);
+        await updateLoading(t('loading.song_prep'), 40);
         const songDataMap = createSongDataMap(mergedDifficultyTables.songs);
 
-        updateLoading(t('loading.hash_mapping'), 50);
+        await updateLoading(t('loading.hash_mapping'), 50);
         sha256ToMd5Map = await createSha256ToMd5Map(songdataDb, mergedDifficultyTables.songs);
 
         logger.time("find scores");
-        updateLoading(t('loading.score_search'), 60);
+        await updateLoading(t('loading.score_search'), 60);
         const scorelogEntries = await findScoresBySha256s(scorelogDb, sha256ToMd5Map, songDataMap);
         logger.timeEnd("find scores");
 
         logger.time("create json");
-        updateLoading(t('loading.json_create'), 70);
+        await updateLoading(t('loading.json_create'), 70);
         const jsonOutput = createJsonFromScoreLogs(scorelogEntries);
         logger.timeEnd("create json");
 

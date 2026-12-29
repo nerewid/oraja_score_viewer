@@ -102,15 +102,6 @@
             <button id="processData" class="btn btn-primary" disabled data-i18n="button.process">データ処理開始</button>
         </div>
 
-        <div id="loading-display" class="loading-container hidden">
-            <div class="loading-spinner"></div>
-            <h3 id="loading-title" data-i18n="loading.processing">処理中...</h3>
-            <p id="loading-message" data-i18n="loading.db_loading">データベースを読み込んでいます</p>
-            <div class="loading-progress-bar">
-                <div id="loading-progress" class="loading-progress-fill"></div>
-            </div>
-        </div>
-
         <div id="error-display" class="error-container hidden">
             <h3>❌ <span data-i18n="error.title">エラーが発生しました</span></h3>
             <p id="error-message"></p>
@@ -127,6 +118,16 @@
             <p><a href="table_viewer.html" data-i18n="link.table_viewer">難易度表を閲覧する</a></p>
             <p><span data-i18n="link.details">本ツールの詳細、対応している難易度表については</span><a href="https://github.com/nerewid/oraja_score_viewer" data-i18n="link.here">こちら。</a></p>
         </footer>
+    </div>
+
+    <!-- 処理中は #upload-area を隠すため、その外に置く -->
+    <div id="loading-display" class="loading-container hidden" role="status">
+        <div class="loading-spinner"></div>
+        <h3 id="loading-title" data-i18n="loading.processing">処理中...</h3>
+        <p id="loading-message" data-i18n="loading.db_loading">データベースを読み込んでいます</p>
+        <div class="loading-progress-bar">
+            <div id="loading-progress" class="loading-progress-fill"></div>
+        </div>
     </div>
 
     <div class="tab" id="tab-buttons" role="tablist" aria-label="ビューワー切替" data-i18n-aria-label="aria.viewer_tabs">

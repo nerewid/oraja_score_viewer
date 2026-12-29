@@ -75,3 +75,26 @@ test.describe('処理中のエラー', () => {
         }
     });
 });
+
+test('処理中は進み具合を表示し、終わると結果に切り替わる', async ({ page }) => {
+    await openApp(page);
+    await uploadDbs(page);
+    // 難易度表の取得を止めて、処理の途中の状態を保つ
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    await page.route('**/difficulty_table_data/merged_difficulty_tables.json', async (route) => {
+        await held;
+        await route.fulfill({ path: fixturePath('merged_difficulty_tables.json') });
+    });
+    await page.click('#processData');
+
+    await expect(page.locator('#loading-display')).toBeVisible();
+    await expect(page.locator('#loading-message')).toHaveText('難易度表を読み込み中...');
+    await expect(page.locator('#upload-area')).toBeHidden();
+    await expect(page.locator('#tab-buttons')).toBeHidden();
+
+    release();
+    await expect(page.locator('#results-area .date-section').first()).toBeVisible();
+    await expect(page.locator('#loading-display')).toBeHidden();
+    await expect(page.locator('#tab-buttons')).toBeVisible();
+});
